@@ -1,0 +1,235 @@
+{"at": "2026-12-13 14:37:35", "job": "02_build", "step": "check_exports", "seconds": 21.7, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 15:12:18", "job": "02_build", "step": "events", "seconds": 2021.8, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 15:13:09", "job": "02_build", "step": "order_lines", "seconds": 51.1, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 15:13:38", "job": "05_change", "step": "order_lines", "seconds": 0.3, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 15:13:51", "job": "05_change", "step": "events", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 15:14:35", "job": "04_corrections", "step": "classify", "seconds": 25.3, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 15:14:37", "job": "04_corrections", "step": "merge", "seconds": 1.3, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "failed: AnalysisException", "applied": 1884}
+{"at": "2026-12-13 15:24:21", "job": "04_corrections", "step": "classify", "seconds": 50.0, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 15:24:44", "job": "04_corrections", "step": "merge", "seconds": 22.9, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok", "applied": 1884}
+{"at": "2026-12-13 15:29:06", "job": "03_report", "step": "hourly", "seconds": 202.5, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 15:29:21", "job": "03_report", "step": "promo_results", "seconds": 15.4, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 15:38:38", "job": "02_build", "step": "check_exports", "seconds": 1.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 16:10:33", "job": "02_build", "step": "events", "seconds": 1868.2, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 16:12:28", "job": "02_build", "step": "order_lines", "seconds": 115.8, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 16:13:32", "job": "05_change", "step": "order_lines", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 16:14:05", "job": "05_change", "step": "events", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 16:15:20", "job": "04_corrections", "step": "classify", "seconds": 40.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 16:15:43", "job": "04_corrections", "step": "merge", "seconds": 23.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884}
+{"at": "2026-12-13 16:20:15", "job": "03_report", "step": "hourly", "seconds": 223.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 16:20:36", "job": "03_report", "step": "promo_results", "seconds": 21.9, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 17:18:20", "job": "02_build", "step": "check_exports", "seconds": 1.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 17:36:03", "job": "02_build", "step": "events", "seconds": 1033.2, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 17:37:08", "job": "02_build", "step": "order_lines", "seconds": 64.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 17:37:43", "job": "05_change", "step": "order_lines", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 17:38:07", "job": "05_change", "step": "events", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 17:39:19", "job": "04_corrections", "step": "classify", "seconds": 50.1, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 17:39:36", "job": "04_corrections", "step": "merge", "seconds": 16.8, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884}
+{"at": "2026-12-13 17:42:59", "job": "03_report", "step": "hourly", "seconds": 169.2, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 17:43:10", "job": "03_report", "step": "promo_results", "seconds": 11.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 17:43:13", "job": "PIPELINE", "step": "full", "seconds": 1498, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-13 18:03:13", "job": "02_build", "step": "check_exports", "seconds": 0.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 18:13:38", "job": "02_build", "step": "events", "seconds": 597.8, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 18:14:43", "job": "02_build", "step": "order_lines", "seconds": 64.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 18:15:16", "job": "05_change", "step": "order_lines", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 18:15:36", "job": "05_change", "step": "events", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 18:16:43", "job": "04_corrections", "step": "classify", "seconds": 46.9, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 18:17:02", "job": "04_corrections", "step": "merge", "seconds": 18.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884}
+{"at": "2026-12-13 18:20:44", "job": "03_report", "step": "hourly", "seconds": 187.2, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 18:20:56", "job": "03_report", "step": "promo_results", "seconds": 12.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 18:21:00", "job": "PIPELINE", "step": "full", "seconds": 1071, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-13 18:35:29", "job": "02_build", "step": "check_exports", "seconds": 0.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 18:37:06", "job": "02_build", "step": "events", "seconds": 73.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 18:37:23", "job": "02_build", "step": "order_lines", "seconds": 17.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 18:38:48", "job": "04_corrections", "step": "classify", "seconds": 60.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 18:39:16", "job": "04_corrections", "step": "merge", "seconds": 27.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884}
+{"at": "2026-12-13 18:40:56", "job": "03_report", "step": "hourly", "seconds": 52.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 18:41:17", "job": "03_report", "step": "promo_results", "seconds": 21.1, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 18:41:22", "job": "PIPELINE", "step": "2025-11", "seconds": 360, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-13 18:42:11", "job": "02_build", "step": "check_exports", "seconds": 0.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-13 18:43:56", "job": "02_build", "step": "events", "seconds": 79.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-13 18:44:10", "job": "02_build", "step": "order_lines", "seconds": 14.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-13 18:45:51", "job": "04_corrections", "step": "classify", "seconds": 75.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 18:46:15", "job": "04_corrections", "step": "merge", "seconds": 24.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884}
+{"at": "2026-12-13 18:48:01", "job": "03_report", "step": "hourly", "seconds": 56.2, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-13 18:48:21", "job": "03_report", "step": "promo_results", "seconds": 20.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 18:48:26", "job": "PIPELINE", "step": "2026-03", "seconds": 381, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-13 19:02:33", "job": "02_build", "step": "check_exports", "seconds": 0.9, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 19:04:28", "job": "02_build", "step": "events", "seconds": 81.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 19:04:50", "job": "02_build", "step": "order_lines", "seconds": 22.1, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 19:05:18", "job": "04_corrections", "step": "classify", "seconds": 24.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 19:05:18", "job": "04_corrections", "step": "merge", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "skipped: no corrections in this month", "scope": "2025-11"}
+{"at": "2026-12-13 19:05:49", "job": "03_report", "step": "hourly", "seconds": 30.8, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 19:06:04", "job": "03_report", "step": "promo_results", "seconds": 15.2, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 19:06:06", "job": "PIPELINE", "step": "2025-11", "seconds": 222, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-13 19:19:13", "job": "02_build", "step": "check_exports", "seconds": 0.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 19:20:17", "job": "02_build", "step": "events", "seconds": 47.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 19:20:27", "job": "02_build", "step": "order_lines", "seconds": 10.1, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 19:20:34", "job": "04_corrections", "step": "classify", "seconds": 4.1, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 19:20:34", "job": "04_corrections", "step": "merge", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "skipped: no corrections in this month", "scope": "2025-11"}
+{"at": "2026-12-13 19:20:51", "job": "03_report", "step": "hourly", "seconds": 16.9, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2025-11"}
+{"at": "2026-12-13 19:21:00", "job": "03_report", "step": "promo_results", "seconds": 8.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 19:21:01", "job": "PIPELINE", "step": "2025-11", "seconds": 111, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-13 19:24:13", "job": "02_build", "step": "check_exports", "seconds": 0.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-13 19:25:16", "job": "02_build", "step": "events", "seconds": 49.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-13 19:25:26", "job": "02_build", "step": "order_lines", "seconds": 10.8, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-13 19:25:35", "job": "04_corrections", "step": "classify", "seconds": 4.9, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 19:25:40", "job": "04_corrections", "step": "merge", "seconds": 4.2, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "2026-03"}
+{"at": "2026-12-13 19:26:07", "job": "03_report", "step": "hourly", "seconds": 17.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-13 19:26:18", "job": "03_report", "step": "promo_results", "seconds": 10.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 19:26:19", "job": "PIPELINE", "step": "2026-03", "seconds": 129, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-13 19:37:12", "job": "02_build", "step": "check_exports", "seconds": 0.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 19:47:51", "job": "02_build", "step": "events", "seconds": 610.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 19:48:48", "job": "02_build", "step": "order_lines", "seconds": 57.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 19:48:58", "job": "05_change", "step": "order_lines", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 19:49:22", "job": "05_change", "step": "events", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 19:49:57", "job": "04_corrections", "step": "classify", "seconds": 20.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 19:50:07", "job": "04_corrections", "step": "merge", "seconds": 9.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "full"}
+{"at": "2026-12-13 19:52:35", "job": "03_report", "step": "hourly", "seconds": 131.2, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-13 19:52:43", "job": "03_report", "step": "promo_results", "seconds": 8.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 19:52:45", "job": "PIPELINE", "step": "full", "seconds": 936, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-13 20:33:03", "job": "10_analyst_spark", "step": "report", "seconds": 69.8, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 21:50:24", "job": "PIPELINE", "step": "full", "seconds": 2684, "profile": "p4_final", "copies": 3}
+{"at": "2026-12-13 22:05:54", "job": "07_layout", "step": "write_month_zstd", "seconds": 118.8, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 22:08:31", "job": "07_layout", "step": "write_day_zstd", "seconds": 133.1, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 22:10:56", "job": "07_layout", "step": "write_day_zstd_8mb", "seconds": 126.5, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 22:13:06", "job": "07_layout", "step": "write_day_snappy", "seconds": 114.9, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 22:16:06", "job": "07_layout", "step": "write_unpartitioned_sorted", "seconds": 165.0, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 22:17:44", "job": "06_maintenance", "step": "events_compact_and_expire", "seconds": 11.1, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 22:17:50", "job": "06_maintenance", "step": "order_lines_compact_and_expire", "seconds": 4.0, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-13 22:17:54", "job": "06_maintenance", "step": "hourly_category_compact_and_expire", "seconds": 3.2, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 07:15:32", "job": "07_layout", "step": "write_month_zstd", "seconds": 126.7, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 07:17:36", "job": "07_layout", "step": "write_day_zstd", "seconds": 96.2, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 07:19:37", "job": "07_layout", "step": "write_day_zstd_8mb", "seconds": 97.3, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 07:21:33", "job": "07_layout", "step": "write_day_snappy", "seconds": 93.9, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 07:24:31", "job": "07_layout", "step": "write_unpartitioned_sorted", "seconds": 154.6, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 07:26:24", "job": "06_maintenance", "step": "events_compact_and_expire", "seconds": 14.1, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 07:26:36", "job": "06_maintenance", "step": "order_lines_compact_and_expire", "seconds": 10.6, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 07:26:46", "job": "06_maintenance", "step": "hourly_category_compact_and_expire", "seconds": 8.8, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 08:05:29", "job": "04_corrections", "step": "classify", "seconds": 35.9, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 08:05:42", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "rows": 0, "scope": "full"}
+{"at": "2026-12-14 08:05:42", "job": "04_corrections", "step": "merge", "seconds": 12.7, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok", "applied": 1884, "scope": "full"}
+{"at": "2026-12-14 08:50:23", "job": "02_build", "step": "check_exports", "seconds": 0.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 08:51:25", "job": "02_build", "step": "events", "seconds": 50.8, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 08:51:35", "job": "02_build", "step": "order_lines", "seconds": 10.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 08:51:46", "job": "04_corrections", "step": "classify", "seconds": 5.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 08:51:48", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "rows": 1884, "scope": "2026-03"}
+{"at": "2026-12-14 08:51:52", "job": "04_corrections", "step": "merge", "seconds": 5.9, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "2026-03"}
+{"at": "2026-12-14 08:52:18", "job": "03_report", "step": "hourly", "seconds": 18.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 08:52:30", "job": "03_report", "step": "promo_results", "seconds": 12.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 08:52:32", "job": "PIPELINE", "step": "2026-03", "seconds": 133, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-14 09:16:14", "job": "02_build", "step": "check_exports", "seconds": 0.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 09:17:18", "job": "02_build", "step": "events", "seconds": 51.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 09:17:33", "job": "02_build", "step": "order_lines", "seconds": 14.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 09:17:40", "job": "04_corrections", "step": "classify", "seconds": 3.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "failed: Py4JJavaError"}
+{"at": "2026-12-14 09:23:48", "job": "02_build", "step": "check_exports", "seconds": 0.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 09:24:59", "job": "02_build", "step": "events", "seconds": 58.2, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 09:25:11", "job": "02_build", "step": "order_lines", "seconds": 12.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 09:25:19", "job": "04_corrections", "step": "classify", "seconds": 5.1, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 09:25:21", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "rows": 1884, "scope": "2026-03"}
+{"at": "2026-12-14 09:25:24", "job": "04_corrections", "step": "merge", "seconds": 4.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "2026-03"}
+{"at": "2026-12-14 09:25:57", "job": "03_report", "step": "hourly", "seconds": 20.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 09:26:06", "job": "03_report", "step": "promo_results", "seconds": 8.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 09:26:07", "job": "PIPELINE", "step": "2026-03", "seconds": 143, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-14 09:28:52", "job": "06_maintenance", "step": "events_compact_and_expire", "seconds": 8.4, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 09:28:59", "job": "06_maintenance", "step": "order_lines_compact_and_expire", "seconds": 5.2, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 09:29:04", "job": "06_maintenance", "step": "hourly_category_compact_and_expire", "seconds": 4.1, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:06:49", "job": "02_build", "step": "check_exports", "seconds": 0.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:08:39", "job": "02_build", "step": "events", "seconds": 90.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:08:56", "job": "02_build", "step": "order_lines", "seconds": 16.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:09:10", "job": "04_corrections", "step": "classify", "seconds": 6.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:09:13", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "rows": 1884, "scope": "2026-03"}
+{"at": "2026-12-14 16:09:18", "job": "04_corrections", "step": "merge", "seconds": 7.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "2026-03"}
+{"at": "2026-12-14 16:09:59", "job": "03_report", "step": "hourly", "seconds": 28.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:10:09", "job": "03_report", "step": "promo_results", "seconds": 9.8, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:10:10", "job": "PIPELINE", "step": "2026-03", "seconds": 206, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-14 16:11:11", "job": "02_build", "step": "check_exports", "seconds": 2.0, "data_root": "/home/jovyan/data/history", "profile": "p5_final_aqe_off", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:12:31", "job": "02_build", "step": "events", "seconds": 57.1, "data_root": "/home/jovyan/data/history", "profile": "p5_final_aqe_off", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:12:44", "job": "02_build", "step": "order_lines", "seconds": 12.9, "data_root": "/home/jovyan/data/history", "profile": "p5_final_aqe_off", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:12:54", "job": "04_corrections", "step": "classify", "seconds": 4.7, "data_root": "/home/jovyan/data/history", "profile": "p5_final_aqe_off", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:12:57", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p5_final_aqe_off", "copies": 1, "rows": 1884, "scope": "2026-03"}
+{"at": "2026-12-14 16:13:07", "job": "04_corrections", "step": "merge", "seconds": 13.6, "data_root": "/home/jovyan/data/history", "profile": "p5_final_aqe_off", "copies": 1, "status": "ok", "applied": 1884, "scope": "2026-03"}
+{"at": "2026-12-14 16:13:50", "job": "03_report", "step": "hourly", "seconds": 34.4, "data_root": "/home/jovyan/data/history", "profile": "p5_final_aqe_off", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:14:11", "job": "03_report", "step": "promo_results", "seconds": 20.6, "data_root": "/home/jovyan/data/history", "profile": "p5_final_aqe_off", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:14:13", "job": "PIPELINE", "step": "2026-03", "seconds": 194, "profile": "p5_final_aqe_off", "copies": 1}
+{"at": "2026-12-14 16:18:21", "job": "02_build", "step": "check_exports", "seconds": 0.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:18:28", "job": "PIPELINE", "step": "2026-03", "seconds": 11, "profile": "p4_final", "copies": 1, "status": "failed", "exit_code": 137}
+{"at": "2026-12-14 16:20:41", "job": "06_maintenance", "step": "events_compact_and_expire", "seconds": 12.3, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:20:49", "job": "06_maintenance", "step": "order_lines_compact_and_expire", "seconds": 4.6, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:20:54", "job": "06_maintenance", "step": "hourly_category_compact_and_expire", "seconds": 3.9, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:24:59", "job": "02_build", "step": "check_exports", "seconds": 0.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:26:12", "job": "02_build", "step": "events", "seconds": 54.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:26:24", "job": "02_build", "step": "order_lines", "seconds": 11.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:26:26", "job": "PIPELINE", "step": "2026-03", "seconds": 93, "profile": "p4_final", "copies": 1, "status": "failed", "exit_code": 137}
+{"at": "2026-12-14 16:27:06", "job": "06_maintenance", "step": "events_compact_and_expire", "seconds": 12.7, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:27:14", "job": "06_maintenance", "step": "order_lines_compact_and_expire", "seconds": 4.3, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:27:18", "job": "06_maintenance", "step": "hourly_category_compact_and_expire", "seconds": 3.7, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:27:58", "job": "02_build", "step": "check_exports", "seconds": 1.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:29:49", "job": "02_build", "step": "events", "seconds": 64.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:30:03", "job": "02_build", "step": "order_lines", "seconds": 13.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:30:25", "job": "04_corrections", "step": "classify", "seconds": 15.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:30:29", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "rows": 1884, "scope": "2026-03"}
+{"at": "2026-12-14 16:30:37", "job": "04_corrections", "step": "merge", "seconds": 11.9, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "2026-03"}
+{"at": "2026-12-14 16:31:17", "job": "03_report", "step": "hourly", "seconds": 24.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-14 16:31:31", "job": "03_report", "step": "promo_results", "seconds": 13.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:31:33", "job": "PIPELINE", "step": "2026-03", "seconds": 220, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-14 16:34:38", "job": "02_build", "step": "check_exports", "seconds": 0.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-14 16:34:41", "job": "PIPELINE", "step": "full", "seconds": 8, "profile": "p4_final", "copies": 1, "status": "failed", "exit_code": 137}
+{"at": "2026-12-14 16:35:43", "job": "06_maintenance", "step": "events_compact_and_expire", "seconds": 13.9, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:35:51", "job": "06_maintenance", "step": "order_lines_compact_and_expire", "seconds": 5.7, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:35:57", "job": "06_maintenance", "step": "hourly_category_compact_and_expire", "seconds": 4.4, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 16:36:07", "job": "02_build", "step": "check_exports", "seconds": 0.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-14 16:49:47", "job": "PIPELINE", "step": "full", "seconds": 826, "profile": "p4_final", "copies": 1, "status": "failed", "exit_code": 137}
+es": 1, "status": "failed: ConnectionRefusedError", "scope": "full"}
+{"at": "2026-12-14 18:20:24", "job": "06_maintenance", "step": "events_compact_and_expire", "seconds": 10.8, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 18:21:01", "job": "06_maintenance", "step": "order_lines_compact_and_expire", "seconds": 3.1, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-14 18:21:05", "job": "06_maintenance", "step": "hourly_category_compact_and_expire", "seconds": 3.0, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 07:35:16", "job": "02_build", "step": "check_exports", "seconds": 1.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 07:54:54", "job": "02_build", "step": "events", "seconds": 1115.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 07:56:28", "job": "02_build", "step": "order_lines", "seconds": 94.1, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 07:56:47", "job": "05_change", "step": "order_lines", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 07:57:38", "job": "05_change", "step": "events", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 07:58:40", "job": "04_corrections", "step": "classify", "seconds": 35.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 07:58:54", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "rows": 1884, "scope": "full"}
+{"at": "2026-12-15 07:59:08", "job": "04_corrections", "step": "merge", "seconds": 28.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "full"}
+{"at": "2026-12-15 08:02:26", "job": "03_report", "step": "hourly", "seconds": 182.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 08:02:34", "job": "03_report", "step": "promo_results", "seconds": 8.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 08:02:37", "job": "PIPELINE", "step": "full", "seconds": 1653, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-15 08:05:44", "job": "contract_checks", "step": "all", "seconds": 172.3, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 08:19:29", "job": "02_build", "step": "check_exports", "seconds": 0.9, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 08:31:00", "job": "02_build", "step": "events", "seconds": 666.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 08:31:48", "job": "02_build", "step": "order_lines", "seconds": 48.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 08:31:58", "job": "05_change", "step": "order_lines", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 08:32:18", "job": "05_change", "step": "events", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 08:32:48", "job": "04_corrections", "step": "classify", "seconds": 18.1, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 08:32:56", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "rows": 1884, "scope": "full"}
+{"at": "2026-12-15 08:33:03", "job": "04_corrections", "step": "merge", "seconds": 15.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "full"}
+{"at": "2026-12-15 08:35:41", "job": "03_report", "step": "hourly", "seconds": 145.9, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 08:35:48", "job": "03_report", "step": "promo_results", "seconds": 7.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 08:35:50", "job": "PIPELINE", "step": "full", "seconds": 987, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-15 08:42:06", "job": "02_build", "step": "check_exports", "seconds": 0.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 08:51:28", "job": "02_build", "step": "events", "seconds": 536.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 08:52:07", "job": "02_build", "step": "quarantine_events", "seconds": 39.2, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 08:53:16", "job": "02_build", "step": "order_lines", "seconds": 68.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 08:53:26", "job": "05_change", "step": "order_lines", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 08:53:46", "job": "05_change", "step": "events", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 08:54:17", "job": "04_corrections", "step": "classify", "seconds": 18.1, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 08:54:24", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "rows": 1884, "scope": "full"}
+{"at": "2026-12-15 08:54:32", "job": "04_corrections", "step": "merge", "seconds": 15.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "full"}
+{"at": "2026-12-15 08:56:37", "job": "03_report", "step": "hourly", "seconds": 113.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 08:56:44", "job": "03_report", "step": "promo_results", "seconds": 6.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 08:56:46", "job": "PIPELINE", "step": "full", "seconds": 884, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-15 08:59:15", "job": "contract_checks", "step": "all", "seconds": 137.2, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 09:03:28", "job": "08_verify", "step": "2026-03", "seconds": 14.4, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok", "label": "full"}
+{"at": "2026-12-15 09:29:43", "job": "02_build", "step": "check_exports", "seconds": 0.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 09:40:39", "job": "02_build", "step": "events", "seconds": 628.8, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 09:41:22", "job": "02_build", "step": "quarantine_events", "seconds": 42.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 09:42:31", "job": "02_build", "step": "order_lines", "seconds": 69.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 09:42:39", "job": "05_change", "step": "order_lines", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 09:42:58", "job": "05_change", "step": "events", "seconds": 0.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 09:43:28", "job": "04_corrections", "step": "classify", "seconds": 17.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 09:43:35", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "rows": 1884, "scope": "full"}
+{"at": "2026-12-15 09:43:43", "job": "04_corrections", "step": "merge", "seconds": 14.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "full"}
+{"at": "2026-12-15 09:45:54", "job": "03_report", "step": "hourly", "seconds": 118.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
+{"at": "2026-12-15 09:46:01", "job": "03_report", "step": "promo_results", "seconds": 6.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-15 09:46:02", "job": "PIPELINE", "step": "full", "seconds": 982, "profile": "p4_final", "copies": 1}
