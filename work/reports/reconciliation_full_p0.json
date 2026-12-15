@@ -1,0 +1,12 @@
+{
+ "events: raw rows in the export files": 107923388,
+ "events: rows read for this scope": 107923388,
+ "events: left out, unknown event word": 0,
+ "events: left out, re-sent duplicate": 429495,
+ "events: written to lake.kk.events": 107493893,
+ "order lines: raw rows in the export files": 5310290,
+ "order lines: rows read for this scope": 5310290,
+ "order lines: left out, second export copy": 220811,
+ "order lines: app order time moved back one hour (kept)": 1274221,
+ "order lines: written to lake.kk.order_lines": 5089479
+}
