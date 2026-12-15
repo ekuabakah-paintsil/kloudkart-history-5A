@@ -1,0 +1,26 @@
+{
+ "outcomes": {
+  "applied": 1884,
+  "no_such_line": 5,
+  "duplicate": 2
+ },
+ "rows_changed_this_run": 1884,
+ "snapshot_before": 6762119779761868938,
+ "snapshot_after": 4563800706942551035,
+ "before": [
+  {
+   "promo_code": "FS2603A",
+   "lines": 4378,
+   "discount_ghs": "306360.49",
+   "net_revenue_ghs": "2147542.89"
+  }
+ ],
+ "after": [
+  {
+   "promo_code": "FS2603A",
+   "lines": 4378,
+   "discount_ghs": "613486.30",
+   "net_revenue_ghs": "1840417.08"
+  }
+ ]
+}
