@@ -1,0 +1,182 @@
+[
+ {
+  "stageId": 19,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 1,
+  "executorRunTime": 42,
+  "inputBytes": 0,
+  "shuffleReadBytes": 10727,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   42.0,
+   42.0
+  ]
+ },
+ {
+  "stageId": 16,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 1,
+  "executorRunTime": 13,
+  "inputBytes": 0,
+  "shuffleReadBytes": 6585,
+  "shuffleWriteBytes": 10727,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   13.0,
+   13.0
+  ]
+ },
+ {
+  "stageId": 14,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 1,
+  "executorRunTime": 22,
+  "inputBytes": 0,
+  "shuffleReadBytes": 6585,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   22.0,
+   22.0
+  ]
+ },
+ {
+  "stageId": 12,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 1,
+  "executorRunTime": 20,
+  "inputBytes": 0,
+  "shuffleReadBytes": 19663,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   20.0,
+   20.0
+  ]
+ },
+ {
+  "stageId": 9,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 1,
+  "executorRunTime": 97,
+  "inputBytes": 0,
+  "shuffleReadBytes": 21824,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   97.0,
+   97.0
+  ]
+ },
+ {
+  "stageId": 7,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 3,
+  "executorRunTime": 1570,
+  "inputBytes": 0,
+  "shuffleReadBytes": 3357228,
+  "shuffleWriteBytes": 19663,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   522.0,
+   533.0
+  ]
+ },
+ {
+  "stageId": 5,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 303,
+  "executorRunTime": 176248,
+  "inputBytes": 23709785,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 21824,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   188.0,
+   7822.0
+  ]
+ },
+ {
+  "stageId": 4,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 9,
+  "executorRunTime": 31829,
+  "inputBytes": 1014073,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 3357228,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   3006.0,
+   6503.0
+  ]
+ },
+ {
+  "stageId": 3,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 1,
+  "executorRunTime": 392,
+  "inputBytes": 6585,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   392.0,
+   392.0
+  ]
+ },
+ {
+  "stageId": 2,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 1,
+  "executorRunTime": 1149,
+  "inputBytes": 1678,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   1149.0,
+   1149.0
+  ]
+ },
+ {
+  "stageId": 1,
+  "name": "toPandas at /home/jovyan/work/jobs/10_analyst_logic_on_spark.py:52",
+  "numTasks": 1,
+  "executorRunTime": 554,
+  "inputBytes": 6585,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 6585,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   554.0,
+   554.0
+  ]
+ },
+ {
+  "stageId": 0,
+  "name": "parquet at NativeMethodAccessorImpl.java:0",
+  "numTasks": 448,
+  "executorRunTime": 4659,
+  "inputBytes": 0,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   1.0,
+   83.0
+  ]
+ }
+]

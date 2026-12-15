@@ -1,0 +1,167 @@
+[
+ {
+  "stageId": 15,
+  "name": "append at NativeMethodAccessorImpl.java:0",
+  "numTasks": 4,
+  "executorRunTime": 10041,
+  "inputBytes": 0,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   2542.0,
+   2549.0
+  ]
+ },
+ {
+  "stageId": 14,
+  "name": "overwrite at NativeMethodAccessorImpl.java:0",
+  "numTasks": 4,
+  "executorRunTime": 8878,
+  "inputBytes": 0,
+  "shuffleReadBytes": 14643068,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   2173.0,
+   2463.0
+  ]
+ },
+ {
+  "stageId": 11,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 4,
+  "executorRunTime": 22626,
+  "inputBytes": 0,
+  "shuffleReadBytes": 21422498,
+  "shuffleWriteBytes": 14643068,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   5664.0,
+   5771.0
+  ]
+ },
+ {
+  "stageId": 9,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 4,
+  "executorRunTime": 5891,
+  "inputBytes": 11492,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 21422498,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   2824.0,
+   2884.0
+  ]
+ },
+ {
+  "stageId": 8,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 1,
+  "executorRunTime": 32,
+  "inputBytes": 1678,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   32.0,
+   32.0
+  ]
+ },
+ {
+  "stageId": 7,
+  "name": "overwrite at NativeMethodAccessorImpl.java:0",
+  "numTasks": 30,
+  "executorRunTime": 134696,
+  "inputBytes": 0,
+  "shuffleReadBytes": 393948445,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   3322.0,
+   12314.0
+  ]
+ },
+ {
+  "stageId": 5,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 10,
+  "executorRunTime": 85067,
+  "inputBytes": 13945889,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 393948445,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   8370.0,
+   12976.0
+  ]
+ },
+ {
+  "stageId": 4,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 1,
+  "executorRunTime": 175,
+  "inputBytes": 1678,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   175.0,
+   175.0
+  ]
+ },
+ {
+  "stageId": 3,
+  "name": "parquet at NativeMethodAccessorImpl.java:0",
+  "numTasks": 41,
+  "executorRunTime": 372,
+  "inputBytes": 0,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   3.0,
+   58.0
+  ]
+ },
+ {
+  "stageId": 2,
+  "name": "collect at /home/jovyan/work/tools/../jobs/common.py:154",
+  "numTasks": 1,
+  "executorRunTime": 400,
+  "inputBytes": 0,
+  "shuffleReadBytes": 53250,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   400.0,
+   400.0
+  ]
+ },
+ {
+  "stageId": 0,
+  "name": "collect at /home/jovyan/work/tools/../jobs/common.py:154",
+  "numTasks": 4,
+  "executorRunTime": 17051,
+  "inputBytes": 11492,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 53250,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   6624.0,
+   6834.0
+  ]
+ }
+]

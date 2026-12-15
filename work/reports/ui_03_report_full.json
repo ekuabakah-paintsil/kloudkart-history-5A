@@ -1,0 +1,452 @@
+[
+ {
+  "stageId": 226,
+  "name": "toPandas at /home/jovyan/work/tools/../jobs/03_marts_and_report.py:169",
+  "numTasks": 1,
+  "executorRunTime": 2,
+  "inputBytes": 0,
+  "shuffleReadBytes": 24165,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   2.0,
+   2.0
+  ]
+ },
+ {
+  "stageId": 222,
+  "name": "toPandas at /home/jovyan/work/tools/../jobs/03_marts_and_report.py:169",
+  "numTasks": 1,
+  "executorRunTime": 372,
+  "inputBytes": 0,
+  "shuffleReadBytes": 26595,
+  "shuffleWriteBytes": 24165,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   372.0,
+   372.0
+  ]
+ },
+ {
+  "stageId": 219,
+  "name": "toPandas at /home/jovyan/work/tools/../jobs/03_marts_and_report.py:169",
+  "numTasks": 1,
+  "executorRunTime": 371,
+  "inputBytes": 0,
+  "shuffleReadBytes": 26595,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   371.0,
+   371.0
+  ]
+ },
+ {
+  "stageId": 216,
+  "name": "toPandas at /home/jovyan/work/tools/../jobs/03_marts_and_report.py:169",
+  "numTasks": 1,
+  "executorRunTime": 36,
+  "inputBytes": 2252,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 14011,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   36.0,
+   36.0
+  ]
+ },
+ {
+  "stageId": 215,
+  "name": "toPandas at /home/jovyan/work/tools/../jobs/03_marts_and_report.py:169",
+  "numTasks": 1,
+  "executorRunTime": 224,
+  "inputBytes": 2252,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 12584,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   224.0,
+   224.0
+  ]
+ },
+ {
+  "stageId": 214,
+  "name": "toPandas at /home/jovyan/work/tools/../jobs/03_marts_and_report.py:169",
+  "numTasks": 1,
+  "executorRunTime": 22,
+  "inputBytes": 2252,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   22.0,
+   22.0
+  ]
+ },
+ {
+  "stageId": 213,
+  "name": "toPandas at /home/jovyan/work/tools/../jobs/03_marts_and_report.py:169",
+  "numTasks": 6,
+  "executorRunTime": 590,
+  "inputBytes": 107940,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   98.0,
+   108.0
+  ]
+ },
+ {
+  "stageId": 212,
+  "name": "toPandas at /home/jovyan/work/tools/../jobs/03_marts_and_report.py:169",
+  "numTasks": 1,
+  "executorRunTime": 16,
+  "inputBytes": 2252,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   16.0,
+   16.0
+  ]
+ },
+ {
+  "stageId": 211,
+  "name": "toPandas at /home/jovyan/work/tools/../jobs/03_marts_and_report.py:169",
+  "numTasks": 5,
+  "executorRunTime": 40,
+  "inputBytes": 2252,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   8.0,
+   13.0
+  ]
+ },
+ {
+  "stageId": 210,
+  "name": "toPandas at /home/jovyan/work/tools/../jobs/03_marts_and_report.py:169",
+  "numTasks": 6,
+  "executorRunTime": 650,
+  "inputBytes": 107940,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   110.0,
+   112.0
+  ]
+ },
+ {
+  "stageId": 209,
+  "name": "createOrReplace at NativeMethodAccessorImpl.java:0",
+  "numTasks": 1,
+  "executorRunTime": 86,
+  "inputBytes": 0,
+  "shuffleReadBytes": 24165,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   86.0,
+   86.0
+  ]
+ },
+ {
+  "stageId": 205,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 1,
+  "executorRunTime": 465,
+  "inputBytes": 0,
+  "shuffleReadBytes": 26595,
+  "shuffleWriteBytes": 24165,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   465.0,
+   465.0
+  ]
+ },
+ {
+  "stageId": 202,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 1,
+  "executorRunTime": 1100,
+  "inputBytes": 0,
+  "shuffleReadBytes": 26595,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   1100.0,
+   1100.0
+  ]
+ },
+ {
+  "stageId": 199,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 1,
+  "executorRunTime": 36,
+  "inputBytes": 2252,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 14011,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   36.0,
+   36.0
+  ]
+ },
+ {
+  "stageId": 198,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 1,
+  "executorRunTime": 259,
+  "inputBytes": 2252,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 12584,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   259.0,
+   259.0
+  ]
+ },
+ {
+  "stageId": 197,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 1,
+  "executorRunTime": 21,
+  "inputBytes": 2252,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   21.0,
+   21.0
+  ]
+ },
+ {
+  "stageId": 196,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 5,
+  "executorRunTime": 1023,
+  "inputBytes": 2252,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   213.0,
+   305.0
+  ]
+ },
+ {
+  "stageId": 195,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 6,
+  "executorRunTime": 756,
+  "inputBytes": 107940,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   134.0,
+   181.0
+  ]
+ },
+ {
+  "stageId": 194,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 1,
+  "executorRunTime": 51,
+  "inputBytes": 2252,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   51.0,
+   51.0
+  ]
+ },
+ {
+  "stageId": 193,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 6,
+  "executorRunTime": 417,
+  "inputBytes": 107940,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   70.0,
+   72.0
+  ]
+ },
+ {
+  "stageId": 192,
+  "name": "overwrite at NativeMethodAccessorImpl.java:0",
+  "numTasks": 4,
+  "executorRunTime": 1279,
+  "inputBytes": 0,
+  "shuffleReadBytes": 4477169,
+  "shuffleWriteBytes": 0,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   321.0,
+   325.0
+  ]
+ },
+ {
+  "stageId": 182,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 4,
+  "executorRunTime": 1218,
+  "inputBytes": 0,
+  "shuffleReadBytes": 5613767,
+  "shuffleWriteBytes": 4477169,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   306.0,
+   315.0
+  ]
+ },
+ {
+  "stageId": 173,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 4,
+  "executorRunTime": 2654,
+  "inputBytes": 0,
+  "shuffleReadBytes": 16667760,
+  "shuffleWriteBytes": 3507747,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   715.0,
+   722.0
+  ]
+ },
+ {
+  "stageId": 168,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 5,
+  "executorRunTime": 83361,
+  "inputBytes": 0,
+  "shuffleReadBytes": 228188180,
+  "shuffleWriteBytes": 14102252,
+  "memoryBytesSpilled": 2686908632,
+  "diskBytesSpilled": 100741037,
+  "task_ms_median_max": [
+   20738.0,
+   20784.0
+  ]
+ },
+ {
+  "stageId": 166,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 4,
+  "executorRunTime": 30473,
+  "inputBytes": 0,
+  "shuffleReadBytes": 103658203,
+  "shuffleWriteBytes": 2565508,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   7688.0,
+   7817.0
+  ]
+ },
+ {
+  "stageId": 164,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 4,
+  "executorRunTime": 1461,
+  "inputBytes": 0,
+  "shuffleReadBytes": 5895860,
+  "shuffleWriteBytes": 2106020,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   341.0,
+   565.0
+  ]
+ },
+ {
+  "stageId": 161,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 182,
+  "executorRunTime": 71819,
+  "inputBytes": 4071804,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 228188180,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   350.0,
+   2035.0
+  ]
+ },
+ {
+  "stageId": 160,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 182,
+  "executorRunTime": 61523,
+  "inputBytes": 4071804,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 103658203,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   299.0,
+   1578.0
+  ]
+ },
+ {
+  "stageId": 159,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 187,
+  "executorRunTime": 106848,
+  "inputBytes": 5728444,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 4743368,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   548.0,
+   1021.0
+  ]
+ },
+ {
+  "stageId": 158,
+  "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
+  "numTasks": 187,
+  "executorRunTime": 101561,
+  "inputBytes": 5728444,
+  "shuffleReadBytes": 0,
+  "shuffleWriteBytes": 1152492,
+  "memoryBytesSpilled": 0,
+  "diskBytesSpilled": 0,
+  "task_ms_median_max": [
+   481.0,
+   1982.0
+  ]
+ }
+]
