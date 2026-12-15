@@ -1,0 +1,16 @@
+{
+ "events: event_id is never empty": 0,
+ "events: one row per event_id": 0,
+ "order_lines: order_id and line_no are never empty": 0,
+ "order_lines: one row per order_id + line_no": 0,
+ "events: event_type is one of the known words": 0,
+ "order_lines: status is one of the known statuses": 0,
+ "events: event_ts inside the history": 0,
+ "order_lines: order_ts inside the history": 0,
+ "order_lines: quantity positive, price not negative": 0,
+ "order_lines: discount between 0 and the line value": 0,
+ "order_lines: ts_corrected only on app orders": 0,
+ "order_lines: corrected time is exactly 1 hour before the exported one": 0,
+ "hourly_category: one row per hour and category": 0,
+ "promo_results: one row per promotion": 0
+}
