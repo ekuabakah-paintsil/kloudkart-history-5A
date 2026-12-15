@@ -251,8 +251,8 @@ put("impact_F03_window_lines_after_fix", fixed.count())
 fix = {r.promo_code: float(r.v) for r in hit.groupBy("promo_code").agg(F.sum("correct_discount_ghs").alias("v")).collect()}
 rec = {r.promo_code: float(r.v) for r in o.where(F.col("promo_code").isin(list(fix)))
        .groupBy("promo_code").agg(F.sum(rev).alias("v")).collect()}
-for k in fix:
-    put(f"impact_F05_{k}_revenue_recorded_vs_corrected", f"{rec[k]:,.2f} vs {rec[k] - fix[k]:,.2f}")
+for k, v in fix.items():
+    put(f"impact_F05_{k}_revenue_recorded_vs_corrected", f"{rec[k]:,.2f} vs {rec[k] - v:,.2f}")
 
 # The reseller's share of promotion-window revenue
 # when() without otherwise() is null for other customers, and sum() skips nulls

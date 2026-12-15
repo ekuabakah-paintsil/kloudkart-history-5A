@@ -3,20 +3,20 @@
 **Author:** Ekua Micah Abakah-Paintsil
 Every figure comes from the files in `work/reports/` (named next to each table), produced on the pinned containers. No figure is typed from memory or estimated.
 
-## Target
-1. Explain **why Adwoa's script fails**, with three numbers: peak memory, the largest scale that survives, and what the same work costs on Spark (topic 1 continued).
-2. Set the Spark run against it using **UI evidence**: stages, shuffle, spill, skew (topics 8 and 8 continued).
-3. Show the **tuning steps** (partitioning, shuffle settings, adaptive execution) as measured before/after rows.
-4. Compare **file layouts** with real file counts, file sizes, compression, bytes scanned and runtime, and choose the one that matches how Adwoa and lab 5B will query.
-5. Say whether the targets held: a **full rebuild under 20 minutes** and **one month under 3 minutes**, measured on the lab machine.
+## What this report answers
+1. **Why Adwoa's script fails**, with three numbers: peak memory, the largest scale that survives, and what the same work costs on Spark.
+2. **The Spark run set against it**, with UI evidence: stages, shuffle, spill, skew.
+3. **The tuning steps** (partitioning, shuffle settings, adaptive execution), as measured before/after rows.
+4. **File layouts compared** with real file counts, file sizes, compression, bytes scanned and runtime, and the one chosen to match how Adwoa and lab 5B will query.
+5. **Whether the targets held**: a **full rebuild under 20 minutes** and **one month under 3 minutes**, measured on the lab machine.
 
 ## Method
 - **Hardware:** laptop = `pandas` service, **2 CPUs / 2 GB, no swap**. Spark = `spark` service, **4 CPUs / 6 GB, no swap**. Limits unchanged. Host: Intel Core i7-10510U (4 cores, 8 threads, 1.8 GHz base), 32 GB RAM, Windows with Docker Desktop on WSL2.
 - **Peak memory:** `tools/peak_mem.ps1` polls `docker stats` every second during the run. The single-machine job also records its own peak (`ru_maxrss`).
 - **Largest surviving scale:** `tools/baseline_survival.ps1` generates my cohort's history at 0.01, 0.02, 0.05 and 0.1 in new folders (`gen_scale.sh`), runs Adwoa's unchanged script on each and on the full history, and records exit code, time and peak memory in `reports/baseline_survival.csv`.
 - **Same work on Spark:** `10_analyst_logic_on_spark.py` is her logic line for line, mistakes included (`reports/analyst_logic_spark.csv`). Her script only survives at 1–2% of the history, and on the full history it never prints a result, so there is nothing at full size to compare cell by cell. The port was checked against what her logic must produce: the same 43 of 74 promotions with zero views (the old event words only), which `01_diagnose.py` found independently. That is what makes the speed comparison fair.
-- **UI evidence:** each Spark job saves its stage metrics through the UI's REST API (`reports/ui_*.json`). Event logs keep the full UI in the history server (http://localhost:18080).
-- **Timing:** only actions are timed (topic 3). Each figure is the first run plus the median of the warm runs.
+- **UI evidence:** each Spark job saves its stage metrics through the UI's REST API (`reports/ui_*.json`). Event logs keep the full UI in the history server (http://localhost:18080). Screenshots: `reports/ui_history_all_runs.png` (the history server's list of runs on 13 Dec), `reports/ui_runA_stage7_events_read.png` and `reports/ui_runB_stage7_events_read.png` (the events read stage in run A: 24 min, 303 tasks, max task 2.4 min, 4.8 GiB spilled to disk; and in run B: 11 min, 689 tasks, max task 33 s, no spill).
+- **Timing:** only actions are timed. Each figure is the first run plus the median of the warm runs.
 
 ## Results 1: why the laptop dies
 
@@ -40,7 +40,7 @@ Source: `reports/baseline_survival.csv` and `reports/baseline_*.log` (two runs; 
 - Each row is held as Python objects (strings for ids, types and cities), several times larger than on disk. Then `merge` with products makes a **second full copy**, and `pd.concat` briefly holds the pieces **and** the result.
 - Inside the loop, each of the 74 promotions scans all rows again. That is slow, but it is not what kills the script. Memory is.
 
-**What the failure does NOT prove** (topic 1 continued): that a cluster is needed. The same machine survives once the job stops loading everything at once (Results 3).
+**What the failure does NOT prove:** that a cluster is needed. The same machine survives once the job stops loading everything at once (Results 3).
 
 ## Results 2: what Spark does differently (UI evidence)
 
@@ -126,7 +126,7 @@ Every run below is one cold run after `docker compose restart spark` (full rebui
 **Every month reprocess equals the full rebuild** (`08_verify_month.py`, row counts plus a checksum of every value, per table): 2025-11 MATCH, 2026-03 MATCH, on every attempt above.
 
 
-### Tuning steps, one change at a time (topic 7 continued)
+### Tuning steps, one change at a time
 
 | Step | Hypothesis, written before the run | Before | After | Change | Held? |
 |---|---|---|---|---|---|
@@ -136,7 +136,7 @@ Every run below is one cold run after `docker compose restart spark` (full rebui
 | D → E (all steps in one Spark session) | Starting Spark once instead of four times saves start-up and lets later steps reuse cached metadata | pipeline 1,071 s | 936 s | −13% | Yes. Events step unchanged (610.7 s); the gain is in the other steps. |
 | AQE on → off (`p4_final` → `p5_final_aqe_off`, one month: 2026-03, cold start each) | AQE is already merging the mostly-empty shuffle partitions; turning it off will be slower | AQE on: 206 s (and 143 s, 220 s in two other runs) | AQE off: 194 s | inside the noise | **No measurable time effect at one month's size.** UI (`ui_02_build_2026-03_aqe_on/off.json`): with AQE the dedupe-and-write ran as **30 tasks** and the small stages as 1–4; without it, **200 tasks** each, most empty (median task 17 ms, because March has 31 days). Results identical (`08_verify_month`: MATCH). The read stage, which AQE cannot touch, differed by 68% between the two runs (126 s vs 75 s of task time), which is the machine's noise. Kept on: it removes about 170 empty tasks per shuffle at no cost, and matters more as months grow. |
 
-Keep the rows that made things **worse** in the table. A report with no failed experiments is one somebody edited (topic 7 continued).
+Rows that did not help stay in the table: the 32 shuffle partitions in A → B made the dedupe slower and were rejected, and turning AQE off gained nothing.
 
 
 ### Where the final rebuild spends its time, and what would cut it next
