@@ -1,12 +1,23 @@
-Every job writes its own evidence here when it runs: runs.jsonl (one line per timed step),
-ui_<job>.json (Spark UI stage metrics), and the *.json / *.csv files named in the top-level README.md.
-This folder starts empty; the documents quote only figures produced in it on the pinned containers.
+# Evidence
 
-Also kept here:
-- promo_results_p0.csv, promo_results_runC.csv, promo_results_runD.csv, promo_results_p4old.csv
-  (an earlier run on the p4 profile) and promo_results_final_check.csv: the promotion table saved
-  after each tuning run. All five are byte-identical to promo_results.csv, which shows that no
-  tuning step changed an answer (runtime report, tuning steps).
-- ui_history_all_runs.png, ui_runA_stage7_events_read.png, ui_runB_stage7_events_read.png:
-  Spark UI screenshots described in the runtime report (UI evidence).
-- x3/: the same pipeline on every file read three times (runtime report, Spark at x3).
+Every job writes its own evidence here when it runs, grouped by topic. The documents quote only figures produced in these files on the pinned containers.
+
+| Folder | What is in it | Written by |
+|---|---|---|
+| `runs.jsonl` (top level) | one line per timed step of every run, and one `PIPELINE` line per whole run (finished or failed) | every Spark job, `run_pipeline.sh` |
+| `diagnosis/` | `diagnosis_counts.md` (to read) and `.json`: every data problem, counted | `01_diagnose.py` |
+| `reconciliation/` | `reconciliation_<scope>.json`: every raw row accounted for (full, one month, and the untuned run `_full_p0`) | `02_build_curated.py` |
+| `data_quality/` | `quarantine_<source>_<scope>.csv` (rows that broke a rule, with the reason), `schema_report.json`, `contract_checks.json`, `open_checks.json` | `common.py`, `contract_checks.py`, `open_checks.py` |
+| `corrections/` | `corrections_audit.csv` (every Finance row and its outcome), `corrections_before_after*.json` (the tagged versions compared, and the re-run that changed nothing) | `04_apply_corrections.py` |
+| `promotions/` | `promo_results.csv` (one row per promotion), `promo_summary.json` (headline figures), `promo_breakeven.csv` (the improvement) | `03_marts_and_report.py`, `11_breakeven_margin.py` |
+| `single_machine/` | `baseline_survival.csv` and `baseline_*.log` (Adwoa's script on the 2 GB laptop), `single_machine_*` (the single-machine job), `analyst_logic_spark.csv`, `engine_comparison.json` | `baseline_survival.ps1`, `09_single_machine.py`, `10_analyst_logic_on_spark.py`, `compare_engines.py` |
+| `spark_ui/` | `ui_<job>.json` (stage metrics from the Spark UI's REST API) and three UI screenshots | every Spark job |
+| `layout/` | `layout_experiment.json`, `change_request.json` | `07_layout_experiment.py`, `05_change_request.py` |
+| `maintenance/` | `maintenance.json`: files, sizes and snapshots before and after housekeeping | `06_maintenance.py` |
+| `verification/` | `month_fingerprints.json`: a one-month reprocess compared with the full rebuild | `08_verify_month.py` |
+| `x3/` | the same pipeline with every file read three times, in the same folders | any job run with `KK_COPIES=3` |
+
+Also kept:
+- `promotions/promo_results_p0.csv`, `_runC.csv`, `_runD.csv`, `_p4old.csv` (an earlier run on the p4 profile) and `_final_check.csv`: the promotion table saved after each tuning run. All five are byte-identical to `promo_results.csv`, which shows that no tuning step changed an answer (runtime report, tuning steps).
+- `spark_ui/ui_history_all_runs.png`, `ui_runA_stage7_events_read.png`, `ui_runB_stage7_events_read.png`: described in the runtime report (UI evidence).
+- `data_quality/export_check_cache.json` is written on every run but kept out of git: it records file sizes and times on one machine, not evidence.

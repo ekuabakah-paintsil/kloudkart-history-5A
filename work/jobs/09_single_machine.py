@@ -30,7 +30,7 @@ import pyarrow.parquet as pq
 # --data: the raw history; --out: where results go; --tmp: scratch space for pass 1; --copies 3 = triple volume
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", default="/home/jovyan/data/history")
-ap.add_argument("--out", default="/home/jovyan/work/reports")
+ap.add_argument("--out", default="/home/jovyan/work/reports/single_machine")
 ap.add_argument("--tmp", default="/tmp/kk_single")
 ap.add_argument("--copies", type=int, default=1)
 a = ap.parse_args()
@@ -143,6 +143,7 @@ for p in promos.itertuples():
                 "orders": int(w.orders.sum()), "net_revenue_ghs": round(float(w.net_revenue_ghs.sum()), 2),
                 "discount_given_ghs": round(float(w.discount_ghs.sum()), 2)})
 # the results and the run's own measurements (time, peak memory)
+os.makedirs(a.out, exist_ok=True)
 pd.DataFrame(res).to_csv(f"{a.out}/single_machine_windows_x{a.copies}.csv", index=False)
 run = {"copies": a.copies, "event_rows_read": rows_read, "order_lines": lines,
        "seconds": round(time.time() - t0), "peak_memory_mb": round(peak_mb())}

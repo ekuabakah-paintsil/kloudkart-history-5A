@@ -167,7 +167,7 @@ with C.Timer("03_report", "promo_results"):
 
     # 74 rows: small enough to bring into pandas for the CSV and the summary
     pdf = results.toPandas()
-    pdf.to_csv(f"{C.REPORTS}/promo_results.csv", index=False)
+    pdf.to_csv(C.report_path("promotions", "promo_results.csv"), index=False)
     # flash sales have codes starting with 'FS'
     flash = pdf[pdf.promo_code.str.startswith("FS")]
     summary = {"promotions": len(pdf), "with_4_clean_weeks": int((pdf.baseline_weeks == 4).sum()),
@@ -177,7 +177,7 @@ with C.Timer("03_report", "promo_results"):
                "extra_net_revenue_ex_reseller_ghs": float(pdf.extra_net_revenue_ex_reseller_ghs.sum()),
                "discount_given_ghs": float(pdf.discount_given_ghs.sum()),
                "pending_lines_in_windows": int(pdf.pending_lines_in_window.sum())}
-    C.save_json(f"{C.REPORTS}/promo_summary.json", summary)   # headline figures for the memo
+    C.save_json(C.report_path("promotions", "promo_summary.json"), summary)   # headline figures for the memo
     print(json.dumps(summary, indent=1))
-C.ui_evidence(spark, f"03_report_{month or 'full'}")   # Spark UI stage metrics -> reports/ui_03_report_<scope>.json
+C.ui_evidence(spark, f"03_report_{month or 'full'}")   # Spark UI stage metrics -> reports/spark_ui/ui_03_report_<scope>.json
 spark.stop()

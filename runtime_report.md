@@ -13,9 +13,9 @@ Every figure comes from the files in `work/reports/` (named next to each table),
 ## Method
 - **Hardware:** laptop = `pandas` service, **2 CPUs / 2 GB, no swap**. Spark = `spark` service, **4 CPUs / 6 GB, no swap**. Limits unchanged. Host: Intel Core i7-10510U (4 cores, 8 threads, 1.8 GHz base), 32 GB RAM, Windows with Docker Desktop on WSL2.
 - **Peak memory:** `tools/peak_mem.ps1` polls `docker stats` every second during the run. The single-machine job also records its own peak (`ru_maxrss`).
-- **Largest surviving scale:** `tools/baseline_survival.ps1` generates my cohort's history at 0.01, 0.02, 0.05 and 0.1 in new folders (`gen_scale.sh`), runs Adwoa's unchanged script on each and on the full history, and records exit code, time and peak memory in `reports/baseline_survival.csv`.
-- **Same work on Spark:** `10_analyst_logic_on_spark.py` is her logic line for line, mistakes included (`reports/analyst_logic_spark.csv`). Her script only survives at 1–2% of the history, and on the full history it never prints a result, so there is nothing at full size to compare cell by cell. The port was checked against what her logic must produce: the same 43 of 74 promotions with zero views (the old event words only), which `01_diagnose.py` found independently. That is what makes the speed comparison fair.
-- **UI evidence:** each Spark job saves its stage metrics through the UI's REST API (`reports/ui_*.json`). Event logs keep the full UI in the history server (http://localhost:18080). Screenshots: `reports/ui_history_all_runs.png` (the history server's list of runs on 13 Dec), `reports/ui_runA_stage7_events_read.png` and `reports/ui_runB_stage7_events_read.png` (the events read stage in run A: 24 min, 303 tasks, max task 2.4 min, 4.8 GiB spilled to disk; and in run B: 11 min, 689 tasks, max task 33 s, no spill).
+- **Largest surviving scale:** `tools/baseline_survival.ps1` generates my cohort's history at 0.01, 0.02, 0.05 and 0.1 in new folders (`gen_scale.sh`), runs Adwoa's unchanged script on each and on the full history, and records exit code, time and peak memory in `reports/single_machine/baseline_survival.csv`.
+- **Same work on Spark:** `10_analyst_logic_on_spark.py` is her logic line for line, mistakes included (`reports/single_machine/analyst_logic_spark.csv`). Her script only survives at 1–2% of the history, and on the full history it never prints a result, so there is nothing at full size to compare cell by cell. The port was checked against what her logic must produce: the same 43 of 74 promotions with zero views (the old event words only), which `01_diagnose.py` found independently. That is what makes the speed comparison fair.
+- **UI evidence:** each Spark job saves its stage metrics through the UI's REST API (`reports/spark_ui/ui_*.json`). Event logs keep the full UI in the history server (http://localhost:18080). Screenshots: `reports/spark_ui/ui_history_all_runs.png` (the history server's list of runs on 13 Dec), `reports/spark_ui/ui_runA_stage7_events_read.png` and `reports/spark_ui/ui_runB_stage7_events_read.png` (the events read stage in run A: 24 min, 303 tasks, max task 2.4 min, 4.8 GiB spilled to disk; and in run B: 11 min, 689 tasks, max task 33 s, no spill).
 - **Timing:** only actions are timed. Each figure is the first run plus the median of the warm runs.
 
 ## Results 1: why the laptop dies
@@ -27,9 +27,9 @@ Every figure comes from the files in `work/reports/` (named next to each table),
 | scale 0.05 | Adwoa's script | **137** (killed while still reading the event files) | 45 s | 1,613 MiB sampled | 2 CPU / 2 GB |
 | scale 0.1 | Adwoa's script | **137** (same) | 41 s | 690 MiB sampled (killed between two samples) | 2 CPU / 2 GB |
 | full history (107.9M events) | Adwoa's script | **137** (same) | 35 s | 1,815 MiB sampled | 2 CPU / 2 GB |
-| full history | same logic on Spark | **0** | **69.8 s** | ≤ 6 GB (`reports/ui_10_analyst_spark.json`) | 4 CPU / 6 GB |
+| full history | same logic on Spark | **0** | **69.8 s** | ≤ 6 GB (`reports/spark_ui/ui_10_analyst_spark.json`) | 4 CPU / 6 GB |
 
-Source: `reports/baseline_survival.csv` and `reports/baseline_*.log` (two runs; the second, with the fixed script, is the one in the table). Peak memory is sampled once a second by `docker stats`, so a run killed between two samples shows less than 2 GB; exit code 137 is the definite signal.
+Source: `reports/single_machine/baseline_survival.csv` and `reports/single_machine/baseline_*.log` (two runs; the second, with the fixed script, is the one in the table). Peak memory is sampled once a second by `docker stats`, so a run killed between two samples shows less than 2 GB; exit code 137 is the definite signal.
 
 **The three numbers in one sentence:** on the 2 CPU / 2 GB laptop, Adwoa's script is killed (exit 137) on the full history; the largest history it survives is **2% (2.17M events)**; the identical logic on Spark (4 CPU / 6 GB) finishes the full history in **69.8 s** (`10_analyst_logic_on_spark.py`), and reproduces her report's main error: **43 of 74 promotions show zero views**, exactly what the diagnosis found.
 
@@ -51,7 +51,7 @@ Source: `reports/baseline_survival.csv` and `reports/baseline_*.log` (two runs; 
 | `02_build`, split fix (run B), read stage | | | | | none | max task 33 s; stage took 11 min, 45 min of task time |
 | `02_build`, one shuffle (run C) | | | | 7.7 GiB (read stage) | none | write stage: 165 tasks, 14 min, 54 min of task time, CPU-bound in the sort-based dedupe |
 
-Source: `reports/ui_10_analyst_spark.json`, `reports/ui_02_build_full.json`, history-server screenshots.
+Source: `reports/spark_ui/ui_10_analyst_spark.json`, `reports/spark_ui/ui_02_build_full.json`, history-server screenshots.
 
 What to read from it:
 - **Spark never holds the whole history.** Each task reads one split and passes on only partial results. Her logic on Spark moved 3.3 MiB between tasks in total and spilled nothing: each task keeps only running counts per promotion. Her script on the same history tried to load every event into memory and was killed at the 2 GB limit 35 s in, still loading the clickstream; even a 2% copy peaked at 1,014 MiB.
@@ -93,7 +93,7 @@ raw exports ──02 build──► events, order_lines ──05 change (once)�
 | Rebuilds end to end from the exports and `.env` | `tools/run_pipeline.sh` runs 02→05→04→03 and stops at the first failure | Full rebuild into empty tables: 936 s (15.6 min), run E, 2026-12-13 19:37–19:52 UTC (`runs.jsonl`). Latest, with the quarantine and contract rules: **884 s (14.7 min)**, 2026-12-15 08:42–08:56 UTC (events 536.7 s, quarantine pass 39.2 s). Final code, which also writes the quarantine CSVs and `schema_report.json`: **982 s (16.4 min)**, 2026-12-15 09:29 UTC (events 628.8 s, quarantine pass 42.7 s), with every count and answer identical to the 08:42 run. The same code took 1,653 s at 07:35 that morning on a laptop that had run for days without a restart: every stage was about 1.9× slower with the same tasks, data and no spill (`ui_02_build_full.json`), and the run after a restart took 987 s. Recorded as the machine's noise, not a result |
 | Explicit schemas on every source | `common.py`: 2 clickstream, 2 order, products, promotions and corrections schemas. No inference anywhere | `grep inferSchema work/jobs` finds nothing |
 | Built-in functions only on the hot path | No `udf` or `pandas_udf` in `work/jobs`. Mapping words uses `create_map`; times use `date_trunc` and intervals | `grep -n udf work/jobs/*.py` finds nothing |
-| Single month = full rebuild | `08_verify_month.py`: row count + order-independent checksum of every column, per table | `reports/month_fingerprints.json`: 2025-11 MATCH (4,670,547 / 220,811 / 3,600), 2026-03 MATCH (4,951,418 / 233,853 / 3,720) |
+| Single month = full rebuild | `08_verify_month.py`: row count + order-independent checksum of every column, per table | `reports/verification/month_fingerprints.json`: 2025-11 MATCH (4,670,547 / 220,811 / 3,600), 2026-03 MATCH (4,951,418 / 233,853 / 3,720) |
 | Every raw row accounted for | `lake.kk.reconciliation`, written each run; the job fails if it does not balance | Data findings, Reconciliation table |
 
 Why a month is hard to reprocess (and how it is done): a month's events can sit in later folders (late arrival, F-07), and November 2025's orders sit in two exports (F-02). So `--month` reads every folder that can hold the month, filters on the event's **own** time, removes duplicates the same way as the full rebuild, and replaces only that month's rows in one commit (ADR-002).
@@ -162,7 +162,7 @@ Not built, in order of value:
 
 ## Results 5: file layout (Evaluate)
 
-`07_layout_experiment.py` uses the same rows each time (events from 2026-04-01 to 2026-10-01, 31,599,681 rows), with only the layout changed. Source: `reports/layout_experiment.json`.
+`07_layout_experiment.py` uses the same rows each time (events from 2026-04-01 to 2026-10-01, 31,599,681 rows), with only the layout changed. Source: `reports/layout/layout_experiment.json`.
 
 How it is measured:
 - Times are the first run and the median of the other two. Each run builds a fresh query, so no run reuses the previous run's shuffle output.
@@ -184,7 +184,7 @@ The two "daily, zstd" rows hold identical files: every daily file is about 2.7 M
 | raw folders, as delivered | 8,843 | 34.4 KB | 15.53 / 7.33 s | 8,843 | 311.7 |
 | curated table, same days | 93 (639 skipped) | 2.1 MB | 1.15 / 1.08 s | 93 | 198.4 |
 
-| Housekeeping (`06_maintenance.py --keep-days 0 --keep-last 3`, `reports/maintenance.json`) | Before | After |
+| Housekeeping (`06_maintenance.py --keep-days 0 --keep-last 3`, `reports/maintenance/maintenance.json`) | Before | After |
 |---|---|---|
 | events: live data files / average size | 732 / 2.29 MB | 732 / 2.29 MB |
 | order_lines: live data files / average size | 728 / 0.14 MB | 728 / 0.14 MB |

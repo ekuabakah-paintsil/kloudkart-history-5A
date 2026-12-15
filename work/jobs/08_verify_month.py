@@ -38,7 +38,7 @@ for name, ts in (("events", "event_ts"), ("order_lines", "order_ts"), ("hourly_c
     fp[name] = [r[0], str(r[1])]
 
 # fingerprints are kept in one file, per month and per label, so the two runs can be compared
-path = f"{C.REPORTS}/month_fingerprints.json"
+path = C.report_path("verification", "month_fingerprints.json")
 saved = C.load_json(path, {})
 saved.setdefault(a.month, {})[a.label] = fp
 # once both labels exist for the month, write the verdict

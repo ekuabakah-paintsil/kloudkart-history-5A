@@ -20,7 +20,7 @@ import json
 import common as C
 
 spark = C.spark_session("05A-05-change-request")
-# what changed, per table, saved to reports/change_request.json
+# what changed, per table, saved to reports/layout/change_request.json
 report = {}
 
 
@@ -72,6 +72,6 @@ for name, ts in (("order_lines", "order_ts"), ("events", "event_ts")):
     assert report[name]["query_across_layouts_unchanged"], "a query across the two layouts changed its answer"
 
 # saved for the documents (ADR-006)
-C.save_json(f"{C.REPORTS}/change_request.json", report)
+C.save_json(C.report_path("layout", "change_request.json"), report)
 print(json.dumps(report, indent=1))
 spark.stop()

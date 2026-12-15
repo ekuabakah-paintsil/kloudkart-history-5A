@@ -7,7 +7,7 @@
 - **Mid-lab, two requests arrived:** Finance wants each corrected line to say why, and Adwoa now asks about the last 90 days by day.
 
 ## Experiment (`07_layout_experiment.py`)
-**Setup:** the same rows (events from 2026-04-01 to 2026-10-01, 31,599,681 rows) were written five ways, and three queries were timed on each, 3 runs. Each run builds a fresh query, so no run reuses an earlier run's shuffle output. Files and bytes read come from the scan node of each query in the Spark UI's SQL tab (Iceberg's "number of result data files", "number of skipped data files", "total data file size (bytes)"). Q2's promotion is FS2609C. Source: `work/reports/layout_experiment.json`.
+**Setup:** the same rows (events from 2026-04-01 to 2026-10-01, 31,599,681 rows) were written five ways, and three queries were timed on each, 3 runs. Each run builds a fresh query, so no run reuses an earlier run's shuffle output. Files and bytes read come from the scan node of each query in the Spark UI's SQL tab (Iceberg's "number of result data files", "number of skipped data files", "total data file size (bytes)"). Q2's promotion is FS2609C. Source: `work/reports/layout/layout_experiment.json`.
 
 **Queries:**
 - Q1: the last 90 days by day and category
@@ -49,7 +49,7 @@ Write times (same run, `runs.jsonl` 2026-12-14): monthly 126.7 s, daily zstd 96.
    - the row counts are unchanged;
    - a 120-day query spanning both layouts gives the same answer before and after.
 
-   Results (`work/reports/change_request.json`):
+   Results (`work/reports/layout/change_request.json`):
 
    | Table | Rows before → after | Data files before → after | Files rewritten | Query across both layouts | Partitioned by |
    |---|---|---|---|---|---|

@@ -5,7 +5,9 @@
 # Peak memory is sampled once a second, so a run killed within a second of a spike can show less than 2 GB.
 param([string[]]$Scales = @("0.01", "0.02", "0.05", "0.1", "1.0"))
 # results file; the header is written only the first time
-$out = "work\reports\baseline_survival.csv"
+$dir = "work\reports\single_machine"
+New-Item -ItemType Directory -Force $dir | Out-Null
+$out = "$dir\baseline_survival.csv"
 # plain ASCII throughout: PowerShell 5's default for appending (UTF-16) would mix two encodings in one file
 if (-not (Test-Path $out)) { "scale,dataset,exit_code,seconds,peak_mib" | Set-Content $out -Encoding ascii }
 foreach ($s in $Scales) {
@@ -20,7 +22,7 @@ foreach ($s in $Scales) {
   $env:BASELINE_DATASET = $ds
   $t0 = Get-Date
   # 2>&1 keeps her script's error output too (a killed run ends with no Python error, just exit 137)
-  docker compose --profile baseline run --rm pandas 2>&1 | Out-File "work\reports\baseline_$ds.log" -Encoding ascii
+  docker compose --profile baseline run --rm pandas 2>&1 | Out-File "$dir\baseline_$ds.log" -Encoding ascii
   $code = $LASTEXITCODE                              # 0 = finished, 137 = killed for running out of memory
   $secs = [int]((Get-Date) - $t0).TotalSeconds
   # the background job prints the peak when the container stops

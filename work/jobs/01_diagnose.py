@@ -3,7 +3,7 @@
 
 Run (full history):  docker compose exec spark spark-submit /home/jovyan/work/jobs/01_diagnose.py
 Run (dev copy):      docker compose exec -e DATA_ROOT=/home/jovyan/data/dev spark spark-submit /home/jovyan/work/jobs/01_diagnose.py
-Output:              work/reports/diagnosis_counts.md (to read) and .json (used by 02_build to cross-check)
+Output:              work/reports/diagnosis/diagnosis_counts.md (to read) and .json (used by 02_build to cross-check)
 
 Read-only profiling of the raw exports (they are evidence and are never changed).
 Counts each data problem, then measures what each one would do to the promotion
@@ -263,9 +263,8 @@ put("impact_bulk_buyer_share_of_window_revenue", f"{float(s[0] or 0) / float(s[1
 # --------------------------------------------------------------- save
 # The same results as a table (to read) and as JSON (read by 02_build).
 R["seconds"] = round(time.time() - t0, 1)
-os.makedirs(C.REPORTS, exist_ok=True)
-C.save_json(f"{C.REPORTS}/diagnosis_counts.json", R)
-with open(f"{C.REPORTS}/diagnosis_counts.md", "w") as f:
+C.save_json(C.report_path("diagnosis", "diagnosis_counts.json"), R)
+with open(C.report_path("diagnosis", "diagnosis_counts.md"), "w") as f:
     f.write("| check | value |\n|---|---|\n" + "".join(f"| {k} | {v} |\n" for k, v in R.items()))
 print(f"done in {R['seconds']}s")
 spark.stop()

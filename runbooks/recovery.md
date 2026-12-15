@@ -9,7 +9,7 @@ Raw exports (`/home/jovyan/data/history`, **read-only evidence: never change, mo
 - `events` and `order_lines`: the cleaned history
 - `hourly_category`: hour × category totals
 - `promo_results`: the answer for Nana
-- `reconciliation`: the row counts of every build (the audit trail); Finance's labelled file is `work/reports/corrections_audit.csv`
+- `reconciliation`: the row counts of every build (the audit trail); Finance's labelled file is `work/reports/corrections/corrections_audit.csv`
 
 One script runs everything in order: `work/tools/run_pipeline.sh`.
 
@@ -87,13 +87,13 @@ SELECT run_at, scope, stage, rows FROM lake.kk.reconciliation ORDER BY run_at DE
 SELECT COUNT(*) FROM lake.kk.events;  SELECT COUNT(*) FROM lake.kk.order_lines;
 ```
 
-**4.4 Recover = re-run the same command.** Every step overwrites the same rows, so a re-run is safe (full rebuild or `--month`). Then run `08_verify_month.py --month <a month> --label reprocess` and compare with the last good fingerprint. Also check that `promo_results` matches the previous run (`work/reports/promo_summary.json`).
+**4.4 Recover = re-run the same command.** Every step overwrites the same rows, so a re-run is safe (full rebuild or `--month`). Then run `08_verify_month.py --month <a month> --label reprocess` and compare with the last good fingerprint. Also check that `promo_results` matches the previous run (`work/reports/promotions/promo_summary.json`).
 
 **4.5 Clean what the failed run left behind** (orphan files), **only after 4.1**:
 ```bash
 docker compose exec spark spark-submit /home/jovyan/work/jobs/06_maintenance.py --delete-orphans --orphans-now
 ```
-It compacts and expires as usual, lists the orphan files (`reports/maintenance.json`, `orphans_found`), then deletes them. `--orphans-now` is needed because the standard clean-up refuses files younger than 24 hours, to protect writes still running. That is why 4.1 comes first.
+It compacts and expires as usual, lists the orphan files (`reports/maintenance/maintenance.json`, `orphans_found`), then deletes them. `--orphans-now` is needed because the standard clean-up refuses files younger than 24 hours, to protect writes still running. That is why 4.1 comes first.
 
 **Rolling a table back to a known-good version.** First find the version: in `.snapshots` (4.2), the last snapshot committed before the bad run, or a tag (`finance_before`, `finance_after`). **When is it safe to roll back?** Only when a run **committed wrong data** (not when it died). For example, the build committed and then stopped with `RECONCILIATION FAILED`. Then:
 ```sql
@@ -118,14 +118,14 @@ This is the pipeline **working**. A new export's columns, types or values differ
 
 ## 6. Routine
 - After every full rebuild: `06_maintenance.py` (compaction, expiry with `--keep-days 7 --keep-last 5`, orphans dry-run). Tagged snapshots `finance_before`/`finance_after` are never expired.
-- After Finance sends a corrections file: `04_apply_corrections.py`, then `03_marts_and_report.py`. Read `reports/corrections_audit.csv` and send Finance the rows that were **not** applied.
+- After Finance sends a corrections file: `04_apply_corrections.py`, then `03_marts_and_report.py`. Read `reports/corrections/corrections_audit.csv` and send Finance the rows that were **not** applied.
 - After every build: look at what was quarantined. A reason you have not seen before means the data changed; find out why before trusting the new numbers:
   ```powershell
   docker compose exec spark spark-sql -e "SELECT source, reason, COUNT(*) FROM lake.kk.quarantine WHERE run_at = (SELECT max(run_at) FROM lake.kk.quarantine) GROUP BY 1, 2;"
   ```
-  The same rows are in `work\reports\quarantine_<source>_<scope>.csv`, which opens in Excel. Each row keeps its source file and the whole record, so it can be traced back to the export. If a rule turns out to be wrong, change it in `common.py`, record why, and re-run the scope: the rows come back from the raw exports, nothing is lost.
+  The same rows are in `work\reports\data_quality\quarantine_<source>_<scope>.csv`, which opens in Excel. Each row keeps its source file and the whole record, so it can be traced back to the export. If a rule turns out to be wrong, change it in `common.py`, record why, and re-run the scope: the rows come back from the raw exports, nothing is lost.
 - Never: `docker compose down -v`; raising container limits; editing files under `data/`; putting a password anywhere but `.env`.
 
 ## 7. Who and where
-- Logs and timings: `work/reports/runs.jsonl`; Spark UI evidence: `work/reports/ui_*.json`; history server: port 18080.
+- Logs and timings: `work/reports/runs.jsonl`; Spark UI evidence: `work/reports/spark_ui/ui_*.json`; history server: port 18080.
 - Owner: Ekua Micah Abakah-Paintsil. Escalate a reconciliation that will not balance **before** re-running anything.

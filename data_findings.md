@@ -1,7 +1,7 @@
 # Data findings: Kloud Kart, two years of history
 
 **Author:** Ekua Micah Abakah-Paintsil · **Date:** 2026-12-13
-**Source of every number:** `work/jobs/01_diagnose.py` on the full history (`/home/jovyan/data/history`), run on the pinned Spark container (4 CPUs / 6 GB) in 856 s. Output: `work/reports/diagnosis_counts.md`. How each problem was first found by hand is in `work/explore_data.ipynb`.
+**Source of every number:** `work/jobs/01_diagnose.py` on the full history (`/home/jovyan/data/history`), run on the pinned Spark container (4 CPUs / 6 GB) in 856 s. Output: `work/reports/diagnosis/diagnosis_counts.md`. How each problem was first found by hand is in `work/explore_data.ipynb`.
 
 ## Summary
 
@@ -60,7 +60,7 @@ The IDs (F-01 to F-12) are the labels used in the code comments, so they are sta
 - **Effect if uncaught:** A sale lasts two hours, so the hour moves orders across its edges. **43,324 sale-window lines were counted outside their window and 2,030 inside a window they did not belong to**, out of 374,036 window lines (≈12%).
 - **What I did:** I subtract the hour from app orders whose corrected time falls in the period, and keep the exported time in `order_ts_exported`. Check: after the fix, **0** orders are still late.
 - **Residual risk:** The period is inferred from the data. The payment provider has not confirmed it (see Could not verify).
-- **Check of the fix (`tools/open_checks.py`, `reports/open_checks.json`):** the build moved 1,274,221 app lines back an hour. 1,274,179 of them are late against their own purchase click, exactly the diagnosis count. The other **42 were moved by mistake**.
+- **Check of the fix (`tools/open_checks.py`, `reports/data_quality/open_checks.json`):** the build moved 1,274,221 app lines back an hour. 1,274,179 of them are late against their own purchase click, exactly the diagnosis count. The other **42 were moved by mistake**.
   - All 42 were exported between 00:00 and 00:12 on 1 May 2026, and each sits 5–57 seconds after its click: they were stamped correctly.
   - The build's rule tests the corrected date. A line exported at 00:10 on 1 May becomes 23:10 on 30 April, inside the period, so it is moved.
   - The rule was written that way on purpose, to catch a real late order placed at 23:30 on 30 April (stamped 00:30 on 1 May). That hour holds both kinds of line, and only the purchase click can tell them apart.

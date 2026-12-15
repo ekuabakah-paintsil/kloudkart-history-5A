@@ -20,7 +20,7 @@
 2. **Write = overwrite exactly the scope.** A full rebuild overwrites all rows. `--month` overwrites only rows whose own timestamp is in that month (`writeTo(...).overwrite(month filter)`), so re-running is idempotent and other months are not rewritten.
 3. **Partition by the event's time, never by folder date.** Folders are named by arrival, and late events sit in later folders (F-07). Month mode therefore reads every folder that can hold the month (legacy: that month and the next; platform: month start to the 11th of the next month), then keeps only the month's own rows.
 4. **Stop before writing anything if an export changed** (`check_exports`). Column names and types are compared against the explicit schemas from the Parquet footers, without reading the data. Then `check_order_values` compares median price per export with the history, looks for impossible discounts, and looks for unknown statuses. Any mismatch raises `ExportChanged` naming the file and the column.
-5. **Reconciliation on every build.** Raw rows come from the footers, and the kept and removed rows come from Spark observations collected during the write. The counts are saved in `lake.kk.reconciliation` and `reports/reconciliation_<scope>.json`. A full build that does not balance fails.
+5. **Reconciliation on every build.** Raw rows come from the footers, and the kept and removed rows come from Spark observations collected during the write. The counts are saved in `lake.kk.reconciliation` and `reports/reconciliation/reconciliation_<scope>.json`. A full build that does not balance fails.
 
 ## Cost if wrong
 - **If Iceberg were the wrong table format:** the data is still ordinary Parquet files underneath; moving to another format means rewriting about 1.8 GB of curated data once, a single full rebuild (16 min). What would be lost is the version history, tags and time travel Finance relies on for before/after.
@@ -36,4 +36,4 @@
 ## Consequences
 - A crash leaves orphan files but never a half table (runbook section 4); maintenance cleans the orphans.
 - In month mode, the raw-row line in the reconciliation is the whole history's footer total. The month check is the fingerprint comparison in `08_verify_month.py`, not the balance line.
-- The check cache (`reports/export_check_cache.json`) is keyed by file size and modified time. A replaced file is always re-checked.
+- The check cache (`reports/data_quality/export_check_cache.json`) is keyed by file size and modified time. A replaced file is always re-checked.

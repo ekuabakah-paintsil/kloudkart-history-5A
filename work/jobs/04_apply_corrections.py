@@ -73,7 +73,7 @@ with C.Timer("04_corrections", "classify"):
     # the labelled file goes back to Finance so they can see which rows were not applied
     # (full runs only: a one-month run labels other months' rows "outside_month")
     if not month:
-        audit.drop("_corrupt").toPandas().to_csv(f"{C.REPORTS}/corrections_audit.csv", index=False)
+        audit.drop("_corrupt").toPandas().to_csv(C.report_path("corrections", "corrections_audit.csv"), index=False)
         # the rows not applied also go to lake.kk.quarantine, so every rejected row of every source is in one place
         rejected = (audit.where("outcome <> 'applied'")
                     .withColumn("_problem", F.concat(F.lit("correction "), F.col("outcome")))
@@ -145,7 +145,7 @@ else:
     result = {"outcomes": counts, "rows_changed_this_run": to_change, "snapshot_before": before, "snapshot_after": after,
               "before": [r.asDict() for r in q("finance_before")], "after": [r.asDict() for r in q("finance_after")]}
     # a run that changed nothing writes its own file, so the evidence of the real correction run stays
-    out = f"{C.REPORTS}/corrections_before_after{'_' + month if month else ''}{'' if to_change else '_rerun'}.json"
+    out = C.report_path("corrections", f"corrections_before_after{'_' + month if month else ''}{'' if to_change else '_rerun'}.json")
     C.save_json(out, result)
     print(json.dumps(result, indent=1, default=str))
 spark.stop()

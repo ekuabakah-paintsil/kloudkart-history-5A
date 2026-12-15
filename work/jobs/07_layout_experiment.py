@@ -55,7 +55,7 @@ sl = ev.where(F.col("event_ts") >= F.lit(str(start)).cast("timestamp_ntz"))
 # Q2 needs a real promotion inside the slice: the latest one on a single category
 promo = (C.table(spark, "promotions").where(f"category != 'ALL' AND starts_at >= '{start}'")
          .orderBy(F.desc("starts_at")).first())
-# everything measured is collected here and saved to reports/layout_experiment.json
+# everything measured is collected here and saved to reports/layout/layout_experiment.json
 out = {"slice": [str(start), str(last)], "q2_promotion": promo.promo_code, "layouts": {}}
 
 
@@ -125,6 +125,6 @@ if days:
                           "raw": C.measure(spark, "raw_folders", raw, args.runs),
                           "curated": C.measure(spark, "curated_table", cur, args.runs)}
 
-C.save_json(f"{C.REPORTS}/layout_experiment.json", out)
+C.save_json(C.report_path("layout", "layout_experiment.json"), out)
 print(json.dumps(out, indent=1, default=str))
 spark.stop()

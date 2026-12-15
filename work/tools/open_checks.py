@@ -8,7 +8,7 @@ Run:  docker compose exec spark spark-submit /home/jovyan/work/tools/open_checks
    as late against their own purchase click. Which 42 lines are the difference, and why?
    The build's rule is the time period (app channel, 1 Mar 2025 - 30 Apr 2026); the diagnosis
    needs a click to measure against, so a line can be moved without being counted as late.
-Writes reports/open_checks.json. Reads only; changes nothing.
+Writes reports/data_quality/open_checks.json. Reads only; changes nothing.
 """
 import json
 import os
@@ -49,6 +49,6 @@ out["examples"] = [r.asDict() for r in odd.select("order_id", "line_no", "channe
                                                     "click", "gap_s", "status").orderBy("order_ts_exported").limit(10).collect()]
 out["gap_s_of_those_lines"] = odd.agg(F.min("gap_s").alias("min"), F.max("gap_s").alias("max")).first().asDict()
 
-C.save_json(f"{C.REPORTS}/open_checks.json", out)
+C.save_json(C.report_path("data_quality", "open_checks.json"), out)
 print(json.dumps(out, indent=1, default=str))
 spark.stop()

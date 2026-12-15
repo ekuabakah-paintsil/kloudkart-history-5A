@@ -162,7 +162,7 @@ balanced = balanced and in_quarantine == (ev_failed, ol_failed)
 # Safety check for the one-shuffle design: the duplicates removed within each day must equal the
 # duplicates 01_diagnose.py found by comparing every event_id with every other (no day involved).
 # If a re-sent copy ever carried a different time, the two numbers would differ and the build fails.
-diag = f"{C.BASE_REPORTS}/diagnosis_counts.json"   # the diagnosis ran on the real data once
+diag = f"{C.BASE_REPORTS}/diagnosis/diagnosis_counts.json"   # the diagnosis ran on the real data once
 if not month and os.path.exists(diag):
     expected = C.load_json(diag)["duplicate_event_extra_rows"] * C.COPIES
     print(f"  {'events: duplicates expected from the diagnosis':<58} {expected:>13,}")
@@ -171,8 +171,8 @@ if not month and os.path.exists(diag):
 recon = spark.createDataFrame([(time.strftime("%Y-%m-%d %H:%M:%S"), scope, n, int(v)) for n, v in rows],
                               "run_at string, scope string, stage string, rows bigint")
 C.append(spark, recon, "reconciliation", "(run_at string, scope string, stage string, rows bigint) USING iceberg")
-C.save_json(f"{C.REPORTS}/reconciliation_{scope}.json", dict(rows))
-C.ui_evidence(spark, f"02_build_{scope}")            # Spark UI stage metrics -> reports/ui_02_build_<scope>.json
+C.save_json(C.report_path("reconciliation", f"reconciliation_{scope}.json"), dict(rows))
+C.ui_evidence(spark, f"02_build_{scope}")            # Spark UI stage metrics -> reports/spark_ui/ui_02_build_<scope>.json
 spark.stop()
 if not balanced:
     # non-zero exit: run_pipeline.sh stops, so no later step runs on a bad build

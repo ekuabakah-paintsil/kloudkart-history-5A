@@ -11,9 +11,9 @@ What every source must look like, what every curated table promises, and what ha
 | Order exports (both shapes) | `orders/export_date=…` | `LEGACY_ORDERS` / `PLATFORM_ORDERS` | names and types; per export: median price within `PRICE_BAND` of normal, at most `MAX_BAD_DISCOUNT_SHARE` discounts above the line, only `ORDER_STATUSES` | run stops |
 | Product catalogue | `reference/products.parquet` | `PRODUCTS` | read with the schema | read error |
 | Promotion calendar | `reference/promotions.csv` | `PROMOTIONS` | read with the schema | read error |
-| Finance corrections | `corrections/finance_corrections.csv` | `CORRECTIONS` (PERMISSIVE, `_corrupt`) | every row labelled with one outcome; outcomes must add up to the file | the job fails if they do not; rows not applied go to `reports/corrections_audit.csv` |
+| Finance corrections | `corrections/finance_corrections.csv` | `CORRECTIONS` (PERMISSIVE, `_corrupt`) | every row labelled with one outcome; outcomes must add up to the file | the job fails if they do not; rows not applied go to `reports/corrections/corrections_audit.csv` |
 
-Unchanged files are remembered in `reports/export_check_cache.json`, so only new or changed files are opened. Each clean check writes `reports/schema_report.json`: for each of the four file layouts, its declared columns and types, how many files and rows passed, and the first and last folder, so the schema check leaves visible evidence even when nothing is wrong. A file in an unknown folder layout also stops the run. Rehearsed in drill 2 (PM-02).
+Unchanged files are remembered in `reports/data_quality/export_check_cache.json`, so only new or changed files are opened. Each clean check writes `reports/data_quality/schema_report.json`: for each of the four file layouts, its declared columns and types, how many files and rows passed, and the first and last folder, so the schema check leaves visible evidence even when nothing is wrong. A file in an unknown folder layout also stops the run. Rehearsed in drill 2 (PM-02).
 
 ## 2. Curated tables (catalog `lake`, namespace `kk`, Iceberg format v2, zstd)
 
@@ -40,13 +40,13 @@ Checked by `work/tools/contract_checks.py` (each rule counts the rows breaking i
 | one row per hour and category; one row per promotion | the report reads them as unique |
 
 ### Rows that break a rule: the quarantine
-The same rules are applied during the build (`common.event_problem`, `common.order_problem`). A row that breaks one is not written to the curated table; it is appended to **`lake.kk.quarantine`** with `run_at`, `scope`, `source` (`events`, `order_lines` or `finance_corrections`), `reason` (the first rule it broke), `record_key`, `record_time`, `source_file` and `record` (the whole row as JSON). The same rows are also saved as `work/reports/quarantine_<source>_<scope>.csv` (for example `quarantine_events_full.csv`), readable without Spark and committed with the other evidence; the table keeps every run, the CSV the latest. The reconciliation counts these rows, and the build fails unless the quarantine received the same number. To look at them in the table:
+The same rules are applied during the build (`common.event_problem`, `common.order_problem`). A row that breaks one is not written to the curated table; it is appended to **`lake.kk.quarantine`** with `run_at`, `scope`, `source` (`events`, `order_lines` or `finance_corrections`), `reason` (the first rule it broke), `record_key`, `record_time`, `source_file` and `record` (the whole row as JSON). The same rows are also saved as `work/reports/data_quality/quarantine_<source>_<scope>.csv` (for example `quarantine_events_full.csv`), readable without Spark and committed with the other evidence; the table keeps every run, the CSV the latest. The reconciliation counts these rows, and the build fails unless the quarantine received the same number. To look at them in the table:
 ```sql
 SELECT source, reason, COUNT(*) FROM lake.kk.quarantine WHERE run_at = (SELECT max(run_at) FROM lake.kk.quarantine) GROUP BY 1, 2;
 ```
 
 ### Rules checked on every build (the build fails if broken)
-- **Reconciliation:** raw rows (from the file footers) = rows written + every row left out, with its reason, for events and for order lines. Stored in `lake.kk.reconciliation` and `reports/reconciliation_<scope>.json`.
+- **Reconciliation:** raw rows (from the file footers) = rows written + every row left out, with its reason, for events and for order lines. Stored in `lake.kk.reconciliation` and `reports/reconciliation/reconciliation_<scope>.json`.
 - **Duplicates:** on a full build, the events removed as duplicates must equal the diagnosis's independent count (429,495).
 - **Corrections:** each of Finance's rows gets exactly one outcome, and the outcomes add up to the file; a second run changes 0 rows.
 - **One month = full rebuild:** `08_verify_month.py` compares a reprocessed month's fingerprint with the full rebuild's (MATCH for 2025-11 and 2026-03).

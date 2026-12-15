@@ -27,6 +27,14 @@ COPIES = int(os.environ.get("KK_COPIES", "1"))                       # 3 = read 
 # a triple-volume run writes its evidence to reports/x3/, so it never overwrites the real (x1) results
 REPORTS = BASE_REPORTS if COPIES == 1 else f"{BASE_REPORTS}/x{COPIES}"
 
+
+def report_path(group, name):
+    """Path of one evidence file, grouped by topic: reports/<group>/<name>
+    (reports/x3/<group>/<name> in a triple-volume run). Creates the folder if needed."""
+    folder = f"{REPORTS}/{group}"
+    os.makedirs(folder, exist_ok=True)
+    return f"{folder}/{name}"
+
 # Facts found by 01_diagnose.py (data_findings.md), used as rules here.
 PLATFORM_ORDER_EXPORTS_FROM = "2025-08-02"     # first order export with customer ids written 'C0000123'
 GATEWAY_FROM, GATEWAY_UNTIL = "2025-03-01", "2026-04-30"   # app orders stamped one hour late (F-03)
@@ -115,7 +123,7 @@ def check_exports():
     remembered by size and modification time, so later runs only open new files."""
     import pyarrow.parquet as pq
     # cache: file -> its size/time signature and row count, so unchanged files are not opened again
-    cache_path = f"{REPORTS}/export_check_cache.json"
+    cache_path = report_path("data_quality", "export_check_cache.json")
     cache = load_json(cache_path, {})
     rows, problems = {"legacy_events": 0, "platform_events": 0, "orders": 0}, []
     # schema report: per declared layout, how many files and rows passed the check (built from what
@@ -172,11 +180,10 @@ def check_exports():
         raise ExportChanged("STOPPED before writing anything: these exports do not match the history.\n  "
                             + "\n  ".join(problems) + "\nDecide what the change means, map it in common.py, "
                             "record the decision in an ADR, then re-run.")
-    os.makedirs(REPORTS, exist_ok=True)
     # only a clean check is saved to the cache
     save_json(cache_path, cache)
     # every file of every layout matched its declared schema (otherwise the run stopped above)
-    save_json(f"{REPORTS}/schema_report.json",
+    save_json(report_path("data_quality", "schema_report.json"),
               {"checked_at": time.strftime("%Y-%m-%d %H:%M:%S"), "data_root": DATA_ROOT,
                "files_checked": sum(e["files"] for e in report.values()),
                "all_match_declared_schema": True, "layouts": report})
@@ -420,7 +427,7 @@ def order_problem():
 
 def quarantine(spark, bad, source, scope, keys, time_col):
     """Append the failed rows of `bad` (which has a _problem column, and _file) to lake.kk.quarantine,
-    save them as reports/quarantine_<source>_<scope>.csv, and return how many there were."""
+    save them as reports/data_quality/quarantine_<source>_<scope>.csv, and return how many there were."""
     record = F.to_json(F.struct(*[c for c in bad.columns if c not in ("_problem", "_file")]))
     rows = bad.select(F.lit(time.strftime("%Y-%m-%d %H:%M:%S")).alias("run_at"), F.lit(scope).alias("scope"),
                       F.lit(source).alias("source"), F.col("_problem").alias("reason"),
@@ -433,7 +440,7 @@ def quarantine(spark, bad, source, scope, keys, time_col):
     collected = rows.collect()
     append(spark, spark.createDataFrame(collected, rows.schema), "quarantine", QUARANTINE_DDL)
     pd.DataFrame([r.asDict() for r in collected], columns=rows.columns) \
-        .to_csv(f"{REPORTS}/quarantine_{source}_{scope}.csv", index=False)
+        .to_csv(report_path("data_quality", f"quarantine_{source}_{scope}.csv"), index=False)
     return len(collected)
 
 
@@ -560,8 +567,7 @@ def ui_evidence(spark, label):
         stages.append({k: s.get(k) for k in ("stageId", "name", "numTasks", "executorRunTime", "inputBytes",
                                              "shuffleReadBytes", "shuffleWriteBytes", "memoryBytesSpilled",
                                              "diskBytesSpilled")} | {"task_ms_median_max": q["executorRunTime"]})
-    os.makedirs(REPORTS, exist_ok=True)
-    save_json(f"{REPORTS}/ui_{label}.json", stages)
+    save_json(report_path("spark_ui", f"ui_{label}.json"), stages)
 
 
 def _number(text):

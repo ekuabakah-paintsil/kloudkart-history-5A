@@ -12,16 +12,16 @@ any export. For each promotion (against comparable ordinary hours, without the r
 
 A promotion made a profit if the category's real margin is above that figure. Finance can
 pass its margins with --margins and get a yes/no and the extra profit per promotion.
-Reads reports/promo_results.csv (written by 03); writes reports/promo_breakeven.csv.
+Reads reports/promotions/promo_results.csv (written by 03); writes reports/promotions/promo_breakeven.csv.
 """
 import argparse
 import os
 
 import pandas as pd
 
-# --reports: where promo_results.csv is; --margins: optional, Finance's margin per category
+# --reports: the folder holding promo_results.csv; --margins: optional, Finance's margin per category
 ap = argparse.ArgumentParser()
-ap.add_argument("--reports", default=os.environ.get("WORK_DIR_IN", "/home/jovyan/work") + "/reports")
+ap.add_argument("--reports", default=os.environ.get("WORK_DIR_IN", "/home/jovyan/work") + "/reports/promotions")
 ap.add_argument("--margins", default="", help='"Category=0.15,Other=0.20" (share of the price kept)')
 a = ap.parse_args()
 # the 74 promotion results written by 03_marts_and_report.py

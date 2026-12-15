@@ -55,8 +55,8 @@ with C.Timer("10_analyst_spark", "report"):
            .withColumnRenamed("promo", "promo_code").orderBy("starts_at"))
     # 74 rows: saved as CSV so it can be compared cell by cell with her script's output
     pdf = rep.toPandas()
-    pdf.to_csv(f"{C.REPORTS}/analyst_logic_spark.csv", index=False)
+    pdf.to_csv(C.report_path("single_machine", "analyst_logic_spark.csv"), index=False)
     print(f"promotions showing zero views under her logic: {(pdf.views == 0).sum()} of {len(pdf)}")
-# Spark UI stage metrics -> reports/ui_10_analyst_spark.json
+# Spark UI stage metrics -> reports/spark_ui/ui_10_analyst_spark.json
 C.ui_evidence(spark, "10_analyst_spark")
 spark.stop()

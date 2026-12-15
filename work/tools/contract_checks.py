@@ -5,7 +5,7 @@ Run:  docker compose exec spark spark-submit /home/jovyan/work/tools/contract_ch
       (after a full rebuild; reads only, changes nothing; about 2 minutes)
 
 Each rule is one query that counts the rows breaking it. Every count must be 0.
-Writes reports/contract_checks.json and exits with an error if any rule is broken.
+Writes reports/data_quality/contract_checks.json and exits with an error if any rule is broken.
 """
 import os
 import sys
@@ -56,7 +56,7 @@ with C.Timer("contract_checks", "all"):
     broken = {name: spark.sql(sql).first()[0] for name, sql in RULES.items()}
 for name, n in broken.items():
     print(f"  {'PASS' if n == 0 else 'FAIL'}  {name}" + ("" if n == 0 else f"  ({n:,} rows)"))
-C.save_json(f"{C.REPORTS}/contract_checks.json", broken)
+C.save_json(C.report_path("data_quality", "contract_checks.json"), broken)
 spark.stop()
 if any(broken.values()):
     raise SystemExit("CONTRACT BROKEN: see the FAIL lines above and data_contract.md")

@@ -55,7 +55,11 @@ work/
     open_checks.py           answers the open checks in data_findings.md (reads only)
     drill2_rehearsal.py      re-tests the changed-export defence with three fake exports, then removes them
     contract_checks.py       checks the curated tables keep every rule in data_contract.md (reads only)
-  reports/                   empty at the start; every job writes its evidence here
+  reports/                   every job's evidence, grouped by topic (work/reports/README.md lists each file)
+    runs.jsonl               one line per timed step of every run
+    diagnosis/  reconciliation/  data_quality/  corrections/  promotions/
+    single_machine/  spark_ui/  layout/  maintenance/  verification/
+    x3/                      the triple-volume run, same folders
 ```
 
 | # | Deliverable (brief) | Where |
@@ -92,7 +96,7 @@ Internet is needed only once per machine, to pull the image and the Iceberg jar;
 - **Explicit schemas** on every source (DDL strings in `common.py`), no inference or merging. **Built-in functions only**, no Python UDFs or pandas UDFs.
 - **Curated history is Iceberg** (`lake.kk.*`).
 - **Every raw row is reconciled.** A build that does not balance fails.
-- **Performance claims cite Spark UI evidence** (`work/reports/ui_*.json` and history-server screenshots).
+- **Performance claims cite Spark UI evidence** (`work/reports/spark_ui/ui_*.json` and history-server screenshots).
 
 ## Where every run is logged
 
