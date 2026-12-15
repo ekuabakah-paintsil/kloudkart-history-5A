@@ -1,0 +1,70 @@
+{
+ "order_lines": {
+  "rows_before_after": [
+   5089479,
+   5089479
+  ],
+  "data_files_before_after": [
+   728,
+   728
+  ],
+  "data_files_rewritten": 0,
+  "query_across_layouts_unchanged": true,
+  "partitioned_by_after": [
+   "days(order_ts)"
+  ],
+  "columns_after": [
+   "order_id",
+   "line_no",
+   "customer_id",
+   "product_id",
+   "category",
+   "quantity",
+   "unit_price_ghs",
+   "discount_ghs",
+   "promo_code",
+   "order_ts",
+   "order_ts_exported",
+   "ts_corrected",
+   "channel",
+   "city",
+   "status",
+   "exported_at",
+   "export_date",
+   "export_copies",
+   "correction_reason"
+  ]
+ },
+ "events": {
+  "rows_before_after": [
+   107493310,
+   107493310
+  ],
+  "data_files_before_after": [
+   730,
+   730
+  ],
+  "data_files_rewritten": 0,
+  "query_across_layouts_unchanged": true,
+  "partitioned_by_after": [
+   "days(event_ts)"
+  ],
+  "columns_after": [
+   "event_id",
+   "session_id",
+   "customer_id",
+   "product_id",
+   "category",
+   "event_type",
+   "event_type_raw",
+   "event_ts",
+   "price_ghs",
+   "device",
+   "city",
+   "referrer",
+   "order_id",
+   "app_version",
+   "source_era"
+  ]
+ }
+}
