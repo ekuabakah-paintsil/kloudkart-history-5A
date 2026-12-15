@@ -216,4 +216,4 @@ The instructor's unannounced drills happen after submission, so both drills were
 `schedule/monthly_and_weekly.ps1` (Task Scheduler) and `schedule/crontab.txt` (cron) run last month's reprocess on the 12th, once its late events have arrived, and maintenance every Sunday. How to register them is in the script's header.
 
 ## Use of AI
-I used an AI assistant to help structure the code and drafts and to argue against my decisions. Every number comes from my own runs on the pinned containers, and I can explain each decision without the tool.
+I used an AI assistant to help write the code and drafts. I directed the work: it acted on my instructions, and I made the final call on every decision, pushing back where I disagreed. Every number comes from my own runs on the pinned containers, and I can explain each decision without the tool.
