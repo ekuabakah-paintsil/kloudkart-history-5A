@@ -1,0 +1,5 @@
+# The same two scheduled runs for a Linux machine (crontab -e; `date -d` is GNU date). Replace the path.
+# Monthly, 12th at 02:30: reprocess last month (complete once late events stop on the 11th).
+30 2 12 * * cd /path/to/kloudkart-history && mkdir -p schedule/logs && docker compose exec -T spark bash /home/jovyan/work/tools/run_pipeline.sh --profile p4_final --month "$(date -d 'last month' +\%Y-\%m)" >> "schedule/logs/$(date +\%F)_monthly.log" 2>&1
+# Weekly, Sunday at 03:30: compaction, snapshot expiry and orphan clean-up.
+30 3 * * 0 cd /path/to/kloudkart-history && mkdir -p schedule/logs && docker compose exec -T spark spark-submit /home/jovyan/work/jobs/06_maintenance.py --keep-days 7 --keep-last 5 --delete-orphans >> "schedule/logs/$(date +\%F)_weekly.log" 2>&1
