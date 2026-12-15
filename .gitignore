@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.ipynb_checkpoints/
+work/reports/export_check_cache.json
+
+# scheduled-run logs (machine-specific)
+schedule/logs/
+.ruff_cache/
