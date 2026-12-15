@@ -210,7 +210,7 @@ docker compose exec spark spark-submit /home/jovyan/work/tools/open_checks.py
 Evidence: `promo_breakeven.csv` (and the printed table), `open_checks.json`.
 
 ### Drills
-The instructor's unannounced drills happen after submission, so both drills were also run by me beforehand on this environment (PM-01, PM-02); the runbook was fixed where they showed problems. When an instructor drill lands, follow `runbooks/recovery.md` as written, note the times, and add its post-mortem to `postmortems/` within a day. To re-test the changed-export defence at any time (seconds, nothing written): `docker compose exec spark spark-submit /home/jovyan/work/tools/drill2_rehearsal.py`.
+The instructor's unannounced drills happen after submission, so both drills were also run by me beforehand on this environment (PM-01, PM-02); the runbook was fixed where they showed problems. When an instructor drill lands, the response follows `runbooks/recovery.md` as written, with the times noted and a post-mortem added to `postmortems/` within a day. To re-test the changed-export defence at any time (seconds, nothing written): `docker compose exec spark spark-submit /home/jovyan/work/tools/drill2_rehearsal.py`.
 
 ### Scheduled runs
 `schedule/monthly_and_weekly.ps1` (Task Scheduler) and `schedule/crontab.txt` (cron) run last month's reprocess on the 12th, once its late events have arrived, and maintenance every Sunday. How to register them is in the script's header.

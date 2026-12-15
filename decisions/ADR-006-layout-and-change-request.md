@@ -3,7 +3,7 @@
 **Status:** Accepted after measurement · **Author:** Ekua Micah Abakah-Paintsil
 
 ## Context
-- **The rubric** asks for file layout decisions backed by evidence: partitioning, file size, compression, and small files.
+- **The brief** asks for file layout decisions backed by evidence: partitioning, file size, compression, and small files.
 - **Mid-lab, two requests arrived:** Finance wants each corrected line to say why, and Adwoa now asks about the last 90 days by day.
 
 ## Experiment (`07_layout_experiment.py`)

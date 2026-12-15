@@ -12,7 +12,7 @@ Three changed copies of a real clickstream export (`clickstream/ingest_date=2026
 | Time | What happened | Source |
 |---|---|---|
 | ~09:30 | Preparing for drill 2: reading `check_exports` showed it checked column names and types only. A new event word in an existing column would be dropped at write time as "unknown" and the run would still succeed | code review |
-| ~09:32 | Event-word check added: every new clickstream file has its `event_type` column read and the run stops on an unknown word (decisions log 75); tested on fake files in a sandbox | `common.py` |
+| ~09:32 | Event-word check added: every new clickstream file has its `event_type` column read and the run stops on an unknown word (decisions log 75); tested first on fake export files in a separate scratch folder | `common.py` |
 | 14:20:06 | Attempt 1: script run with `python`. Failed at import (`No module named 'pyspark'`) before creating anything | terminal |
 | 14:21:02 | Attempt 2, with `spark-submit`. All three cases stopped, but every message also listed an extra column `ingest_date`: the drill script had read the template with `pq.read_table`, which added the folder name as a column. Case 3 was rejected for that extra column only and **never reached the event-word check**, so it proved nothing | terminal |
 | 14:22 | Script fixed to read the single file (`pq.ParquetFile`) | `drill2_rehearsal.py` |
@@ -44,7 +44,7 @@ None. Nothing was written; the tables kept their last good data, and the final c
 
 ## Contributing factors
 - The first design checked the shape of each file (names, types) but not its values; only order exports had a value check (prices and discounts).
-- The drill tooling and the runbook used the same convenient pyarrow call, which behaves differently inside hive-style folders. My sandbox's older pyarrow did not show it.
+- The drill tooling and the runbook used the same convenient pyarrow call, which behaves differently inside hive-style folders. The earlier test, run with an older pyarrow, did not show it.
 - Not covered by any check, by design or not yet: a timestamp that keeps its type but changes clock (local vs UTC), and event prices that change unit with the same name and type. Event prices do not feed the promotion revenue (that comes from order lines), so the second is low risk; the first is recorded as residual.
 
 ## What went well
