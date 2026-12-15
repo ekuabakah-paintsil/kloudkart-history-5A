@@ -1,0 +1,7 @@
+{
+ "copies": 1,
+ "event_rows_read": 107923388,
+ "order_lines": 5089479,
+ "seconds": 321,
+ "peak_memory_mb": 1715
+}
