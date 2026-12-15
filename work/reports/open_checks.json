@@ -1,0 +1,113 @@
+{
+ "promotions_9_13_feb_2026": [],
+ "moved_lines_by_kind": {
+  "late against its click (the diagnosis count)": 1274179,
+  "moved, but under 50 min after its click": 42
+ },
+ "examples": [
+  {
+   "order_id": "KK-3180031",
+   "line_no": 1,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:00:19",
+   "order_ts": "2026-04-30 23:00:19",
+   "click": "2026-04-30 23:59:38",
+   "gap_s": 41,
+   "status": "delivered"
+  },
+  {
+   "order_id": "KK-3176855",
+   "line_no": 1,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:01:20",
+   "order_ts": "2026-04-30 23:01:20",
+   "click": "2026-05-01 00:00:46",
+   "gap_s": 34,
+   "status": "delivered"
+  },
+  {
+   "order_id": "KK-3176855",
+   "line_no": 2,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:01:20",
+   "order_ts": "2026-04-30 23:01:20",
+   "click": "2026-05-01 00:00:46",
+   "gap_s": 34,
+   "status": "delivered"
+  },
+  {
+   "order_id": "KK-3178766",
+   "line_no": 1,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:03:34",
+   "order_ts": "2026-04-30 23:03:34",
+   "click": "2026-05-01 00:02:53",
+   "gap_s": 41,
+   "status": "delivered"
+  },
+  {
+   "order_id": "KK-3178766",
+   "line_no": 2,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:03:34",
+   "order_ts": "2026-04-30 23:03:34",
+   "click": "2026-05-01 00:02:53",
+   "gap_s": 41,
+   "status": "delivered"
+  },
+  {
+   "order_id": "KK-3176995",
+   "line_no": 1,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:09:14",
+   "order_ts": "2026-04-30 23:09:14",
+   "click": "2026-05-01 00:09:02",
+   "gap_s": 12,
+   "status": "returned"
+  },
+  {
+   "order_id": "KK-3178500",
+   "line_no": 2,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:10:59",
+   "order_ts": "2026-04-30 23:10:59",
+   "click": "2026-05-01 00:10:13",
+   "gap_s": 46,
+   "status": "delivered"
+  },
+  {
+   "order_id": "KK-3178500",
+   "line_no": 3,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:10:59",
+   "order_ts": "2026-04-30 23:10:59",
+   "click": "2026-05-01 00:10:13",
+   "gap_s": 46,
+   "status": "delivered"
+  },
+  {
+   "order_id": "KK-3178500",
+   "line_no": 1,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:10:59",
+   "order_ts": "2026-04-30 23:10:59",
+   "click": "2026-05-01 00:10:13",
+   "gap_s": 46,
+   "status": "delivered"
+  },
+  {
+   "order_id": "KK-3178183",
+   "line_no": 1,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:11:38",
+   "order_ts": "2026-04-30 23:11:38",
+   "click": "2026-05-01 00:10:41",
+   "gap_s": 57,
+   "status": "delivered"
+  }
+ ],
+ "gap_s_of_those_lines": {
+  "min": 5,
+  "max": 57
+ }
+}
