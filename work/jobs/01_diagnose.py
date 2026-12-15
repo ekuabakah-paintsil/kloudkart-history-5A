@@ -67,7 +67,7 @@ corr = C.read_corrections(spark)
 
 # --------------------------------------------------------------- pass 1: events by storefront and word
 # Volumes, the two vocabularies (F-01), anonymous shoppers (F-10), searches without
-# a product (decoy) and purchase clicks all come from this one grouping.
+# a product (looks like a problem, checked) and purchase clicks all come from this one grouping.
 words = ev.groupBy("source_era", "event_type_raw").agg(
     F.count("*").alias("rows"), n(F.col("anon")).alias("anon"),
     n(F.col("product_id").isNull()).alias("no_product")).collect()
@@ -80,7 +80,7 @@ put("searches_without_product", sum(r.no_product for r in words if r.event_type_
 total_events = R["events_legacy_rows"] + R["events_platform_rows"]   # reused below instead of recounting
 
 # --------------------------------------------------------------- pass 2: events by day
-# Near-empty days (decoy: the cut-over weekend), events landing in a later folder
+# Near-empty days (the cut-over weekend, not lost data), events landing in a later folder
 # (F-07: folders are by arrival date) and the days the re-sent batch covers (F-06).
 lag = F.datediff("folder_day", F.to_date("event_ts"))
 days = ev.groupBy(F.to_date("event_ts").alias("d")).agg(
@@ -98,7 +98,7 @@ put("platform_max_days_late", max((r.max_lag or 0) for r in days))
 put("resent_event_days", sorted(str(r.d) for r in days if r.resent))
 
 # --------------------------------------------------------------- pass 3: events by product
-# The most-viewed product's share (decoy, and the skew risk) and the price unit
+# The most-viewed product's share (popular, not a data error; the skew risk) and the price unit
 # (F-09): the median price of each product on each storefront, compared.
 # median() ignores nulls, so median(when(storefront = X, price)) is that storefront's
 # middle price for the product; the ratio of the two shows the unit change
@@ -128,7 +128,7 @@ put("clickstream_files", len(files))
 put("tiny_mb_files", len(mb))
 put("tiny_mb_files_avg_kb", round(sum(map(os.path.getsize, mb)) / max(len(mb), 1) / 1024, 1))
 
-# --------------------------------------------------------------- pass 5: order lines (F-02, F-04, decoys)
+# --------------------------------------------------------------- pass 5: order lines (F-02, F-04, and look-alikes that are not errors)
 # clean_orders kept one copy per order line and recorded how many copies there were.
 # Status counts, lines exported twice and the free gifts come from one grouping.
 st = clean.groupBy("status").agg(
@@ -155,7 +155,7 @@ s = twice.agg(F.array_distinct(F.flatten(F.collect_list("exports"))).alias("expo
 put("re_export_dates", sorted(str(d) for d in s.exports))
 put("re_exported_lines_status_changed", s.changed)
 
-# The reseller (decoy that is real): average quantity and share of gross revenue.
+# The reseller (real buyer, not a data error): average quantity and share of gross revenue.
 gross = F.col("quantity") * F.col("unit_price_ghs")
 cust = clean.groupBy("customer_id").agg(F.avg("quantity").alias("q"), F.sum(gross).alias("rev")).cache()
 b = cust.orderBy(F.desc("q")).first()

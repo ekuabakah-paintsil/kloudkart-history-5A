@@ -1,6 +1,6 @@
 # ADR-001: Is distributed processing justified, today and at triple the volume?
 
-**Status:** Accepted, with the measurements below filled from the pinned containers · **Author:** Ekua Micah Abakah-Paintsil
+**Status:** Accepted after measurement on the pinned containers · **Author:** Ekua Micah Abakah-Paintsil
 
 ## Context
 - **Adwoa's script** reads two years of events into one pandas frame, then filters it 74 times. It runs on a 2 CPU / 2 GB laptop.
