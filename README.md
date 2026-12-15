@@ -215,9 +215,5 @@ The instructor's unannounced drills happen after submission, so both drills were
 ### Scheduled runs
 `schedule/monthly_and_weekly.ps1` (Task Scheduler) and `schedule/crontab.txt` (cron) run last month's reprocess on the 12th, once its late events have arrived, and maintenance every Sunday. How to register them is in the script's header.
 
-### Before submitting
-- Search every document for the placeholder marker (an opening square bracket followed by FILL) and replace each one with the measured figure.
-- Check that `git status` does not list `.env`.
-
 ## Use of AI
 I used an AI assistant to help structure the code and drafts and to argue against my decisions. Every number comes from my own runs on the pinned containers, and I can explain each decision without the tool.
