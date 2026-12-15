@@ -1,0 +1,11 @@
+{
+ "promotions_compared": 74,
+ "promotions_that_differ": {
+  "views": 0,
+  "cart_adds": 0,
+  "orders": 0,
+  "net_revenue_ghs": 0,
+  "discount_given_ghs": 0
+ },
+ "verdict": "IDENTICAL"
+}
