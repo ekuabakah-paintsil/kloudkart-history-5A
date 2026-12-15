@@ -1,0 +1,12 @@
+docker :  Container kloudkart-history-pandas-run-d86de0c8bae8 Creating 
+At C:\Users\EkuaAbakah-Paintsil\Documents\Module 5\kloudkart-history\work\tools\baseline_survival.ps1:23 char:3
++   docker compose --profile baseline run --rm pandas 2>&1 | Out-File " ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container klou...8bae8 Creating :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container kloudkart-history-pandas-run-d86de0c8bae8 Created 
+reading 9,198 files from /home/jovyan/data/scale_0.01/clickstream
+reading 25 files from /home/jovyan/data/scale_0.01/orders
+loaded 1,074,825 events and 53,288 order lines in 51s
+wrote 74 promotions to /home/jovyan/work/baseline_report.csv in 52s

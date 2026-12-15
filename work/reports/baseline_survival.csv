@@ -1,0 +1,6 @@
+scale,dataset,exit_code,seconds,peak_mib
+0.01,scale_0.01,0,55,618
+0.02,scale_0.02,0,53,1014
+0.05,scale_0.05,137,45,1613
+0.1,scale_0.1,137,41,690
+1,history,137,35,1815
