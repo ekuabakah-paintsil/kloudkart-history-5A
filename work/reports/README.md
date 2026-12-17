@@ -13,11 +13,12 @@ Every job writes its own evidence here when it runs, grouped by topic. The docum
 | `single_machine/` | `baseline_survival.csv` and `baseline_*.log` (Adwoa's script on the 2 GB laptop), `single_machine_*` (the single-machine job), `analyst_logic_spark.csv`, `engine_comparison.json` | `baseline_survival.ps1`, `09_single_machine.py`, `10_analyst_logic_on_spark.py`, `compare_engines.py` |
 | `spark_ui/` | `ui_<job>.json` (stage metrics from the Spark UI's REST API) and three UI screenshots | every Spark job |
 | `layout/` | `layout_experiment.json`, `change_request.json` | `07_layout_experiment.py`, `05_change_request.py` |
-| `maintenance/` | `maintenance.json`: files, sizes and snapshots before and after housekeeping | `06_maintenance.py` |
+| `maintenance/` | `maintenance.json`: files, sizes and snapshots before and after housekeeping; `compaction_demo.json`: compaction on a scratch table of small files, before and after | `06_maintenance.py`, `compaction_demo.py` |
 | `verification/` | `month_fingerprints.json`: a one-month reprocess compared with the full rebuild | `08_verify_month.py` |
 | `x3/` | the same pipeline with every file read three times, in the same folders | any job run with `KK_COPIES=3` |
 
 Also kept:
 - `promotions/promo_results_p0.csv`, `_runC.csv`, `_runD.csv`, `_p4old.csv` (an earlier run on the p4 profile) and `_final_check.csv`: the promotion table saved after each tuning run. All five are byte-identical to `promo_results.csv`, which shows that no tuning step changed an answer (runtime report, tuning steps).
 - `spark_ui/ui_history_all_runs.png`, `ui_runA_stage7_events_read.png`, `ui_runB_stage7_events_read.png`: described in the runtime report (UI evidence).
+- `single_machine/baseline_*.log` begin with a `NativeCommandError` block. That is not an error: Windows PowerShell wraps docker's progress messages ("Container … Creating"), which docker writes to its error stream, in an error record. The run's real outcome is the exit code in `baseline_survival.csv` (0 finished, 137 killed for memory). The logs are kept as they were written; `baseline_survival.ps1` now logs only each line's text, so later runs do not show the block.
 - `data_quality/export_check_cache.json` is written on every run but kept out of git: it records file sizes and times on one machine, not evidence.

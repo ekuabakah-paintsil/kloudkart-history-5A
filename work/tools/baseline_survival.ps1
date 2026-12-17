@@ -21,8 +21,9 @@ foreach ($s in $Scales) {
   # docker-compose.yml passes this to her script as the data folder to read
   $env:BASELINE_DATASET = $ds
   $t0 = Get-Date
-  # 2>&1 keeps her script's error output too (a killed run ends with no Python error, just exit 137)
-  docker compose --profile baseline run --rm pandas 2>&1 | Out-File "$dir\baseline_$ds.log" -Encoding ascii
+  # 2>&1 keeps her script's error output too (a killed run ends with no Python error, just exit 137);
+  # "$_" keeps only each line's text, so docker's progress messages on stderr are not logged as PowerShell errors
+  docker compose --profile baseline run --rm pandas 2>&1 | ForEach-Object { "$_" } | Out-File "$dir\baseline_$ds.log" -Encoding ascii
   $code = $LASTEXITCODE                              # 0 = finished, 137 = killed for running out of memory
   $secs = [int]((Get-Date) - $t0).TotalSeconds
   # the background job prints the peak when the container stops

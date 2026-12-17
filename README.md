@@ -51,6 +51,7 @@ work/
     gen_scale.sh             a smaller copy of your history in a NEW folder (survival test)
     baseline_survival.ps1    Adwoa's script on the 2 GB laptop at growing sizes
     check_other_months.py    proves a one-month reprocess leaves every other month untouched
+    compaction_demo.py       compaction on a scratch table of small files, measured before/after
     peak_mem.ps1             peak memory of a container, from docker stats
     compare_engines.py       do Spark and the single-machine job agree, promotion by promotion?
     open_checks.py           answers the open checks in data_findings.md (reads only)
@@ -244,6 +245,7 @@ Evidence: `runs.jsonl` (one line per step, with its profile), `ui_*.json`, histo
 docker compose exec spark spark-submit /home/jovyan/work/jobs/07_layout_experiment.py
 docker compose exec spark spark-submit /home/jovyan/work/jobs/07_layout_experiment.py --drop
 docker compose exec spark spark-submit /home/jovyan/work/jobs/06_maintenance.py --keep-days 0 --keep-last 3
+docker compose exec spark spark-submit /home/jovyan/work/tools/compaction_demo.py
 ```
 The layout experiment writes five test copies and `--drop` removes them. Maintenance keeps snapshots newer than `--keep-days` (default 7) and at least the last `--keep-last` (default 5), plus Finance's tagged pair. On a fresh build every snapshot is less than a day old, so the measured run used `--keep-days 0 --keep-last 3`. `--delete-orphans` also removes files left by a killed write (add `--orphans-now` only when nothing is running; see the runbook). Evidence: `layout_experiment.json`, `maintenance.json`.
 

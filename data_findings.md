@@ -126,7 +126,7 @@ Ranked by danger to Nana's decision. The IDs (F-01 to F-13) are the labels used 
 - **Scale:** 8,843 files, average 34.4 KB, out of 9,229 clickstream files in total.
 - **Effect on the client's number:** none; speed only. Each file costs a fixed amount to open. Measured in the runtime report: those days read from the raw folders took 15.53 s, against 1.15 s from the curated table.
 - **What I did about it:** reports read the curated table, never the raw folders, and the read settings pack small files together (ADR-003).
-- **Residual risk:** Module 5B's frequent appends could create small files again; the maintenance job (compaction) is the remedy.
+- **Residual risk:** Module 5B's frequent appends could create small files again; the maintenance job's compaction is the remedy. Measured on a scratch table built from these days as they arrived: 10,939 files merged into 93, and a daily query 31.69 s → 2.21 s, with every row unchanged (runtime report, maintenance).
 
 ### F-09 / F-10: Format differences between the two systems — Severity: Low for promotions
 - **What it is:** the two systems write the same facts differently: customer ids are a number in old exports (`120818`) and `C0120818` in new ones; anonymous shoppers are empty in the old clickstream and `0` in the new one; event prices are in pesewas on the new platform.

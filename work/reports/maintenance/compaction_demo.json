@@ -1,0 +1,90 @@
+{
+ "source": {
+  "days": [
+   "2025-07-13",
+   "2025-10-13"
+  ],
+  "files": 8843,
+  "avg_kb": 34.4
+ },
+ "before": {
+  "data_files": 10939,
+  "mb": 288.8,
+  "avg_file_kb": 25.8,
+  "manifests": 1,
+  "query": {
+   "label": "before_compaction",
+   "first_s": 31.69,
+   "warm_median_s": 20.78,
+   "files_read": 10939,
+   "files_skipped": 0,
+   "bytes_read": 288820614,
+   "scan_metrics": {
+    "number of row deletes applied": 0,
+    "number of skipped delete files": 0,
+    "number of skipped data files": 0,
+    "total data manifests": 1,
+    "total planning duration (ms)": 46,
+    "number of scanned delete manifests": 0,
+    "number of file splits read": 10939,
+    "number of output rows": 12578600,
+    "number of skipped delete manifest": 0,
+    "total delete manifests": 0,
+    "number of equality delete files": 0,
+    "total data file size (bytes)": 288820614,
+    "number of indexed delete files": 0,
+    "number of positional delete files": 0,
+    "number of result delete files": 0,
+    "total delete file size (bytes)": 0,
+    "number of scanned data manifests": 1,
+    "number of result data files": 10939,
+    "number of skipped data manifests": 0
+   }
+  }
+ },
+ "compaction": {
+  "seconds": 37.0,
+  "rewritten_data_files_count": 10939,
+  "added_data_files_count": 93,
+  "rewritten_bytes_count": 288820614,
+  "failed_data_files_count": 0,
+  "removed_delete_files_count": 0
+ },
+ "after": {
+  "data_files": 93,
+  "mb": 192.5,
+  "avg_file_kb": 2021.5,
+  "manifests": 1,
+  "query": {
+   "label": "after_compaction",
+   "first_s": 2.21,
+   "warm_median_s": 2.06,
+   "files_read": 93,
+   "files_skipped": 0,
+   "bytes_read": 192508994,
+   "scan_metrics": {
+    "number of row deletes applied": 0,
+    "number of skipped delete files": 0,
+    "number of skipped data files": 0,
+    "total data manifests": 1,
+    "total planning duration (ms)": 3,
+    "number of scanned delete manifests": 0,
+    "number of file splits read": 93,
+    "number of output rows": 12578600,
+    "number of skipped delete manifest": 0,
+    "total delete manifests": 0,
+    "number of equality delete files": 0,
+    "total data file size (bytes)": 192508994,
+    "number of indexed delete files": 0,
+    "number of positional delete files": 0,
+    "number of result delete files": 0,
+    "total delete file size (bytes)": 0,
+    "number of scanned data manifests": 1,
+    "number of result data files": 93,
+    "number of skipped data manifests": 0
+   }
+  }
+ },
+ "rows_unchanged": true,
+ "rows": 12578600
+}

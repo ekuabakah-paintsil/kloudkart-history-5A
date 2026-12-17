@@ -226,7 +226,19 @@ The two "daily, zstd" rows hold identical files: every daily file is about 2.7 M
 
 What the housekeeping shows:
 - **Expiry freed about 6.0 GB** (5,590.5 + 430.1 + 8.0 MB) by forgetting old versions. The live data did not change: the same files, the same sizes. Each table took 9–14 s.
-- **Compaction had nothing to do.** Each daily partition already holds one file, so there was nothing to merge. Events average 2.29 MB per file because a day of events is that small, not because of fragmentation. Compaction becomes useful in 5B, when streaming adds many small files to the same day.
+- **Compaction had nothing to do on the curated tables.** Each daily partition already holds one file, so there was nothing to merge. Events average 2.29 MB per file because a day of events is that small, not because of fragmentation. Compaction becomes useful in 5B, when streaming adds many small files to the same day.
+
+**Compaction with a real effect (17 Dec 2026, `tools/compaction_demo.py`):** to show what compaction does to a table made of small files, a throwaway table (`lake.kk_scratch.events_microbatch`) was built from the micro-batch days (14 Jul – 13 Oct 2025) exactly as the files arrived: one data file per source file and day. The same compaction call as `06_maintenance.py` was then run on it, and the table was measured and queried before and after ("events per day and type" over the whole period, 3 runs each). The real tables were not touched, and the scratch table was dropped afterwards. Source: `reports/maintenance/compaction_demo.json`.
+
+| events_microbatch (12,578,600 rows) | Before compaction | After |
+|---|---|---|
+| data files | 10,939 | 93 (one per day) |
+| average file size | 25.8 KB | 2,021.5 KB |
+| query, first run | 31.69 s | 2.21 s |
+| query, median of the warm runs | 20.78 s | 2.06 s |
+| rows and row fingerprint | 12,578,600 | identical (`rows_unchanged: true`) |
+
+Compaction took 37.0 s and merged 10,939 files into 93, and the same question became about 10 times faster, with every row unchanged. Building the small-file table took 223.1 s, which is itself the cost of writing many tiny files. A film was playing on the laptop during this run, so the absolute times may be slightly high; the before and after ran under the same conditions.
 - **Events still use about twice their live size on disk** (3,346.5 vs 1,672.8 MB). The 3 kept snapshots include one from before the last rebuild, which points at the previous copy of every file. That is the price of keeping one rollback point, and it is a deliberate choice.
 - A first run with the default `--keep-days 7` expired nothing, because every snapshot was less than a day old. That run is why the second used `--keep-days 0`.
 
@@ -253,6 +265,7 @@ The main measured changes, each from a real run (details and sources in Results 
 | Compression on the daily layout: snappy → zstd | 649.9 MB | 498.6 MB | −23% size, no slower to read |
 | The 8,843-tiny-file days: raw folders → curated table (first run) | 15.53 s, 8,843 files | 1.15 s, 93 files | −93% |
 | `events` on disk: snapshot expiry | 8,937.0 MB | 3,346.5 MB | −63% (live data unchanged) |
+| Small-file table (micro-batch days): compaction, query "events per day and type", first run | 10,939 files of 25.8 KB, 31.69 s | 93 files of 2,021.5 KB, 2.21 s | −99% files, −93% time |
 | `events` on disk: orphan clean-up after a killed rebuild | 5,538.9 MB (719 orphan files) | 3,895.0 MB (0) | −30% (live data unchanged) |
 
 ## Caveats
