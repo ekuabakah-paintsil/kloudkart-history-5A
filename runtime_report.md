@@ -3,12 +3,16 @@
 **Author:** Ekua Micah Abakah-Paintsil
 Every figure comes from the files in `work/reports/` (named next to each table), produced on the pinned containers. No figure is typed from memory or estimated.
 
-## What this report answers
+## Target
+- **Full rebuild of the curated history: under 20 minutes**, measured on the lab machine (4 CPU / 6 GB Spark container).
+- **One month reprocessed on its own: under 3 minutes**, without touching the other months.
+
+The brief also asks this report to show:
 1. **Why Adwoa's script fails**, with three numbers: peak memory, the largest scale that survives, and what the same work costs on Spark.
 2. **The Spark run set against it**, with UI evidence: stages, shuffle, spill, skew.
 3. **The tuning steps** (partitioning, shuffle settings, adaptive execution), as measured before/after rows.
 4. **File layouts compared** with real file counts, file sizes, compression, bytes scanned and runtime, and the one chosen to match how Adwoa and lab 5B will query.
-5. **Whether the targets held**: a **full rebuild under 20 minutes** and **one month under 3 minutes**, measured on the lab machine.
+5. **Whether the targets held** (Results, below).
 
 ## Method
 - **Hardware:** laptop = `pandas` service, **2 CPUs / 2 GB, no swap**. Spark = `spark` service, **4 CPUs / 6 GB, no swap**. Limits unchanged. Host: Intel Core i7-10510U (4 cores, 8 threads, 1.8 GHz base), 32 GB RAM, Windows with Docker Desktop on WSL2.
@@ -16,7 +20,21 @@ Every figure comes from the files in `work/reports/` (named next to each table),
 - **Largest surviving scale:** `tools/baseline_survival.ps1` generates my cohort's history at 0.01, 0.02, 0.05 and 0.1 in new folders (`gen_scale.sh`), runs Adwoa's unchanged script on each and on the full history, and records exit code, time and peak memory in `reports/single_machine/baseline_survival.csv`.
 - **Same work on Spark:** `10_analyst_logic_on_spark.py` is her logic line for line, mistakes included (`reports/single_machine/analyst_logic_spark.csv`). Her script only survives at 1–2% of the history, and on the full history it never prints a result, so there is nothing at full size to compare cell by cell. The port was checked against what her logic must produce: the same 43 of 74 promotions with zero views (the old event words only), which `01_diagnose.py` found independently. That is what makes the speed comparison fair.
 - **UI evidence:** each Spark job saves its stage metrics through the UI's REST API (`reports/spark_ui/ui_*.json`). Event logs keep the full UI in the history server (http://localhost:18080). Screenshots: `reports/spark_ui/ui_history_all_runs.png` (the history server's list of runs on 13 Dec), `reports/spark_ui/ui_runA_stage7_events_read.png` and `reports/spark_ui/ui_runB_stage7_events_read.png` (the events read stage in run A: 24 min, 303 tasks, max task 2.4 min, 4.8 GiB spilled to disk; and in run B: 11 min, 689 tasks, max task 33 s, no spill).
-- **Timing:** only actions are timed. Each figure is the first run plus the median of the warm runs.
+- **What was timed (targets):** `run_pipeline.sh`'s own clock, from the moment the script starts (before Spark starts) to the end of its last step, so Spark start-up, the export check, every step's reads and writes and Finance's corrections are all inside the time. It is written as one `PIPELINE` line in `reports/runs.jsonl`; a run that fails writes a `failed` line instead and is not counted.
+- **Runs, warm or cold, and which figure is reported (targets):** every pipeline run is cold: a new Spark session, no cached data, full rebuilds after `docker compose restart spark`. The Results table reports, per scenario, the number of runs, the median, the p95 (nearest rank; with this few runs it equals the worst) and the worst. Every run of the submitted code is counted, including the slow ones.
+- **Timing (file-layout and small-file queries):** only actions are timed. Each figure is the first run plus the median of the warm runs.
+- **How to reproduce:** the README's run order (steps 2 and 3) gives the exact commands; `runs.jsonl` keeps every run's time, and the Spark event logs keep each run's UI in the history server.
+
+## Results
+
+| Scenario | Runs | Median | p95 | Worst | Target met? |
+|---|---|---|---|---|---|
+| Full rebuild, submitted pipeline (validation and quarantine included) | 2 (15 Dec) | 933 s (15.6 min) | 982 s | 982 s (16.4 min) | **Yes, 2 of 2** (target 20 min) |
+| Full rebuild, final code before the quarantine step was added | 3 (13 and 15 Dec) | 987 s (16.5 min) | 1,653 s | 1,653 s (27.6 min) | **2 of 3.** The miss came after the laptop had run for days without a restart: every stage was about 1.9× slower, including the read, which no setting touches; after a restart the same code took 987 s |
+| One month reprocessed (2025-11 and 2026-03), final code | 7 (13, 14 and 17 Dec) | 133 s (2.2 min) | 220 s | 220 s (3.7 min) | **5 of 7** (target 3 min). The two misses (206 s, 220 s) came on a busy afternoon (Results 4) |
+| Full rebuild at ×3 volume (stretch, not a target) | 1 (13 Dec) | 2,684 s (44.7 min) | 2,684 s | 2,684 s | No: about 2.9× the ×1 time on the same 4 cores |
+
+Source: the `PIPELINE` lines in `reports/runs.jsonl`. Every month reprocess equals the full rebuild (MATCH), and reprocessing 2026-03 left the other 23 months of every table it rewrites unchanged (UNCHANGED). The runs behind each row, with what changed between them, are in Results 4.
 
 ## Results 1: why the laptop dies
 
@@ -121,7 +139,7 @@ Every run below is one cold run after `docker compose restart spark` (full rebui
 | One month 2025-11 | + month-scoped corrections, one Spark session | 222 s (3.7 min) | 3 min | No |
 | **One month 2025-11** | **+ month-sized shuffle pieces, no start-up web call** | **111 s (1.9 min)** | 3 min | **Yes** |
 | **One month 2026-03** (the month Finance corrected) | same | **129 s (2.2 min)** | 3 min | **Yes** |
-| One month 2026-03, later runs on 14 Dec | same code | 143 s (drill recovery, 09:23); 206 s and 220 s (afternoon; 206 s straight after a container restart) | 3 min | **Met 3 of 5 times** (4 of 6 with the 17 Dec run below). The two misses (3.4 and 3.7 min) came in the afternoon when the whole machine was slower: in the same runs the read stage, which no setting touches, was up to 68% slower (`ui_02_build_2026-03_aqe_on.json`). Honest summary: under 3 minutes on a quiet machine, up to about 3.7 minutes on a busy one. |
+| One month 2026-03, later runs on 14 Dec | same code | 133 s (drill 1's first attempt, 08:51, which finished before the kill); 143 s (drill recovery, 09:23); 206 s and 220 s (afternoon; 206 s straight after a container restart) | 3 min | **Met 2 of 4 times that day; 5 of 7 over all the final-code month runs** (13, 14 and 17 Dec). The two misses (3.4 and 3.7 min) came in the afternoon when the whole machine was slower: in the same runs the read stage, which no setting touches, was up to 68% slower (`ui_02_build_2026-03_aqe_on.json`). Honest summary: under 3 minutes on a quiet machine, up to about 3.7 minutes on a busy one. |
 | One month 2026-03, 17 Dec 08:09 | same code; lab 5B's containers stopped and Spark restarted first, nothing else heavy running | **110 s (1.8 min)** | 3 min | **Yes.** The fastest one-month run so far; with a quiet machine the month fits comfortably. |
 | Full rebuild at ×3 volume | final code | 2,684 s (44.7 min) | 20 min (stretch) | No: about 2.9× the ×1 time on the same 4 cores |
 
@@ -218,6 +236,24 @@ What the housekeeping shows:
 - **Not sorted and unpartitioned:** smallest and fastest for a whole scan, but Q2 reads 15 times more than by day (59.7 vs 3.9 MB). It was also the slowest to write (154.6 s against 96.2 s by day), and continuous appends in 5B would break the sort.
 - **It matches lab 5B.** The streaming job appends events continuously, and daily partitions let it add to today without touching history. Compaction then folds its small files.
 - **The trade-off:** at today's volume, a day of order lines is small, so daily partitions mean more, smaller files. Q3 (a whole-history scan) reads 184 files instead of 8. At this volume the time difference stays inside the noise band (2.58 s vs 1.90 s median), so the cost is not measurable yet. Compaction keeps it bounded. If whole-history queries became the main use, monthly would win.
+
+## Before / after
+
+The main measured changes, each from a real run (details and sources in Results 2–5 and ADR-003).
+
+| Query / stage | Before | After | Change |
+|---|---|---|---|
+| Events read stage (stage 7): run A (defaults) → run C (16 MB splits) | 24 min, slowest task 2.4 min, 4.8 GiB spilled to disk | 3.2 min, slowest task 13 s, no spill | −87% time |
+| Duplicate removal and write: by `event_id` (sort, run C) → whole rows (hash, run D) | 14 min write stage | 6.6 min | −53% |
+| Events step of the build: run A → run E (final code) | 2,021.8 s | 610.7 s | −70% |
+| Full pipeline: run A → run E | about 41 min (steps summed) | 936 s (15.6 min) | −62% |
+| One month, 2025-11: first design → month-sized shuffle pieces, one session | 360 s | 111 s | −69% |
+| Adaptive execution off → on (one month, 2026-03): tasks in the dedupe-and-write stage | 200 | 30 | −85% tasks; time inside the noise (194 s off, 143–220 s on) |
+| One promotion window (Q2): monthly → daily partitions | 91.0 MB read, 1.00 s first run | 3.9 MB read, 0.12 s | −96% data, −88% time |
+| Compression on the daily layout: snappy → zstd | 649.9 MB | 498.6 MB | −23% size, no slower to read |
+| The 8,843-tiny-file days: raw folders → curated table (first run) | 15.53 s, 8,843 files | 1.15 s, 93 files | −93% |
+| `events` on disk: snapshot expiry | 8,937.0 MB | 3,346.5 MB | −63% (live data unchanged) |
+| `events` on disk: orphan clean-up after a killed rebuild | 5,538.9 MB (719 orphan files) | 3,895.0 MB (0) | −30% (live data unchanged) |
 
 ## Caveats
 - The layout experiment uses a slice (2026-04-01 to 2026-10-01) to stay inside the lab's disk space. The slice is stated in `layout_experiment.json`.

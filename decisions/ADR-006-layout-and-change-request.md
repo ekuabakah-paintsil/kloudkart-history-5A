@@ -1,12 +1,15 @@
-# ADR-006: File layout, and the mid-lab change request
+# ADR-006: Partition the curated tables by day with zstd files, and apply the change request to the existing tables without rewriting history
 
-**Status:** Accepted after measurement · **Author:** Ekua Micah Abakah-Paintsil
+- **Status:** Accepted
+- **Date:** 2026-12-14
+- **Decision owner:** Ekua Micah Abakah-Paintsil
 
 ## Context
 - **The brief** asks for file layout decisions backed by evidence: partitioning, file size, compression, and small files.
 - **Mid-lab, two requests arrived:** Finance wants each corrected line to say why, and Adwoa now asks about the last 90 days by day.
+- **Two readers shape the layout:** Adwoa, whose questions now look at the last 90 days by day and category, and at one promotion window at a time; and Module 5B, which will append events continuously.
 
-## Experiment (`07_layout_experiment.py`)
+### Experiment (`07_layout_experiment.py`)
 **Setup:** the same rows (events from 2026-04-01 to 2026-10-01, 31,599,681 rows) were written five ways, and three queries were timed on each, 3 runs. Each run builds a fresh query, so no run reuses an earlier run's shuffle output. Files and bytes read come from the scan node of each query in the Spark UI's SQL tab (Iceberg's "number of result data files", "number of skipped data files", "total data file size (bytes)"). Q2's promotion is FS2609C. Source: `work/reports/layout/layout_experiment.json`.
 
 **Queries:**
@@ -30,8 +33,10 @@ Write times (same run, `runs.jsonl` 2026-12-14): monthly 126.7 s, daily zstd 96.
 
 **How to read the noise:** "by day, zstd, 128 MB" and "by day, zstd, 8 MB" hold identical files (every daily file is under 8 MB, so the size limit never applied). Their Q3 first runs still differ by 1.4 s (3.09 vs 1.68). Differences under about 1.5 s between layouts are therefore within run-to-run noise on this machine; the files and MB read are exact.
 
-## Decision: layout
-**By day, zstd, 128 MB target files.** Kept after measurement.
+## Decision
+I partition `events` and `order_lines` by day of their own time, write zstd files with a 128 MB target, and applied the mid-lab change request (a `correction_reason` column and the daily partitioning) to the existing tables as metadata-only changes, rewriting no history.
+
+### Details: layout
 - **Partitioning: by day.**
   - Q2, the report's question (one promotion window), reads 1 file and 3.9 MB by day against 91.0 MB by month: 23 times less data, and about 8 times faster on the first run (0.12 s vs 1.00 s).
   - Q1 (the last 90 days) reads about the same bytes either way (253 vs 273 MB), because 90 days covers three whole months. It is still faster by day (2.15 s vs 4.10 s first run), because 91 daily files give the 4 cores 91 tasks to share, against 5 monthly files.
@@ -41,7 +46,7 @@ Write times (same run, `runs.jsonl` 2026-12-14): monthly 126.7 s, daily zstd 96.
 - **Why not unpartitioned and sorted:** it is the smallest (427.9 MB) and the fastest whole scan, but Q2 reads 15 times more data than by day (59.7 vs 3.9 MB). It was the slowest to write (154.6 s against 96.2 s by day), and the sort has to be redone on every write. Lab 5B appends events continuously, which would break the sort order between rewrites.
 - **Small files:** the curated table answers the micro-batch days 13 times faster than the raw folders on the first run (1.15 s vs 15.53 s). It opens 93 files instead of 8,843. This is the measured cost of the export's tiny files, and why reports never read the raw folders.
 
-## Decision: the change request (`05_change_request.py`)
+### Details: the change request (`05_change_request.py`)
 1. `ALTER TABLE order_lines ADD COLUMNS (correction_reason string)`. Old rows read null, which is correct: they were never corrected.
 2. `REPLACE PARTITION FIELD order_ts_month WITH days(order_ts)` on `order_lines`, and the same on `events`. Old files keep the monthly layout and new writes use the daily one; Iceberg plans each layout separately.
 3. **Proved, not assumed:**
@@ -59,11 +64,44 @@ Write times (same run, `runs.jsonl` 2026-12-14): monthly 126.7 s, daily zstd 96.
    `order_lines` now ends with the `correction_reason` column; `events` gained no column (the reason applies only to corrected order lines).
 4. The job is idempotent: each change is skipped if already applied.
 
-## Cost if wrong
-- **If daily partitions turn out wrong for 5B** (for example it queries by hour across long ranges): whole-history scans read 184 files per half-year instead of 8. Measured at today's volume: inside the noise band. Changing back is a metadata-only partition change (the same operation as the change request), with no history rewritten.
-- **If zstd's extra CPU mattered:** reads would be slower than snappy. Measured: no slower, and 30% smaller, so the risk is low.
-- **If the change request had been applied by rewriting history instead:** two years of data rewritten (a full rebuild, 16 min) and the version history broken. The metadata-only change rewrote 0 files and left the query answer unchanged, so being wrong here costs nothing that cannot be undone.
+## Alternatives considered
 
-## Alternatives rejected
-- **Rewriting the history in the new layout.** It costs a full rewrite for no gain to correctness. Compaction (06) rewrites old months gradually if needed.
-- **A new table with the new column.** It breaks every reader and loses time travel.
+### Alternative A: Keep monthly partitions (measured)
+- **How it would work:** stay with the first build's `months(event_ts)` layout.
+- **Why it is attractive:** the fewest files (8 for a half-year), and no change to make.
+- **Why rejected:** the report's own question, one promotion window, reads 91.0 MB by month against 3.9 MB by day (23 times more data) and was about 8 times slower on the first run (1.00 s vs 0.12 s). The last-90-days question was also slower (4.10 s vs 2.15 s first run).
+
+### Alternative B: Unpartitioned, sorted by time (measured)
+- **How it would work:** one table with no partitions, files sorted by `event_ts` so readers skip by time ranges in the file statistics.
+- **Why it is attractive:** the smallest on disk (427.9 MB) and the fastest whole scan.
+- **Why rejected:** one promotion window reads 15 times more data than by day (59.7 vs 3.9 MB); it was the slowest to write (154.6 s against 96.2 s by day), and the sort must be redone on every write. Module 5B's continuous appends would break the sort order between rewrites.
+
+### Alternative C: Snappy compression (measured)
+- **How it would work:** the same daily layout with snappy instead of zstd.
+- **Why it is attractive:** Spark's default, and cheaper on CPU in principle.
+- **Why rejected:** files 30% bigger (649.9 vs 498.6 MB) and no faster to read; disk and I/O are the limit here, not CPU.
+
+### Alternative D: Rewrite the history in the new layout
+- **How it would work:** apply the change request by rebuilding both tables in the daily layout with the new column.
+- **Why it is attractive:** one uniform layout for every file.
+- **Why rejected:** it costs a full rewrite (about 15 min) for no gain in correctness, and the brief asks for changes that land "without rebuilding two years of history". Compaction (job 06) can rewrite old months gradually if it is ever worth it.
+
+### Alternative E: A new table with the new column
+- **How it would work:** create `order_lines_v2` with `correction_reason` and move readers to it.
+- **Why it is attractive:** the old table stays untouched.
+- **Why rejected:** it breaks every reader's queries and loses the version history, including Finance's tagged before/after.
+
+## Consequences
+- **What this buys:** the report's question reads 23 times less data; the last 90 days by day and category reads only those days; the change request cost 0 rewritten files and left a query across both layouts unchanged; Module 5B can append day by day.
+- **What this costs:** more files (184 per half-year against 8), so a whole-history scan opens more files (measured: inside this machine's noise); and old months keep the monthly layout until compaction rewrites them, so the tables hold two layouts side by side, which Iceberg plans separately.
+- **What it costs the client if I am wrong:**
+  - *If daily partitions turn out wrong for Module 5B* (for example it queries by hour across long ranges): whole-history scans read 184 files per half-year instead of 8. Measured at today's volume: inside the noise band. Changing back is a metadata-only partition change (the same operation as the change request), with no history rewritten.
+  - *If zstd's extra CPU mattered:* reads would be slower than snappy. Measured: no slower, and 30% smaller, so the risk is low.
+  - *If the change request had been applied by rewriting history instead:* two years rewritten and the version history broken. The metadata-only change rewrote 0 files and left the query answer unchanged, so being wrong here costs nothing that cannot be undone.
+- **What would make me revisit this:** a day of events growing past the 128 MB target (then the file-size limit starts to matter, and the inconclusive 8 MB test should be repeated), Module 5B's appends leaving many small files per day (then compaction after every rebuild becomes compaction on a schedule), or Adwoa's questions moving to whole-history scans.
+
+## What this survives
+- **The mid-lab change request:** both tables kept every row (5,089,479 order lines, 107,493,893 events at the time), 0 data files rewritten, and a 120-day query across both layouts gave the same answer before and after.
+- **Maintenance on the new layout:** snapshot expiry freed about 6.0 GB without changing the live data; the orphan clean-up removed 719 half-written files from a killed rebuild with the live table untouched.
+- **Every later rebuild and month reprocess:** they write into the daily layout and still MATCH the full rebuild, with the other months UNCHANGED.
+- **The export's 8,843 tiny files:** the curated table answers those days 13 times faster than the raw folders on the first run (1.15 s vs 15.53 s).
