@@ -51,13 +51,15 @@ Open a Spark SQL shell for the checks below:
 ## 3b. Re-run ONE month safely
 Use this when an export for a month is re-sent, or when a month must be redone after a fix. It never touches other months.
 1. Check nothing is running (section 2).
-2. Write down the month's current fingerprint, so you can compare afterwards:
+2. Write down the month's current fingerprint, and every other month's, so you can compare afterwards:
    `docker compose exec spark spark-submit /home/jovyan/work/jobs/08_verify_month.py --month 2026-03 --label before`
+   `docker compose exec spark spark-submit /home/jovyan/work/tools/check_other_months.py --month 2026-03 --stage before`
 3. Run: `docker compose exec spark bash /home/jovyan/work/tools/run_pipeline.sh --profile p4_final --month 2026-03`
    This rebuilds that month's events and order lines (reading every folder that can hold the month, including late arrivals and re-exports), **re-applies Finance's corrections**, then rebuilds that month's hourly rows and the promotion table.
 4. Check:
    - The run ended with the PIPELINE line and no error.
    - Run `08_verify_month.py --month 2026-03 --label reprocess`. If the exports did not change, it prints MATCH against the earlier `full` fingerprint (compare by eye against `before` if there is no `full`).
+   - Run `check_other_months.py --month 2026-03 --stage after`. It must print `UNCHANGED`; if it prints `CHANGED`, it lists the table and month that moved.
    - Other months' numbers in `promo_results` did not move, except promotions whose comparison weeks fall in that month.
 5. If it is wrong: roll back the three tables to the snapshots from step 2's time (section 4, "roll back").
 

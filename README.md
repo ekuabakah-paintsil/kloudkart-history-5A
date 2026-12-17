@@ -50,6 +50,7 @@ work/
     profiles/*.conf          tuning profiles, one change each
     gen_scale.sh             a smaller copy of your history in a NEW folder (survival test)
     baseline_survival.ps1    Adwoa's script on the 2 GB laptop at growing sizes
+    check_other_months.py    proves a one-month reprocess leaves every other month untouched
     peak_mem.ps1             peak memory of a container, from docker stats
     compare_engines.py       do Spark and the single-machine job agree, promotion by promotion?
     open_checks.py           answers the open checks in data_findings.md (reads only)
@@ -74,6 +75,44 @@ work/
 | – | Post-mortems for the two drills | `postmortems/` |
 | – | Data contract and its checks | `data_contract.md`, `work/tools/contract_checks.py` |
 | – | Scheduled runs | `schedule/` |
+
+## Querying the history (for Adwoa)
+The curated history is a set of Iceberg tables in `lake.kk`, queried with ordinary SQL. Open a SQL prompt (the `lake` catalog is already configured):
+```powershell
+docker compose exec spark spark-sql
+```
+
+| Table | One row per | Notes |
+|---|---|---|
+| `lake.kk.events` | shopper event (view, search, cart add, wishlist, purchase) | duplicates removed, event words unified in `event_type` (the original in `event_type_raw`), times in UTC |
+| `lake.kk.order_lines` | order line | the latest export of each line, app order times fixed (`ts_corrected`), Finance's corrections applied (`correction_reason`) |
+| `lake.kk.hourly_category` | hour and category | views, cart adds, purchases, orders, gross, discount and net revenue, also without the reseller |
+| `lake.kk.promo_results` | promotion | each measure inside the window, its baseline on comparable ordinary days, and the lift |
+| `lake.kk.promotions`, `lake.kk.products` | promotion, product | the reference lists |
+| `lake.kk.quarantine` | row kept out of the tables | the rule it broke, its key and the original row |
+| `lake.kk.reconciliation` | run and stage | the row counts every build checks |
+
+Revenue counts only `delivered` and `pending` lines; cancelled and returned lines earn nothing.
+
+```sql
+-- the promotions that added the most net revenue, with their lift
+SELECT promo_code, promo_name, views, views_lift, orders, orders_lift, net_revenue_ghs, extra_net_revenue_ghs
+FROM lake.kk.promo_results ORDER BY extra_net_revenue_ghs DESC LIMIT 10;
+
+-- daily views and net revenue per category in March 2026
+SELECT date(hour) AS day, category, SUM(views) AS views, SUM(net_revenue_ghs) AS net_revenue_ghs
+FROM lake.kk.hourly_category WHERE hour >= '2026-03-01' AND hour < '2026-04-01'
+GROUP BY 1, 2 ORDER BY 1, 2;
+
+-- for an auditor: one promotion's discount before and after Finance's corrections
+SELECT 'before' AS version, SUM(discount_ghs) AS discount_ghs
+FROM lake.kk.order_lines VERSION AS OF 'finance_before'
+WHERE promo_code = 'FS2603A' AND status IN ('delivered', 'pending')
+UNION ALL
+SELECT 'after', SUM(discount_ghs)
+FROM lake.kk.order_lines VERSION AS OF 'finance_after'
+WHERE promo_code = 'FS2603A' AND status IN ('delivered', 'pending');
+```
 
 ## Versions and dependencies
 
@@ -157,13 +196,15 @@ docker compose exec spark spark-submit /home/jovyan/work/tools/contract_checks.p
 ```
 Evidence: `contract_checks.json`. If a run fails or is stopped, `run_pipeline.sh` writes a `PIPELINE … "status": "failed"` line to `runs.jsonl` and points to the runbook.
 
-### Step 3: one month on its own, proved equal to the full rebuild (about 2 min per month)
+### Step 3: one month on its own, proved equal to the full rebuild and leaving the other months untouched (about 2 min per month, plus about 2 min per check)
 ```powershell
 docker compose exec spark spark-submit /home/jovyan/work/jobs/08_verify_month.py --month 2026-03 --label full
+docker compose exec spark spark-submit /home/jovyan/work/tools/check_other_months.py --month 2026-03 --stage before
 docker compose exec spark bash /home/jovyan/work/tools/run_pipeline.sh --profile p4_final --month 2026-03
 docker compose exec spark spark-submit /home/jovyan/work/jobs/08_verify_month.py --month 2026-03 --label reprocess
+docker compose exec spark spark-submit /home/jovyan/work/tools/check_other_months.py --month 2026-03 --stage after
 ```
-The last command must print `MATCH`. I proved `2025-11` (the month exported twice) and `2026-03` (the month Finance corrected). Evidence: `month_fingerprints.json`.
+`08_verify_month.py` must print `MATCH`, and `check_other_months.py` must print `UNCHANGED`: every other month of the three tables it rewrites has the same rows as before. I proved `2025-11` (the month exported twice) and `2026-03` (the month Finance corrected); for 2026-03 the other-months check printed `UNCHANGED` across 23 months in each table. Evidence: `month_fingerprints.json`.
 
 ### Step 4: Adwoa's script on the 2 GB laptop, and her logic on Spark
 ```powershell

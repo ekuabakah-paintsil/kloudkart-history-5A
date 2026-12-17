@@ -233,3 +233,14 @@ es": 1, "status": "failed: ConnectionRefusedError", "scope": "full"}
 {"at": "2026-12-15 09:45:54", "job": "03_report", "step": "hourly", "seconds": 118.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "full"}
 {"at": "2026-12-15 09:46:01", "job": "03_report", "step": "promo_results", "seconds": 6.7, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
 {"at": "2026-12-15 09:46:02", "job": "PIPELINE", "step": "full", "seconds": 982, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-17 08:07:21", "job": "other_months", "step": "before", "seconds": 116.3, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok", "month": "2026-03"}
+{"at": "2026-12-17 08:09:00", "job": "02_build", "step": "check_exports", "seconds": 0.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-17 08:09:52", "job": "02_build", "step": "events", "seconds": 40.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-17 08:10:07", "job": "02_build", "step": "order_lines", "seconds": 15.6, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-17 08:10:15", "job": "04_corrections", "step": "classify", "seconds": 4.0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-17 08:10:17", "job": "04_corrections", "step": "rows_to_change", "seconds": 0, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "rows": 1884, "scope": "2026-03"}
+{"at": "2026-12-17 08:10:19", "job": "04_corrections", "step": "merge", "seconds": 4.3, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "applied": 1884, "scope": "2026-03"}
+{"at": "2026-12-17 08:10:38", "job": "03_report", "step": "hourly", "seconds": 12.9, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok", "scope": "2026-03"}
+{"at": "2026-12-17 08:10:46", "job": "03_report", "step": "promo_results", "seconds": 7.5, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
+{"at": "2026-12-17 08:10:47", "job": "PIPELINE", "step": "2026-03", "seconds": 110, "profile": "p4_final", "copies": 1}
+{"at": "2026-12-17 08:12:54", "job": "other_months", "step": "after", "seconds": 95.2, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok", "month": "2026-03"}

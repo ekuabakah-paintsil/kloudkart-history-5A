@@ -50,6 +50,7 @@ SELECT source, reason, COUNT(*) FROM lake.kk.quarantine WHERE run_at = (SELECT m
 - **Duplicates:** on a full build, the events removed as duplicates must equal the diagnosis's independent count (429,495).
 - **Corrections:** each of Finance's rows gets exactly one outcome, and the outcomes add up to the file; a second run changes 0 rows.
 - **One month = full rebuild:** `08_verify_month.py` compares a reprocessed month's fingerprint with the full rebuild's (MATCH for 2025-11 and 2026-03).
+- **Other months untouched:** `check_other_months.py` fingerprints every other month of `events`, `order_lines` and `hourly_category` before and after a one-month reprocess (2026-03: UNCHANGED, 23 months in each table, `reports/verification/other_months_2026-03.json`).
 
 ## 3. Changing the contract
 A new column, a new event word or a new status is a decision, not an accident: map it in `common.py`, record it in an ADR and in `decisions/DECISIONS-AND-ASSUMPTIONS.md`, then re-run (runbook §5). Partition changes are metadata-only on the existing tables (ADR-006); no history is rewritten.

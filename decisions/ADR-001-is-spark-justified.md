@@ -26,7 +26,7 @@ Both B and C apply the same cleaning rules. `compare_engines.py` checks that the
 | Triple: peak memory | | over the 2 GB limit | |
 | Agrees with Spark? | her logic on Spark: 43 of 74 promotions with zero views, as in her report | **IDENTICAL** on all 74 promotions (`engine_comparison.json`) | — |
 
-How triple volume is made: `KK_COPIES=3` reads every file three times and makes `event_id` and `order_id` unique per copy. This tests three times the rows and files without writing 6 GB of new raw data, and without touching the evidence.
+How triple volume is made: the generator cannot make it (`--scale` stops at 2.0), so `KK_COPIES=3` reads every file three times and makes `event_id` and `order_id` unique per copy. This tests three times the rows and files without writing 6 GB of new raw data, and without touching the evidence. What it does not test: the copies repeat the same days, customers and promotions, so the data's shape (skew, busy hours) is today's, only three times heavier. That is the question asked (the same business at three times the volume), but a business that grew unevenly, for example one category far more than the rest, would put more pressure on the busiest tasks than this test shows.
 
 ## Decision
 **Use Spark (local mode, one machine) for the history and the monthly reprocess.** The measurements support this rule:
