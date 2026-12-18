@@ -36,6 +36,7 @@ def report_path(group, name):
     os.makedirs(folder, exist_ok=True)
     return f"{folder}/{name}"
 
+
 # Facts found by 01_diagnose.py (data_findings.md), used as rules here.
 PLATFORM_ORDER_EXPORTS_FROM = "2025-08-02"     # first order export with customer ids written 'C0000123'
 GATEWAY_FROM, GATEWAY_UNTIL = "2025-03-01", "2026-04-30"   # app orders stamped one hour late (F-03)
