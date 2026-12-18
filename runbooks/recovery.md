@@ -95,7 +95,7 @@ SELECT COUNT(*) FROM lake.kk.events;  SELECT COUNT(*) FROM lake.kk.order_lines;
 ```bash
 docker compose exec spark spark-submit /home/jovyan/work/jobs/06_maintenance.py --delete-orphans --orphans-now
 ```
-It compacts and expires as usual, lists the orphan files (`reports/maintenance/maintenance.json`, `orphans_found`), then deletes them. `--orphans-now` is needed because the standard clean-up refuses files younger than 24 hours, to protect writes still running. That is why 4.1 comes first.
+It compacts and expires as usual, lists the orphan files (`orphans_found` in `reports/maintenance/maintenance.json` and in a dated copy of the run), then deletes them. `--orphans-now` is needed because the standard clean-up refuses files younger than 24 hours, to protect writes still running. That is why 4.1 comes first.
 
 **Rolling a table back to a known-good version.** First find the version: in `.snapshots` (4.2), the last snapshot committed before the bad run, or a tag (`finance_before`, `finance_after`). **When is it safe to roll back?** Only when a run **committed wrong data** (not when it died). For example, the build committed and then stopped with `RECONCILIATION FAILED`. Then:
 ```sql

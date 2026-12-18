@@ -34,7 +34,8 @@ args = ap.parse_args()
 spark = C.spark_session("05A-06-maintenance")
 # all cut-off times are in UTC, the session's time zone
 now = dt.datetime.now(dt.timezone.utc).replace(tzinfo=None)
-# before/after figures per table, saved to reports/maintenance/maintenance.json
+# before/after figures per table, saved to reports/maintenance/: maintenance_<UTC time>.json keeps every
+# run (one run must not overwrite another's evidence), and maintenance.json is always the latest
 report = {}
 
 
@@ -91,5 +92,6 @@ for name in ("events", "order_lines", "hourly_category"):
     report[name] = r
     print(name, json.dumps(r, indent=1))
 
+C.save_json(C.report_path("maintenance", f"maintenance_{now:%Y-%m-%d_%H%M}.json"), report)
 C.save_json(C.report_path("maintenance", "maintenance.json"), report)
 spark.stop()

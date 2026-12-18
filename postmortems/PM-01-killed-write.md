@@ -28,7 +28,7 @@ A one-month rebuild of March 2026 (`run_pipeline.sh --profile p4_final --month 2
 | 09:23:43 | §4.4: re-run started; 04 found **1,884 lines still needing a correction** and applied them | terminal, runs.jsonl |
 | ~09:26:06 | Re-run finished, `PIPELINE 2026-03 (p4_final): 143 s`; promotion summary identical to before (74 promotions, 268,756,585.53 GHS extra net, 104,566,791.86 GHS discount) | terminal, runs.jsonl |
 | 09:27 | Fingerprint `reprocess`: **MATCH** with `before` and `full`; FS2603A discount 613,486.30 (1,693 corrected lines are delivered/pending; the other 191 are cancelled/returned) | `08_verify_month.py`, query |
-| 09:28:32 | §4.5 orphan clean-up: **0 orphan files** in all three tables | maintenance.json |
+| 09:28:32 | §4.5 orphan clean-up: **0 orphan files** in all three tables | terminal |
 
 ## Detection
 Immediate in the drill, because I was watching the terminal. In a real incident **nothing would have alerted**: the only signs are a missing `PIPELINE` line at the end of `runs.jsonl` and a step marked `failed` (runbook §3a). Kill to noticing: 0 minutes (drill); unbounded otherwise.

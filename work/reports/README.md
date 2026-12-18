@@ -13,7 +13,7 @@ Every job writes its own evidence here when it runs, grouped by topic. The docum
 | `single_machine/` | `baseline_survival.csv` and `baseline_*.log` (Adwoa's script on the 2 GB laptop), `single_machine_*` (the single-machine job), `analyst_logic_spark.csv`, `engine_comparison.json` | `baseline_survival.ps1`, `09_single_machine.py`, `10_analyst_logic_on_spark.py`, `compare_engines.py` |
 | `spark_ui/` | `ui_<job>.json` (stage metrics from the Spark UI's REST API) and three UI screenshots | every Spark job |
 | `layout/` | `layout_experiment.json`, `change_request.json` | `07_layout_experiment.py`, `05_change_request.py` |
-| `maintenance/` | `maintenance.json`: files, sizes and snapshots before and after housekeeping; `compaction_demo.json`: compaction on a scratch table of small files, before and after | `06_maintenance.py`, `compaction_demo.py` |
+| `maintenance/` | `maintenance_<date>_<time>.json`: files, sizes and snapshots before and after each housekeeping run (`maintenance.json` is the latest); `compaction_demo.json`: compaction on a scratch table of small files, before and after | `06_maintenance.py`, `compaction_demo.py` |
 | `verification/` | `month_fingerprints.json`: a one-month reprocess compared with the full rebuild | `08_verify_month.py` |
 | `x3/` | the same pipeline with every file read three times, in the same folders | any job run with `KK_COPIES=3` |
 

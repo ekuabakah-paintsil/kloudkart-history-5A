@@ -1,66 +1,62 @@
 {
  "events": {
   "before": {
-   "live_files": 732,
+   "live_files": 730,
    "live_mb": 1672.8,
    "avg_file_mb": 2.29,
-   "snapshots": 14,
-   "files_on_disk": 2468,
-   "mb_on_disk": 5538.9
+   "snapshots": 19,
+   "files_on_disk": 4724,
+   "mb_on_disk": 10666.0
   },
-  "orphans_found": 719,
-  "orphan_examples": [
-   "/home/jovyan/lake/warehouse/kk/events/data/event_ts_day=2024-09-30/00010-1162-e76fa1a7-2ffa-4dcd-a3c0-e65c12f99db9-0-00002.parquet",
-   "/home/jovyan/lake/warehouse/kk/events/data/event_ts_day=2024-10-01/00047-1199-e76fa1a7-2ffa-4dcd-a3c0-e65c12f99db9-0-00004.parquet",
-   "/home/jovyan/lake/warehouse/kk/events/data/event_ts_day=2024-10-02/00005-1157-e76fa1a7-2ffa-4dcd-a3c0-e65c12f99db9-0-00004.parquet"
-  ],
+  "orphans_found": 0,
+  "orphan_examples": [],
   "after": {
-   "live_files": 732,
+   "live_files": 730,
    "live_mb": 1672.8,
    "avg_file_mb": 2.29,
-   "snapshots": 14,
-   "files_on_disk": 1749,
-   "mb_on_disk": 3895.0
+   "snapshots": 3,
+   "files_on_disk": 803,
+   "mb_on_disk": 1752.0
   }
  },
  "order_lines": {
   "before": {
    "live_files": 728,
-   "live_mb": 101.2,
+   "live_mb": 102.4,
    "avg_file_mb": 0.14,
-   "snapshots": 19,
-   "files_on_disk": 1074,
-   "mb_on_disk": 138.3
+   "snapshots": 29,
+   "files_on_disk": 4076,
+   "mb_on_disk": 553.9
   },
   "orphans_found": 0,
   "orphan_examples": [],
   "after": {
    "live_files": 728,
-   "live_mb": 101.2,
+   "live_mb": 102.4,
    "avg_file_mb": 0.14,
-   "snapshots": 19,
-   "files_on_disk": 1074,
-   "mb_on_disk": 138.3
+   "snapshots": 3,
+   "files_on_disk": 826,
+   "mb_on_disk": 105.0
   }
  },
  "hourly_category": {
   "before": {
-   "live_files": 26,
+   "live_files": 24,
    "live_mb": 2.4,
-   "avg_file_mb": 0.09,
-   "snapshots": 11,
-   "files_on_disk": 112,
-   "mb_on_disk": 5.8
+   "avg_file_mb": 0.1,
+   "snapshots": 16,
+   "files_on_disk": 233,
+   "mb_on_disk": 16.0
   },
   "orphans_found": 0,
   "orphan_examples": [],
   "after": {
-   "live_files": 26,
+   "live_files": 24,
    "live_mb": 2.4,
-   "avg_file_mb": 0.09,
-   "snapshots": 11,
-   "files_on_disk": 112,
-   "mb_on_disk": 5.8
+   "avg_file_mb": 0.1,
+   "snapshots": 3,
+   "files_on_disk": 62,
+   "mb_on_disk": 2.9
   }
  }
 }

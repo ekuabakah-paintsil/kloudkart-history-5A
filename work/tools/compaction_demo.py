@@ -4,7 +4,7 @@ compaction_demo.py - shows what compaction does to a table made of small files.
 Run:  docker compose exec spark spark-submit /home/jovyan/work/tools/compaction_demo.py
 
 The curated tables already write one file per day, so on them compaction had nothing to merge
-(maintenance.json). This builds a throwaway table, lake.kk_scratch.events_microbatch, from the
+(maintenance_2026-12-18_1024.json). This builds a throwaway table, lake.kk_scratch.events_microbatch, from the
 raw micro-batch days (the 8,843 tiny files of Jul-Oct 2025), written the way they arrived: one
 data file per source file. It then measures the table, times one query, runs the same compaction
 call as 06_maintenance.py, and measures and times again. The rows are fingerprinted before and

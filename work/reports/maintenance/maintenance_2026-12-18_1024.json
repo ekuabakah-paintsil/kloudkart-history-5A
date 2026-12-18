@@ -1,0 +1,62 @@
+{
+ "events": {
+  "before": {
+   "live_files": 730,
+   "live_mb": 1672.8,
+   "avg_file_mb": 2.29,
+   "snapshots": 19,
+   "files_on_disk": 4724,
+   "mb_on_disk": 10666.0
+  },
+  "orphans_found": 0,
+  "orphan_examples": [],
+  "after": {
+   "live_files": 730,
+   "live_mb": 1672.8,
+   "avg_file_mb": 2.29,
+   "snapshots": 3,
+   "files_on_disk": 803,
+   "mb_on_disk": 1752.0
+  }
+ },
+ "order_lines": {
+  "before": {
+   "live_files": 728,
+   "live_mb": 102.4,
+   "avg_file_mb": 0.14,
+   "snapshots": 29,
+   "files_on_disk": 4076,
+   "mb_on_disk": 553.9
+  },
+  "orphans_found": 0,
+  "orphan_examples": [],
+  "after": {
+   "live_files": 728,
+   "live_mb": 102.4,
+   "avg_file_mb": 0.14,
+   "snapshots": 3,
+   "files_on_disk": 826,
+   "mb_on_disk": 105.0
+  }
+ },
+ "hourly_category": {
+  "before": {
+   "live_files": 24,
+   "live_mb": 2.4,
+   "avg_file_mb": 0.1,
+   "snapshots": 16,
+   "files_on_disk": 233,
+   "mb_on_disk": 16.0
+  },
+  "orphans_found": 0,
+  "orphan_examples": [],
+  "after": {
+   "live_files": 24,
+   "live_mb": 2.4,
+   "avg_file_mb": 0.1,
+   "snapshots": 3,
+   "files_on_disk": 62,
+   "mb_on_disk": 2.9
+  }
+ }
+}

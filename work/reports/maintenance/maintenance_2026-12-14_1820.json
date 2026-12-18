@@ -1,0 +1,66 @@
+{
+ "events": {
+  "before": {
+   "live_files": 732,
+   "live_mb": 1672.8,
+   "avg_file_mb": 2.29,
+   "snapshots": 14,
+   "files_on_disk": 2468,
+   "mb_on_disk": 5538.9
+  },
+  "orphans_found": 719,
+  "orphan_examples": [
+   "/home/jovyan/lake/warehouse/kk/events/data/event_ts_day=2024-09-30/00010-1162-e76fa1a7-2ffa-4dcd-a3c0-e65c12f99db9-0-00002.parquet",
+   "/home/jovyan/lake/warehouse/kk/events/data/event_ts_day=2024-10-01/00047-1199-e76fa1a7-2ffa-4dcd-a3c0-e65c12f99db9-0-00004.parquet",
+   "/home/jovyan/lake/warehouse/kk/events/data/event_ts_day=2024-10-02/00005-1157-e76fa1a7-2ffa-4dcd-a3c0-e65c12f99db9-0-00004.parquet"
+  ],
+  "after": {
+   "live_files": 732,
+   "live_mb": 1672.8,
+   "avg_file_mb": 2.29,
+   "snapshots": 14,
+   "files_on_disk": 1749,
+   "mb_on_disk": 3895.0
+  }
+ },
+ "order_lines": {
+  "before": {
+   "live_files": 728,
+   "live_mb": 101.2,
+   "avg_file_mb": 0.14,
+   "snapshots": 19,
+   "files_on_disk": 1074,
+   "mb_on_disk": 138.3
+  },
+  "orphans_found": 0,
+  "orphan_examples": [],
+  "after": {
+   "live_files": 728,
+   "live_mb": 101.2,
+   "avg_file_mb": 0.14,
+   "snapshots": 19,
+   "files_on_disk": 1074,
+   "mb_on_disk": 138.3
+  }
+ },
+ "hourly_category": {
+  "before": {
+   "live_files": 26,
+   "live_mb": 2.4,
+   "avg_file_mb": 0.09,
+   "snapshots": 11,
+   "files_on_disk": 112,
+   "mb_on_disk": 5.8
+  },
+  "orphans_found": 0,
+  "orphan_examples": [],
+  "after": {
+   "live_files": 26,
+   "live_mb": 2.4,
+   "avg_file_mb": 0.09,
+   "snapshots": 11,
+   "files_on_disk": 112,
+   "mb_on_disk": 5.8
+  }
+ }
+}

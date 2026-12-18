@@ -247,3 +247,6 @@ es": 1, "status": "failed: ConnectionRefusedError", "scope": "full"}
 {"at": "2026-12-17 09:30:19", "job": "compaction_demo", "step": "build_small_file_table", "seconds": 223.1, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
 {"at": "2026-12-17 09:32:50", "job": "compaction_demo", "step": "all", "seconds": 377.2, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
 {"at": "2026-12-18 10:00:32", "job": "contract_checks", "step": "all", "seconds": 152.5, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-18 10:25:08", "job": "06_maintenance", "step": "events_compact_and_expire", "seconds": 13.7, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-18 10:25:17", "job": "06_maintenance", "step": "order_lines_compact_and_expire", "seconds": 7.3, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-18 10:25:23", "job": "06_maintenance", "step": "hourly_category_compact_and_expire", "seconds": 5.9, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}

@@ -204,17 +204,17 @@ The two "daily, zstd" rows hold identical files: every daily file is about 2.7 M
 | raw folders, as delivered | 8,843 | 34.4 KB | 15.53 / 7.33 s | 8,843 | 311.7 |
 | curated table, same days | 93 (639 skipped) | 2.1 MB | 1.15 / 1.08 s | 93 | 198.4 |
 
-| Housekeeping (`06_maintenance.py --keep-days 0 --keep-last 3`, `reports/maintenance/maintenance.json`) | Before | After |
+| Housekeeping, 18 Dec 2026 (`06_maintenance.py --keep-days 0 --keep-last 3`, `reports/maintenance/maintenance_2026-12-18_1024.json`) | Before | After |
 |---|---|---|
-| events: live data files / average size | 732 / 2.29 MB | 732 / 2.29 MB |
+| events: live data files / average size | 730 / 2.29 MB | 730 / 2.29 MB |
 | order_lines: live data files / average size | 728 / 0.14 MB | 728 / 0.14 MB |
-| snapshots kept (tags protect the Finance pair) | events 11, order_lines 19, hourly_category 11 | 3, 3, 3 |
-| events: files / MB on disk | 3,159 / 8,937.0 | 1,492 / 3,346.5 |
-| order_lines: files / MB on disk | 3,228 / 532.7 | 780 / 102.6 |
-| hourly_category: files / MB on disk | 181 / 13.1 | 78 / 5.1 |
+| snapshots kept (tags protect the Finance pair) | events 19, order_lines 29, hourly_category 16 | 3, 3, 3 |
+| events: files / MB on disk | 4,724 / 10,666.0 | 803 / 1,752.0 |
+| order_lines: files / MB on disk | 4,076 / 553.9 | 826 / 105.0 |
+| hourly_category: files / MB on disk | 233 / 16.0 | 62 / 2.9 |
 | orphan files on disk (left by a killed write) | 0 | 0 |
 
-**Orphan clean-up with a real effect (14 Dec 2026):** a full rebuild was stopped with `pkill -9` at 16:49:46, during the events write. Nothing commits until the end of that step, so the table did not change: its newest snapshot stayed at 16:35:34 and it still held 107,493,893 rows. The killed write had left files that no version points to. `06_maintenance.py --delete-orphans --orphans-now` then found and removed them:
+**Orphan clean-up with a real effect (14 Dec 2026):** a full rebuild was stopped with `pkill -9` at 16:49:46, during the events write. Nothing commits until the end of that step, so the table did not change: its newest snapshot stayed at 16:35:34 and it still held 107,493,893 rows. The killed write had left files that no version points to. `06_maintenance.py --delete-orphans --orphans-now` then found and removed them (`reports/maintenance/maintenance_2026-12-14_1820.json`):
 
 | events | Before clean-up | After |
 |---|---|---|
@@ -225,7 +225,7 @@ The two "daily, zstd" rows hold identical files: every daily file is about 2.7 M
 1,643.9 MB of half-written data was removed, and the live table was untouched. `order_lines` and `hourly_category` had 0 orphans: the run never reached them.
 
 What the housekeeping shows:
-- **Expiry freed about 6.0 GB** (5,590.5 + 430.1 + 8.0 MB) by forgetting old versions. The live data did not change: the same files, the same sizes. Each table took 9–14 s.
+- **Expiry freed about 9.4 GB** (8,914.0 + 448.9 + 13.1 MB) by forgetting old versions, built up over the rebuilds, drills and reprocesses since 14 Dec. The live data did not change: the same files, the same sizes. Each table took 6–14 s.
 - **Compaction had nothing to do on the curated tables.** Each daily partition already holds one file, so there was nothing to merge. Events average 2.29 MB per file because a day of events is that small, not because of fragmentation. Compaction becomes useful in 5B, when streaming adds many small files to the same day.
 
 **Compaction with a real effect (17 Dec 2026, `tools/compaction_demo.py`):** to show what compaction does to a table made of small files, a throwaway table (`lake.kk_scratch.events_microbatch`) was built from the micro-batch days (14 Jul – 13 Oct 2025) exactly as the files arrived: one data file per source file and day. The same compaction call as `06_maintenance.py` was then run on it, and the table was measured and queried before and after ("events per day and type" over the whole period, 3 runs each). The real tables were not touched, and the scratch table was dropped afterwards. Source: `reports/maintenance/compaction_demo.json`.
@@ -239,7 +239,7 @@ What the housekeeping shows:
 | rows and row fingerprint | 12,578,600 | identical (`rows_unchanged: true`) |
 
 Compaction took 37.0 s and merged 10,939 files into 93, and the same question became about 10 times faster, with every row unchanged. Building the small-file table took 223.1 s, which is itself the cost of writing many tiny files. A film was playing on the laptop during this run, so the absolute times may be slightly high; the before and after ran under the same conditions.
-- **Events still use about twice their live size on disk** (3,346.5 vs 1,672.8 MB). The 3 kept snapshots include one from before the last rebuild, which points at the previous copy of every file. That is the price of keeping one rollback point, and it is a deliberate choice.
+- **After expiry, events use only about 5% more than their live size on disk** (1,752.0 vs 1,672.8 MB). The 3 kept snapshots share almost all their files with the current version; the extra is the price of keeping rollback points, and it is a deliberate choice.
 - A first run with the default `--keep-days 7` expired nothing, because every snapshot was less than a day old. That run is why the second used `--keep-days 0`.
 
 **Chosen layout and why:** daily partitions (the mid-lab request), zstd, about 128 MB target files, and compaction after every rebuild (ADR-006). The table confirms it:
@@ -264,7 +264,7 @@ The main measured changes, each from a real run (details and sources in Results 
 | One promotion window (Q2): monthly → daily partitions | 91.0 MB read, 1.00 s first run | 3.9 MB read, 0.12 s | −96% data, −88% time |
 | Compression on the daily layout: snappy → zstd | 649.9 MB | 498.6 MB | −23% size, no slower to read |
 | The 8,843-tiny-file days: raw folders → curated table (first run) | 15.53 s, 8,843 files | 1.15 s, 93 files | −93% |
-| `events` on disk: snapshot expiry | 8,937.0 MB | 3,346.5 MB | −63% (live data unchanged) |
+| `events` on disk: snapshot expiry | 10,666.0 MB | 1,752.0 MB | −84% (live data unchanged) |
 | Small-file table (micro-batch days): compaction, query "events per day and type", first run | 10,939 files of 25.8 KB, 31.69 s | 93 files of 2,021.5 KB, 2.21 s | −99% files, −93% time |
 | `events` on disk: orphan clean-up after a killed rebuild | 5,538.9 MB (719 orphan files) | 3,895.0 MB (0) | −30% (live data unchanged) |
 

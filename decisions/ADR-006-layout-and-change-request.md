@@ -102,7 +102,7 @@ I partition `events` and `order_lines` by day of their own time, write zstd file
 
 ## What this survives
 - **The mid-lab change request:** both tables kept every row (5,089,479 order lines, 107,493,893 events at the time), 0 data files rewritten, and a 120-day query across both layouts gave the same answer before and after.
-- **Maintenance on the new layout:** snapshot expiry freed about 6.0 GB without changing the live data; the orphan clean-up removed 719 half-written files from a killed rebuild with the live table untouched.
+- **Maintenance on the new layout:** snapshot expiry freed about 9.4 GB without changing the live data; the orphan clean-up removed 719 half-written files from a killed rebuild with the live table untouched.
 - **A table full of small files, as Module 5B's appends could leave:** on a scratch table built from the micro-batch days as they arrived, the same compaction merged 10,939 files of 25.8 KB into 93 (one per day) in 37 s, with every row unchanged, and a daily query went from 31.69 s to 2.21 s on the first run (`compaction_demo.json`).
 - **Every later rebuild and month reprocess:** they write into the daily layout and still MATCH the full rebuild, with the other months UNCHANGED.
 - **The export's 8,843 tiny files:** the curated table answers those days 13 times faster than the raw folders on the first run (1.15 s vs 15.53 s).
