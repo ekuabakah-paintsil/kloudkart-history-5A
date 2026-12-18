@@ -85,6 +85,7 @@ def save_json(path, obj):
     so a run stopped part-way never leaves a half-written report behind."""
     with open(path + ".tmp", "w") as f:
         json.dump(obj, f, indent=1, default=str)
+        f.write("\n")   # end with a newline, like every other text file
     os.replace(path + ".tmp", path)
 
 

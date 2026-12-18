@@ -30,4 +30,5 @@ out = {"promotions_spark": len(spark_side), "promotions_single_machine": len(sin
        "verdict": "IDENTICAL" if not any(differ.values()) and not any(missing.values()) else "DIFFERENT"}
 with open(f"{R}/single_machine/engine_comparison.json", "w") as f:
     json.dump(out, f, indent=1)
+    f.write("\n")
 print(json.dumps(out, indent=1))

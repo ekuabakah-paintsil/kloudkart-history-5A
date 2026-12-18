@@ -154,4 +154,5 @@ run = {"copies": a.copies, "event_rows_read": rows_read, "order_lines": lines,
        "seconds": round(time.time() - t0), "peak_memory_mb": round(peak_mb())}
 with open(f"{a.out}/single_machine_x{a.copies}.json", "w") as f:
     json.dump(run, f, indent=1)
+    f.write("\n")
 print(run)
