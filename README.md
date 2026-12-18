@@ -78,6 +78,7 @@ work/
 | – | Post-mortems for the two drills | `postmortems/` |
 | – | Data contract and its checks | `data_contract.md`, `work/tools/contract_checks.py` |
 | – | Scheduled runs | `schedule/` |
+| – | Clean-clone test: a fresh clone rebuilt from this README reproduced every result | `work/reports/verification/clean_clone_test.md` |
 
 ## Querying the history (for Adwoa)
 The curated history is a set of Iceberg tables in `lake.kk`, queried with ordinary SQL. Open a SQL prompt (the `lake` catalog is already configured):

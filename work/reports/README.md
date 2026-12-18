@@ -14,7 +14,7 @@ Every job writes its own evidence here when it runs, grouped by topic. The docum
 | `spark_ui/` | `ui_<job>.json` (stage metrics from the Spark UI's REST API) and three UI screenshots | every Spark job |
 | `layout/` | `layout_experiment.json`, `change_request.json` | `07_layout_experiment.py`, `05_change_request.py` |
 | `maintenance/` | `maintenance_<date>_<time>.json`: files, sizes and snapshots before and after each housekeeping run (`maintenance.json` is the latest); `compaction_demo.json`: compaction on a scratch table of small files, before and after | `06_maintenance.py`, `compaction_demo.py` |
-| `verification/` | `month_fingerprints.json`: a one-month reprocess compared with the full rebuild | `08_verify_month.py` |
+| `verification/` | `month_fingerprints.json`: a one-month reprocess compared with the full rebuild; `other_months_2026-03.json`: every other month unchanged by it; `clean_clone_test.md`: a fresh clone rebuilt from the README alone, compared file by file | `08_verify_month.py`, `check_other_months.py`, by hand |
 | `x3/` | the same pipeline with every file read three times, in the same folders | any job run with `KK_COPIES=3` |
 
 Also kept:
