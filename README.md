@@ -8,7 +8,7 @@
 
 > This file covers **my work** and how to run it. The lab bundle's own README, unchanged apart from its name, is [`LAB_ENVIRONMENT.md`](LAB_ENVIRONMENT.md): ports, volumes, generating the history and resetting. Read that one first.
 
-**Contents:** [What is where](#what-is-where) · [Querying the history (for Adwoa)](#querying-the-history-for-adwoa) · [Versions and dependencies](#versions-and-dependencies) · [Rules this work keeps](#rules-this-work-keeps) · [Where every run is logged](#where-every-run-is-logged) · [How efficiency is built into every job](#how-efficiency-is-built-into-every-job) · [Run order](#run-order) (steps 0–9, drills, scheduled runs) · [Use of AI](#use-of-ai)
+**Contents:** [What is where](#what-is-where) · [Querying the history (for Adwoa)](#querying-the-history-for-adwoa) · [Versions and dependencies](#versions-and-dependencies) · [Rules this work keeps](#rules-this-work-keeps) · [Where every run is logged](#where-every-run-is-logged) · [How efficiency is built into every job](#how-efficiency-is-built-into-every-job) · [Job contract](#job-contract) · [Run order](#run-order) (steps 0–9) · [Drills](#drills) · [Scheduled runs](#scheduled-runs) · [Use of AI](#use-of-ai)
 
 ## What is where
 
@@ -98,7 +98,7 @@ docker compose exec spark spark-sql
 | `lake.kk.quarantine` | row kept out of the tables | the rule it broke, its key and the original row |
 | `lake.kk.reconciliation` | run and stage | the row counts every build checks |
 
-Revenue counts only `delivered` and `pending` lines; cancelled and returned lines earn nothing.
+Revenue counts only `delivered` and `pending` lines; cancelled and returned lines earn nothing. Pending lines count as sold, so the lifts include them; `promo_summary.json` reports how many fall inside sale windows (`pending_lines_in_windows`: 46,660), because any later cancelled would lower that promotion's figures slightly (data findings F-11).
 
 ```sql
 -- the promotions that added the most net revenue, with their lift
@@ -147,7 +147,7 @@ Internet is needed only once per machine, to pull the image and the Iceberg jar;
 
 - **`work/reports/runs.jsonl`:** one line per timed step of every Spark job (01–08, 10, and the tools that use Spark), appended and never overwritten: time, job, step, seconds, profile, volume and status. A whole pipeline run adds a `PIPELINE` line with its total, or `"status": "failed"` if it was stopped.
 - **Spark event logs** (`/home/jovyan/lake/spark-events`, shown by the history server at http://localhost:18080): every Spark application in full detail: jobs, stages, tasks, shuffle and spill, including ad-hoc `spark-sql` queries.
-- **Jobs that run without Spark on purpose** keep their own timing file: the single-machine job 09 (`single_machine_x<N>.json`, with peak memory), Adwoa's script (`baseline_survival.csv`) and the break-even job 11 (prints its table; it takes about a second).
+- **Jobs that run without Spark on purpose** keep their own timing file: the single-machine job 09 (`single_machine_x<N>.json`, with peak memory), Adwoa's script (`baseline_survival.csv`) and the break-even job 11, which reads only `promo_results` and prints its table to the terminal (its output file is `promo_breakeven.csv`).
 
 `runtime_report.md` is the summary: every figure in it cites one of these files.
 
@@ -161,11 +161,20 @@ Internet is needed only once per machine, to pull the image and the Iceberg jar;
 6. **Writes replace only the scope that changed** (overwrite by month), so a one-month reprocess touches one month.
 7. **Export checks run before anything is written** and are cached by file size and modified time, so unchanged files are not re-checked.
 
+
+## Job contract
+
+Every Spark job in `work/jobs/` follows the same shape, so it behaves the same alone or inside the pipeline (09 and 11 run without Spark on purpose):
+- it takes its options from the command line (`--month`, `--label`, ...), reads paths and settings from `common.py`, and never writes to the raw exports;
+- it times its steps into `runs.jsonl` (`common.Timer`, or `time_whole_job` for the whole script), saves its evidence under `work/reports/<topic>/`, and stops with an error (never a half result) when a check fails;
+- it ends with `spark.stop()`. Run on its own, that stops Spark as usual. Inside `run_pipeline.sh`, `run_steps.py` runs the steps in one Spark session and, only while they run, makes that call do nothing, then stops Spark once at the end. A failing step is named in the error.
+- `run_pipeline.sh` lets one writer run at a time: it holds a lock on the lake volume and will not start while another pipeline or the scheduled maintenance is writing (the catalog has no locks of its own, ADR-002).
+
 ---
 
 ## Run order
 
-Run every command from the lab folder in **PowerShell** (VS Code's terminal is fine). Times are from my laptop (i7-10510U, 32 GB) on the pinned containers. Every step writes its evidence to `work/reports/`; the file names are listed after each step.
+Run every command from the lab folder in **PowerShell** (VS Code's terminal is fine). Times are from my laptop (i7-10510U, 32 GB) on the pinned containers, and they vary between runs: the full rebuild took 884–982 s on the submitted code and one month 110–220 s over 8 runs (runtime report, Results). Every step writes its evidence to `work/reports/`; the file names are listed after each step.
 
 Windows notes:
 - PowerShell breaks the inner quotes in `bash -c '…"$COHORT"…'`. For a command that uses `$COHORT`, open a shell **inside** the container first (`docker compose exec spark bash`), type it there, then `exit`.

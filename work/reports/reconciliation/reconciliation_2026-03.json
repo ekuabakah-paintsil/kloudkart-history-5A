@@ -9,5 +9,6 @@
  "order lines: left out, second export copy": 0,
  "order lines: left out, failed a rule (quarantined)": 0,
  "order lines: app order time moved back one hour (kept)": 100932,
- "order lines: written to lake.kk.order_lines": 233853
+ "order lines: written to lake.kk.order_lines": 233853,
+ "note": "One month only: 'rows read' and the left-out rows count this month's files, while the raw totals cover the whole history. 'second export copy' is 0 unless this month was exported twice (only 2025-11 was). The month itself is proved equal to the full rebuild by 08_verify_month.py."
 }

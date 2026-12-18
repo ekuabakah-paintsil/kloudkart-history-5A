@@ -5,22 +5,22 @@
   "outside_month": 5
  },
  "rows_changed_this_run": 1884,
- "snapshot_before": 3595354385842389848,
- "snapshot_after": 6306393966725265241,
+ "snapshot_before": 6714008781815593992,
+ "snapshot_after": 6342731526729194339,
  "before": [
   {
    "promo_code": "FS2603A",
    "lines": 4378,
-   "discount_ghs": "306360.49",
-   "net_revenue_ghs": "2147542.89"
+   "discount_ghs": 306360.49,
+   "net_revenue_ghs": 2147542.89
   }
  ],
  "after": [
   {
    "promo_code": "FS2603A",
    "lines": 4378,
-   "discount_ghs": "613486.30",
-   "net_revenue_ghs": "1840417.08"
+   "discount_ghs": 613486.3,
+   "net_revenue_ghs": 1840417.08
   }
  ]
 }

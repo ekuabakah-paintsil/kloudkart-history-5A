@@ -10,16 +10,16 @@
   {
    "promo_code": "FS2603A",
    "lines": 13134,
-   "discount_ghs": "919081.47",
-   "net_revenue_ghs": "6442628.67"
+   "discount_ghs": 919081.47,
+   "net_revenue_ghs": 6442628.67
   }
  ],
  "after": [
   {
    "promo_code": "FS2603A",
    "lines": 13134,
-   "discount_ghs": "1226207.28",
-   "net_revenue_ghs": "6135502.86"
+   "discount_ghs": 1226207.28,
+   "net_revenue_ghs": 6135502.86
   }
  ]
 }

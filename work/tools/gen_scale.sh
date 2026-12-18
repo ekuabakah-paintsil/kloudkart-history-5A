@@ -8,5 +8,11 @@ set -euo pipefail
 SCALE="${1:?usage: gen_scale.sh <scale>, e.g. 0.05}"
 : "${COHORT:?COHORT is not set: it comes from .env (see .env.example)}"
 readonly SCALE OUT="/home/jovyan/data/scale_$SCALE"
-# generated only once: skipped if the folder already exists ($COHORT comes from .env)
-[[ -d "$OUT" ]] || python /home/jovyan/tools/generate_history.py --cohort "$COHORT" --out "$OUT" --scale "$SCALE"
+# generated once; a .complete marker is written only after the generator finished, so a copy
+# left half-made by an interrupted run is never reused as if it were whole
+if [[ -f "$OUT/.complete" ]]; then echo "$OUT already complete, reused"; exit 0; fi
+if [[ -d "$OUT" ]]; then
+  echo "$OUT exists but is incomplete (no .complete marker). Delete it yourself, then re-run."; exit 1
+fi
+python /home/jovyan/tools/generate_history.py --cohort "$COHORT" --out "$OUT" --scale "$SCALE"
+touch "$OUT/.complete"

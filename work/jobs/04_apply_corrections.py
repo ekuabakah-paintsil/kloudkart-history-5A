@@ -131,13 +131,15 @@ else:
     # the promotions touched by the corrections, as a SQL list: 'FS2603A', ...
     promos = ",".join(f"'{r.promo_code}'" for r in audit.where("outcome = 'applied'").select("promo_code").distinct().collect())
 
-    # VERSION AS OF '<tag>' reads the table as it was at that tag (time travel)
+    # VERSION AS OF '<tag>' reads the table as it was at that tag (time travel). Money is returned
+    # as a number rounded to the pesewa, the same JSON convention as every other report
     def q(tag):
         return spark.sql(f"""
             SELECT promo_code, COUNT(*) AS lines,
-                   SUM(CASE WHEN status IN ('delivered','pending') THEN discount_ghs ELSE 0 END) AS discount_ghs,
-                   SUM(CASE WHEN status IN ('delivered','pending') THEN quantity * unit_price_ghs - discount_ghs
-                       ELSE 0 END) AS net_revenue_ghs
+                   ROUND(CAST(SUM(CASE WHEN status IN ('delivered','pending') THEN discount_ghs ELSE 0 END)
+                              AS DOUBLE), 2) AS discount_ghs,
+                   ROUND(CAST(SUM(CASE WHEN status IN ('delivered','pending') THEN quantity * unit_price_ghs - discount_ghs
+                                  ELSE 0 END) AS DOUBLE), 2) AS net_revenue_ghs
             FROM {T} VERSION AS OF '{tag}' WHERE promo_code IN ({promos or "''"}) GROUP BY promo_code""").collect()
 
     # saved for the documents: outcome counts, the two snapshot ids, and each promotion before and after

@@ -2,6 +2,16 @@
  "promotions_spark": 74,
  "promotions_single_machine": 74,
  "promotions_compared": 74,
+ "measures_compared": [
+  "views",
+  "cart_adds",
+  "orders",
+  "net_revenue_ghs",
+  "discount_given_ghs"
+ ],
+ "not_compared": {
+  "purchases": "the single-machine job does not compute it"
+ },
  "only_in_spark": [],
  "only_in_single_machine": [],
  "promotions_that_differ": {

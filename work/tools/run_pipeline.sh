@@ -16,6 +16,14 @@ readonly MONTH PROFILE                           # fixed for the whole run from 
 # DIR = this tools folder (run_steps.py, profiles/ and ../reports are found from it)
 DIR="$(cd "$(dirname "$0")" && pwd)"
 readonly DIR
+# one writer at a time: the Hadoop catalog has no locks (ADR-002). The lock lives on the lake volume,
+# so a scheduled run and a manual one, or maintenance (schedule/), cannot write at the same time.
+if command -v flock >/dev/null; then
+  exec 9>/home/jovyan/lake/.writer.lock
+  flock -n 9 || { echo "Another pipeline or maintenance run is writing; not starting. See runbooks/recovery.md 3a."; exit 75; }
+else
+  echo "warning: flock not found, so concurrent runs are not blocked"
+fi
 # each non-comment line of the profile becomes one "--conf key=value" for spark-submit
 CONF=(); while IFS= read -r l; do [[ -n "$l" && "$l" != \#* ]] && CONF+=(--conf "$l"); done < "$DIR/profiles/$PROFILE.conf"
 # the profile name is written into every runs.jsonl line, so timings can be grouped by profile

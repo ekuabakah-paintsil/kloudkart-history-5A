@@ -171,7 +171,13 @@ if not month and os.path.exists(diag):
 recon = spark.createDataFrame([(time.strftime("%Y-%m-%d %H:%M:%S"), scope, n, int(v)) for n, v in rows],
                               "run_at string, scope string, stage string, rows bigint")
 C.append(spark, recon, "reconciliation", "(run_at string, scope string, stage string, rows bigint) USING iceberg")
-C.save_json(C.report_path("reconciliation", f"reconciliation_{scope}.json"), dict(rows))
+report = dict(rows)
+if month:   # a month run says what its zeros mean, so they are not read as a missing check
+    report["note"] = ("One month only: 'rows read' and the left-out rows count this month's files, while the raw "
+                      "totals cover the whole history. 'second export copy' is 0 unless this month was exported "
+                      "twice (only 2025-11 was). The month itself is proved equal to the full rebuild by "
+                      "08_verify_month.py.")
+C.save_json(C.report_path("reconciliation", f"reconciliation_{scope}.json"), report)
 C.ui_evidence(spark, f"02_build_{scope}")            # Spark UI stage metrics -> reports/spark_ui/ui_02_build_<scope>.json
 spark.stop()
 if not balanced:

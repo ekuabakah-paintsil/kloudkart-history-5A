@@ -34,7 +34,7 @@ Fix (`d904b10`, decisions log entry 105): a `.gitattributes` file keeps Unix lin
 - **Times and timestamps:** run times, `schema_report.json`'s `checked_at`, the quarantine files' `run_at` column and the Spark UI metrics (`ui_*.json`) record when and how fast a run went, so they change on every run.
 - **Iceberg snapshot ids** in `corrections_before_after.json`: Iceberg gives every new table version a random id.
 - **File counts in `change_request.json`:** 24 and 676 data files in the clone against 728 and 730 committed. The committed figures come from tables that had already been rebuilt, compacted and maintained; the clone's tables were new. In both, the rows are unchanged, `data_files_rewritten` is 0 and the query across layouts gives the same answer.
-- **The diagnosis JSON's spacing and the order of its two Black Friday entries:** the committed file was written by an earlier version of the save helper (2-space indent; the current one uses 1), and Spark returns grouped rows in no fixed order. With whitespace ignored, only `seconds` and those two lines differ, with the same values.
+- **The diagnosis JSON's spacing and the order of its two Black Friday entries:** with whitespace ignored, only `seconds` and those two lines differ, with the same values. Spark returns grouped rows in no fixed order; why the spacing differs is in decisions log entry 109.
 
 ## Conclusion
 From the repository and the README alone, a fresh copy rebuilt the history and reproduced every count, every quarantined row, every Finance correction and every promotion result exactly, and passed all 14 contract rules, in the same time as the reported runs. The one fault the test found, line endings on Windows clones, is fixed and recorded.

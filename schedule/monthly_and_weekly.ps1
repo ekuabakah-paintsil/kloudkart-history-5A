@@ -24,10 +24,11 @@ $log = "schedule\logs\$(Get-Date -Format 'yyyy-MM-dd')_$Kind.log"
 
 if ($Kind -eq "monthly") {
     $month = (Get-Date).AddMonths(-1).ToString("yyyy-MM")
-    # -T: no terminal is attached when the scheduler runs this
+    # -T: no terminal is attached when the scheduler runs this; run_pipeline.sh takes the writer lock itself
     docker compose exec -T spark bash /home/jovyan/work/tools/run_pipeline.sh --profile p4_final --month $month *>> $log
 } else {
-    # --delete-orphans is safe here only because nothing else is scheduled at this hour
-    docker compose exec -T spark spark-submit /home/jovyan/work/jobs/06_maintenance.py --keep-days 7 --keep-last 5 --delete-orphans *>> $log
+    # flock -n takes the same writer lock as run_pipeline.sh (one writer at a time, ADR-002), so maintenance,
+    # and its --delete-orphans, does not start while a reprocess is still writing
+    docker compose exec -T spark flock -n /home/jovyan/lake/.writer.lock spark-submit /home/jovyan/work/jobs/06_maintenance.py --keep-days 7 --keep-last 5 --delete-orphans *>> $log
 }
 exit $LASTEXITCODE

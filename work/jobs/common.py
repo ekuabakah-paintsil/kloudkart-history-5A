@@ -186,7 +186,9 @@ def check_exports():
     save_json(cache_path, cache)
     # every file of every layout matched its declared schema (otherwise the run stopped above)
     save_json(report_path("data_quality", "schema_report.json"),
-              {"checked_at": time.strftime("%Y-%m-%d %H:%M:%S"), "data_root": DATA_ROOT,
+              {"checked_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+               "changes_every_run": ["checked_at"],      # everything else is the same on every clean run
+               "data_root": DATA_ROOT,
                "files_checked": sum(e["files"] for e in report.values()),
                "all_match_declared_schema": True, "layouts": report})
     # x COPIES so the triple-volume test reconciles too

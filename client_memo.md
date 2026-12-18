@@ -19,7 +19,7 @@
 | Every promotion compared with the same hours on ordinary weeks | Done | All 74, with visits, cart adds, purchases, orders and takings after discount |
 | Finance's corrections, with before and after for an auditor | Done | Both versions kept and shown in seconds |
 | Full rebuild in under 20 minutes | Met | About 15–16 minutes |
-| One month redone in under 3 minutes, other months untouched | Met in 5 of 7 runs | About 2 minutes, nearly 4 on a busy machine; other months proved unchanged |
+| One month redone in under 3 minutes, other months untouched | Met in 6 of 8 runs | About 2 minutes, nearly 4 on a busy machine; other months proved unchanged |
 | A straight answer on the cluster | Done | No (above) |
 
 ## What I recommend
