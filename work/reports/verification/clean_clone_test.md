@@ -13,7 +13,7 @@
 ## What it found and what was fixed
 The first build stopped at once: `run_pipeline.sh: line 13: syntax error near unexpected token 'newline'`. Git for Windows converts text files to Windows line endings when it checks them out, and bash inside the Linux container cannot read a script with those endings. The working folder never showed this, because its files came from a zip, not from `git clone`; anyone cloning on Windows would have hit it. The contract checks that ran next failed loudly on the missing tables, as designed.
 
-Fix (`d904b10`, decisions log entry 106): a `.gitattributes` file keeps Unix line endings on the shell scripts, Python jobs, Spark profiles and the crontab on every machine. The clone was refreshed to that commit (`git ls-files --eol` showed `w/lf` on the scripts) and the build re-run on the same generated history.
+Fix (`d904b10`, decisions log entry 105): a `.gitattributes` file keeps Unix line endings on the shell scripts, Python jobs, Spark profiles and the crontab on every machine. The clone was refreshed to that commit (`git ls-files --eol` showed `w/lf` on the scripts) and the build re-run on the same generated history.
 
 ## Results
 

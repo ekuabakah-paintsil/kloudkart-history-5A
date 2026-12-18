@@ -1,6 +1,6 @@
 # Data findings — Kloud Kart, two years of history
 
-**Author:** Ekua Micah Abakah-Paintsil · **Date:** 2026-12-13
+**Author:** Ekua Micah Abakah-Paintsil · **Date:** 2026-12-13, last updated 2026-12-18
 **Source of every number:** `work/jobs/01_diagnose.py` on the full history (`/home/jovyan/data/history`), run on the pinned Spark container (4 CPUs / 6 GB) in 856 s. Output: `work/reports/diagnosis/diagnosis_counts.md`. How each problem was first found by hand is in `work/explore_data.ipynb`.
 
 ## Summary
@@ -26,7 +26,7 @@ Every raw row accounted for, from the exports to the curated tables.
 | Event rows in the export files: new platform | 72,585,144 | | |
 | **All event rows** | **107,923,388** | | |
 | − re-sent copies (an `event_id` seen before) | | −429,495 | F-06 |
-| − failed a rule, kept in `lake.kk.quarantine` | | −583 | F-13: times just outside the history (0 with an unknown event word) |
+| − failed a rule, kept in `lake.kk.quarantine` | | −583 | F-12: times just outside the history (0 with an unknown event word) |
 | **= events in `lake.kk.events`** | **107,493,310** | | + the 583 in quarantine = 107,493,893, exactly the number the generator reported creating |
 | Order-line rows in the export files | 5,310,290 | | 25 exports |
 | − second copy of re-exported lines | | −220,811 | F-02: November 2025 exported again on 2026-01-05 (newest copy kept) |
@@ -41,7 +41,7 @@ The pipeline recomputes these counts on every run without an extra pass over the
 
 ## Findings, ranked by risk
 
-Ranked by danger to Nana's decision. The IDs (F-01 to F-13) are the labels used in the code comments, so they are stable; the order below is by danger, not by ID. M-01 is a method problem, not a data problem.
+Ranked by danger to Nana's decision. The IDs (F-01 to F-12) are the labels used in the code comments, so they are stable; the order below is by danger, not by ID. M-01 is a method problem, not a data problem.
 
 ### F-02: November 2025 order lines exported twice — Severity: High
 - **What it is:** November's lines arrive in the normal export (2025-12-02) and again in an extra export on 2026-01-05. The second copy carries the final status.
@@ -96,7 +96,7 @@ Ranked by danger to Nana's decision. The IDs (F-01 to F-13) are the labels used 
 - **What I did about it:** I keep the customer, because the business is real, and report every result with and without them. The verdicts use the figures without the reseller.
 - **Residual risk:** if the reseller's buying was caused by the sales, leaving them out understates every lift; the decision errs on the careful side, and both views are in `promo_results`.
 
-### F-12: Statuses are a month-end snapshot — Severity: Medium
+### F-11: Statuses are a month-end snapshot — Severity: Medium
 - **What it is:** Each export is taken on the 2nd, so the last days of a month are still `pending`. November's re-export shows that pending lines later become cancelled or returned.
 - **How I detected it:** the diagnosis counts order-line statuses after removing duplicates, and November's two copies (F-02) show 31,012 lines that were still `pending` in the first export moved to a final status in the second.
 - **Scale:** 554,092 pending lines after removing duplicates; 46,660 of them inside promotion windows.
@@ -136,7 +136,7 @@ Ranked by danger to Nana's decision. The IDs (F-01 to F-13) are the labels used 
 - **What I did about it:** customer ids are unified to `C0000123`, both forms of "anonymous" become null, and event prices are converted to cedis.
 - **Residual risk:** none known.
 
-### F-13: Shopping sessions that cross the edges of the history — Severity: none for promotions
+### F-12: Shopping sessions that cross the edges of the history — Severity: none for promotions
 - **What it is:** events with times just outside 1 Oct 2024 – 30 Sep 2026: shopping sessions that started before the first day or ran past the last one. They are real events, not corrupt ones, and the generator counts them in its total, but they are outside the period Nana asked about.
 - **How I detected it:** not by the diagnosis. `tools/contract_checks.py`, run on the finished tables on 15 Dec 2026, failed the rule "event time inside the history"; a query by day, storefront and event type gave the breakdown below.
 - **Scale:** 583 events. 113 are from the old storefront on 30 Sep 2024 between 23:19 and 23:59 (99 views, 14 cart adds); 470 from the new platform on 1 Oct 2026 between 00:00 and 00:25 (368 views, 39 searches, 39 cart adds, 24 wishlists). No purchases.

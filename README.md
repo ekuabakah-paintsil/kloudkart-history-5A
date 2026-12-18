@@ -32,7 +32,8 @@ postmortems/                 PM-01 (job stopped mid-run) and PM-02 (changed expo
 schedule/                    monthly reprocess and weekly maintenance, for Windows Task Scheduler and for cron
 
 work/
-  explore_data.ipynb         where each problem was first found by hand (run in the browser, localhost:8888)
+  explore_data.ipynb         where each problem was first found by hand, on the small dev sample (`data/dev`), so its
+                             counts are smaller than the full-history figures in data_findings.md (localhost:8888)
   jobs/
     common.py                schemas, cleaning rules, export checks, table writer, evidence helpers
     01_diagnose.py           counts every data problem (reads raw, writes only a report)

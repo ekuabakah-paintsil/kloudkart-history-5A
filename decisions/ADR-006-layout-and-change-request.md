@@ -59,7 +59,7 @@ I partition `events` and `order_lines` by day of their own time, write zstd file
    | Table | Rows before → after | Data files before → after | Files rewritten | Query across both layouts | Partitioned by |
    |---|---|---|---|---|---|
    | order_lines | 5,089,479 → 5,089,479 | 728 → 728 | 0 | unchanged | `days(order_ts)` |
-   | events | 107,493,893 → 107,493,893 | 732 → 732 | 0 | unchanged | `days(event_ts)` |
+   | events | 107,493,310 → 107,493,310 | 730 → 730 | 0 | unchanged | `days(event_ts)` |
 
    `order_lines` now ends with the `correction_reason` column; `events` gained no column (the reason applies only to corrected order lines).
 4. The job is idempotent: each change is skipped if already applied.
@@ -101,7 +101,7 @@ I partition `events` and `order_lines` by day of their own time, write zstd file
 - **What would make me revisit this:** a day of events growing past the 128 MB target (then the file-size limit starts to matter, and the inconclusive 8 MB test should be repeated), a live feed's appends leaving many small files per day (then compaction after every rebuild becomes compaction on a schedule), or Adwoa's questions moving to whole-history scans.
 
 ## What this survives
-- **The mid-lab change request:** both tables kept every row (5,089,479 order lines, 107,493,893 events at the time), 0 data files rewritten, and a 120-day query across both layouts gave the same answer before and after.
+- **The mid-lab change request:** both tables kept every row (5,089,479 order lines and 107,493,310 events in the latest run), 0 data files rewritten, and a 120-day query across both layouts gave the same answer before and after.
 - **Maintenance on the new layout:** snapshot expiry freed about 9.4 GB without changing the live data; the orphan clean-up removed 719 half-written files from a killed rebuild with the live table untouched.
 - **A table full of small files, as a live feed's appends could leave:** on a scratch table built from the micro-batch days as they arrived, the same compaction merged 10,939 files of 25.8 KB into 93 (one per day) in 37 s, with every row unchanged, and a daily query went from 31.69 s to 2.21 s on the first run (`compaction_demo.json`).
 - **Every later rebuild and month reprocess:** they write into the daily layout and still MATCH the full rebuild, with the other months UNCHANGED.
