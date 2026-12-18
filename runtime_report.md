@@ -108,7 +108,7 @@ raw exports ──02 build──► events, order_lines ──05 change (once)�
 
 | Requirement from the brief | Where it is met | Evidence |
 |---|---|---|
-| Rebuilds end to end from the exports and `.env` | `tools/run_pipeline.sh` runs 02→05→04→03 and stops at the first failure | Full rebuild into empty tables: 936 s (15.6 min), run E, 2026-12-13 19:37–19:52 UTC (`runs.jsonl`). Latest, with the quarantine and contract rules: **884 s (14.7 min)**, 2026-12-15 08:42–08:56 UTC (events 536.7 s, quarantine pass 39.2 s). Final code, which also writes the quarantine CSVs and `schema_report.json`: **982 s (16.4 min)**, 2026-12-15 09:29 UTC (events 628.8 s, quarantine pass 42.7 s), with every count and answer identical to the 08:42 run. The same code took 1,653 s at 07:35 that morning on a laptop that had run for days without a restart: every stage was about 1.9× slower with the same tasks, data and no spill (`ui_02_build_full.json`), and the run after a restart took 987 s. Recorded as the machine's noise, not a result |
+| Rebuilds end to end from the exports and `.env` | `tools/run_pipeline.sh` runs 02→05→04→03 and stops at the first failure | Full rebuild into empty tables: 936 s (15.6 min), run E, 2026-12-13 19:37–19:52 UTC (`runs.jsonl`). Latest, with the quarantine and contract rules: **884 s (14.7 min)**, 2026-12-15 08:42–08:56 UTC (events 536.7 s, quarantine pass 39.2 s). Final code, which also writes the quarantine CSVs and `schema_report.json`: **982 s (16.4 min)**, 2026-12-15 09:29 UTC (events 628.8 s, quarantine pass 42.7 s), with every count and answer identical to the 08:42 run. Earlier that morning (07:35), the code before the quarantine step took 1,653 s on a laptop that had run for days without a restart: every stage was about 1.9× slower with the same tasks, data and no spill (`ui_02_build_full.json`), and the same code after a restart took 987 s. Recorded as the machine's noise, not a result |
 | Explicit schemas on every source | `common.py`: 2 clickstream, 2 order, products, promotions and corrections schemas. No inference anywhere | `grep inferSchema work/jobs` finds nothing |
 | Built-in functions only on the hot path | No `udf` or `pandas_udf` in `work/jobs`. Mapping words uses `create_map`; times use `date_trunc` and intervals | `grep -n udf work/jobs/*.py` finds nothing |
 | Single month = full rebuild | `08_verify_month.py`: row count + order-independent checksum of every column, per table | `reports/verification/month_fingerprints.json`: 2025-11 MATCH (4,670,547 / 220,811 / 3,600), 2026-03 MATCH (4,951,418 / 233,853 / 3,720) |
@@ -160,7 +160,7 @@ Rows that did not help stay in the table: the 32 shuffle partitions in A → B m
 
 
 ### Where the final rebuild spends its time, and what would cut it next
-Final full rebuild, run E: 936 s (`runs.jsonl`, 2026-12-13 19:37–19:52).
+Full rebuild at the end of tuning, run E: 936 s (`runs.jsonl`, 2026-12-13 19:37–19:52). The submitted pipeline, with the validation step added later, took 884 s and 982 s (Results).
 
 | Step | Time | Share |
 |---|---|---|
