@@ -18,6 +18,7 @@ LAB_ENVIRONMENT.md           the lab bundle's README, unchanged apart from its n
 docker-compose.yml, spark-defaults.conf, generate_history.py, analyst_promo_report.py
                              the lab bundle, unchanged
 .env.example, .gitignore     added: a template for .env (no values), and .env kept out of git
+.gitattributes               added: Unix line endings on scripts run in the container, also on Windows clones
 
 data_findings.md             Deliverable 1: the data diagnosis
 data_contract.md             what every source and curated table must look like, and what happens on a break
