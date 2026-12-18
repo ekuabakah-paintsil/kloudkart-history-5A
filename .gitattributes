@@ -1,0 +1,6 @@
+# Files run or read inside the Linux container keep Unix line endings on every machine.
+# Without this, Git for Windows (core.autocrlf=true) checks them out with CRLF and bash fails.
+*.sh                  text eol=lf
+*.py                  text eol=lf
+*.conf                text eol=lf
+schedule/crontab.txt  text eol=lf
