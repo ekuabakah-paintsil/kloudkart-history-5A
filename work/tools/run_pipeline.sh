@@ -12,8 +12,10 @@ MONTH=""; PROFILE="p0_defaults"
 # read --month and --profile; anything else is an error
 while [[ $# -gt 0 ]]; do case "$1" in --month) MONTH="$2"; shift 2;; --profile) PROFILE="$2"; shift 2;;
   *) echo "unknown argument $1"; exit 2;; esac; done
-# DIR = this tools folder, JOBS = the jobs folder next to it
-DIR="$(cd "$(dirname "$0")" && pwd)"; JOBS="$DIR/../jobs"
+readonly MONTH PROFILE                           # fixed for the whole run from here on
+# DIR = this tools folder (run_steps.py, profiles/ and ../reports are found from it)
+DIR="$(cd "$(dirname "$0")" && pwd)"
+readonly DIR
 # each non-comment line of the profile becomes one "--conf key=value" for spark-submit
 CONF=(); while IFS= read -r l; do [[ -n "$l" && "$l" != \#* ]] && CONF+=(--conf "$l"); done < "$DIR/profiles/$PROFILE.conf"
 # the profile name is written into every runs.jsonl line, so timings can be grouped by profile

@@ -26,7 +26,7 @@ Both B and C apply the same cleaning rules. `compare_engines.py` checks that the
 | Largest size that survives | **2% of the history** (2.17M events); killed at 5% | — | — |
 | Triple: exit code / time | not run (fails at x1) | **137** (killed after about 18 min) | **0 / 2,684 s (44.7 min)** |
 | Triple: peak memory | | over the 2 GB limit | |
-| Agrees with Spark? | her logic on Spark: 43 of 74 promotions with zero views, as in her report | **IDENTICAL** on all 74 promotions (`engine_comparison.json`) | — |
+| Agrees with Spark? | her logic on Spark: 43 of 74 promotions with zero views, as in her report | **IDENTICAL** on all 74 promotions, on the five measures it computes: views, cart adds, orders, net revenue, discount (`engine_comparison.json`) | — |
 
 How triple volume is made: the generator cannot make it (`--scale` stops at 2.0), so `KK_COPIES=3` reads every file three times and makes `event_id` and `order_id` unique per copy. This tests three times the rows and files without writing 6 GB of new raw data, and without touching the evidence. What it does not test: the copies repeat the same days, customers and promotions, so the data's shape (skew, busy hours) is today's, only three times heavier. That is the question asked (the same business at three times the volume), but a business that grew unevenly, for example one category far more than the rest, would put more pressure on the busiest tasks than this test shows.
 
@@ -44,7 +44,7 @@ I run the history and the monthly reprocess on **Spark in local mode, on one mac
 
 ### Alternative B: A careful single-machine job (actually built and run)
 - **How it would work:** `09_single_machine.py` works through the history one day at a time in two passes, so memory is tied to one day, not two years.
-- **Why it is attractive:** it finished today in 5.4 min on the 2 GB laptop with answers **identical** to Spark's on all 74 promotions, with no new engine to learn.
+- **Why it is attractive:** it finished today in 5.4 min on the 2 GB laptop with answers **identical** to Spark's on all 74 promotions (views, cart adds, orders, net revenue and discount; it does not count purchases), with no new engine to learn.
 - **Why rejected:** it uses 84% of the laptop's memory today, and at triple volume it was killed for memory after about 18 min. It would also have to rebuild by hand what the pipeline needs beyond size: all-or-nothing commits, versions to roll back to, Finance's before/after, and a one-month reprocess that provably equals a full rebuild.
 
 ### Alternative C: Rent a cluster

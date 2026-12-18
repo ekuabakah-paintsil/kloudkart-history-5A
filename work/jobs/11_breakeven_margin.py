@@ -39,7 +39,8 @@ margins = {k: float(v) for k, v in (kv.split("=") for kv in a.margins.split(",")
 if margins:
     # each promotion's category margin (blank if Finance gave none for that category)
     m = p.category.map(margins)
-    p["made_profit"] = 100 * m > p.breakeven_margin_pct
+    # blank (not False) when Finance gave no margin for the category, or the sale added no sales to judge
+    p["made_profit"] = (100 * m > p.breakeven_margin_pct).where(m.notna() & p.breakeven_margin_pct.notna())
     # extra profit = margin x extra sales - extra discount
     p["extra_profit_ghs"] = (m * sales - disc).round(2)
     cols += ["made_profit", "extra_profit_ghs"]

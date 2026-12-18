@@ -27,7 +27,7 @@ Unchanged files are remembered in `reports/data_quality/export_check_cache.json`
 | `reconciliation` | build × stage | `run_at` + `scope` + `stage` | none | 02, appended |
 
 ### Rules the curated tables keep
-Checked by `work/tools/contract_checks.py` (each rule counts the rows breaking it; all must be 0):
+Checked by `work/tools/contract_checks.py` (each rule counts the rows breaking it; all must be 0). A missing value always counts as breaking a rule, as it does in the pipeline's own rules: in SQL a comparison with null is neither true nor false, so every rule tests `IS NULL` explicitly.
 
 | Rule | Why |
 |---|---|

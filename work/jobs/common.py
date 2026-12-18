@@ -14,6 +14,7 @@ import time
 import urllib.request
 
 import pandas as pd
+import pyarrow.parquet as pq
 
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
@@ -121,7 +122,6 @@ def check_exports():
     event words checked (one column read). Returns raw row counts per source,
     also taken from the footers, for the reconciliation. Files already checked are
     remembered by size and modification time, so later runs only open new files."""
-    import pyarrow.parquet as pq
     # cache: file -> its size/time signature and row count, so unchanged files are not opened again
     cache_path = report_path("data_quality", "export_check_cache.json")
     cache = load_json(cache_path, {})
@@ -198,8 +198,10 @@ def check_order_values(orders):
     # one row per export date: its median price, share of impossible discounts, share of unknown statuses
     s = orders.groupBy("export_date").agg(
         F.percentile_approx("unit_price_ghs", 0.5).alias("price"),
-        F.avg((F.col("discount_ghs") > F.col("quantity") * F.col("unit_price_ghs")).cast("double")).alias("bad_disc"),
-        F.avg((~F.col("status").isin(ORDER_STATUSES)).cast("double")).alias("bad_status"),
+        # coalesce(..., True): a missing discount or status counts as wrong, the same null policy as order_problem()
+        F.avg(F.coalesce(F.col("discount_ghs") > F.col("quantity") * F.col("unit_price_ghs"), F.lit(True))
+              .cast("double")).alias("bad_disc"),
+        F.avg(F.coalesce(~F.col("status").isin(ORDER_STATUSES), F.lit(True)).cast("double")).alias("bad_status"),
     ).collect()
     # the median export's median price = what 'normal' looks like
     typical = sorted(float(r.price) for r in s)[len(s) // 2]
@@ -302,8 +304,7 @@ def read_orders(spark, month=None):
     parts = [_read(spark, PLATFORM_ORDERS, new)] if new else []
     if old:
         # old ids -> the new format: 120818 -> 'C0120818'
-        parts.append(_read(spark, LEGACY_ORDERS, old).withColumn(
-            "customer_id", F.concat(F.lit("C"), F.lpad(F.col("customer_id").cast("string"), 7, "0"))))
+        parts.append(_read(spark, LEGACY_ORDERS, old).withColumn("customer_id", _customer_code(F.col("customer_id"))))
     df = parts[0] if len(parts) == 1 else parts[0].unionByName(parts[1])
     # the export date, taken from the folder name (needed for 'latest export wins' and the value check)
     return df.withColumn("export_date", F.to_date(F.regexp_extract("_file", r"export_date=([0-9-]+)", 1)))
@@ -330,10 +331,16 @@ def read_corrections(spark):
 
 
 # ------------------------------------------------------------------ cleaning rules (built-in functions only)
+def _customer_code(col):
+    """A numeric id in the new format: 120818 -> 'C0120818'; null stays null.
+    %07d pads to 7 digits but never cuts a longer id (lpad would cut it to 7 characters)."""
+    return F.when(col.isNotNull(), F.format_string("C%07d", col))
+
+
 def _customer(col):
     """Old storefront: null = anonymous; new platform: 0 = anonymous. Both become null."""
     # 120818 -> 'C0120818'; null or 0 -> null (not logged in)
-    return F.when(col.isNull() | (col == 0), None).otherwise(F.concat(F.lit("C"), F.lpad(col.cast("string"), 7, "0")))
+    return F.when(col.isNull() | (col == 0), None).otherwise(_customer_code(col))
 
 
 def unify_events(parts, extra=()):
@@ -368,8 +375,9 @@ def clean_orders(orders):
     # all copies of one order line, across exports
     key = Window.partitionBy("order_id", "line_no")
     # the gateway hour: app orders whose CORRECTED date is in the gateway period
-    shifted = (F.col("channel") == "app") & F.to_date(F.col("order_ts") - F.expr("INTERVAL 1 HOUR")) \
-        .between(F.lit(GATEWAY_FROM), F.lit(GATEWAY_UNTIL))
+    # (coalesce: a line with no channel is not an app order, so it is never shifted and the flag is never null)
+    shifted = F.coalesce((F.col("channel") == "app") & F.to_date(F.col("order_ts") - F.expr("INTERVAL 1 HOUR"))
+                         .between(F.lit(GATEWAY_FROM), F.lit(GATEWAY_UNTIL)), F.lit(False))
     # rank 1 = the copy from the newest export. Ties on exported_at are broken by the export folder's
     # date and then the file name, so the same copy wins in a full rebuild and a one-month reprocess
     newest_first = key.orderBy(F.col("exported_at").desc(), F.col("export_date").desc(), F.col("_file").desc())
@@ -408,21 +416,21 @@ def add_day(day):
 def event_problem():
     """The first rule an event breaks, or null if it passes them all."""
     return (F.when(F.col("event_id").isNull(), "missing event_id")
-             .when(F.col("event_type").isNull(), "unknown event word")
-             .when(F.col("event_ts").isNull() | ~_in_history("event_ts"), "time outside the history"))
+            .when(F.col("event_type").isNull(), "unknown event word")
+            .when(F.col("event_ts").isNull() | ~_in_history("event_ts"), "time outside the history"))
 
 
 def order_problem():
     """The first rule an order line breaks, or null if it passes them all."""
     line_value = F.col("quantity") * F.col("unit_price_ghs")
     return (F.when(F.col("order_id").isNull() | F.col("line_no").isNull(), "missing order key")
-             .when(~F.col("status").isin(ORDER_STATUSES) | F.col("status").isNull(), "unknown status")
-             # coalesce(..., False): a missing value fails the rule instead of slipping through as null
-             .when(~F.coalesce(F.col("quantity") > 0, F.lit(False)), "quantity not positive or missing")
-             .when(~F.coalesce(F.col("unit_price_ghs") >= 0, F.lit(False)), "price negative or missing")
-             .when(~F.coalesce(F.col("discount_ghs").between(0, line_value), F.lit(False)),
-                   "discount outside 0 to the line value")
-             .when(F.col("order_ts").isNull() | ~_in_history("order_ts"), "time outside the history"))
+            .when(~F.col("status").isin(ORDER_STATUSES) | F.col("status").isNull(), "unknown status")
+            # coalesce(..., False): a missing value fails the rule instead of slipping through as null
+            .when(~F.coalesce(F.col("quantity") > 0, F.lit(False)), "quantity not positive or missing")
+            .when(~F.coalesce(F.col("unit_price_ghs") >= 0, F.lit(False)), "price negative or missing")
+            .when(~F.coalesce(F.col("discount_ghs").between(0, line_value), F.lit(False)),
+                  "discount outside 0 to the line value")
+            .when(F.col("order_ts").isNull() | ~_in_history("order_ts"), "time outside the history"))
 
 
 def quarantine(spark, bad, source, scope, keys, time_col):

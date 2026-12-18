@@ -14,7 +14,7 @@ Adwoa's report cannot answer Nana's question as written, for two reasons.
 
 **There is also a method problem:** the report adds up each window but never compares it with an ordinary day, so it cannot say whether a sale paid for itself.
 
-The remaining problems are real but smaller: Finance's missing discounts, month-end statuses, a bulk reseller, re-sent events, late arrivals, small files and format differences. Several things look wrong and are not; they are listed at the end.
+The remaining problems are real but smaller: Finance's missing discounts, month-end statuses, a bulk reseller, re-sent events, late arrivals, small files, format differences, and 583 events just outside the history's first and last day. Several things look wrong and are not; they are listed at the end.
 
 ## Reconciliation
 

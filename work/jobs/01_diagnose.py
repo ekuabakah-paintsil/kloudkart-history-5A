@@ -46,7 +46,7 @@ def n(cond):
 # was anonymous (null on the old storefront, 0 on the new one). The folder path is
 # reduced to a date and a re-send flag. This is the only time the raw files are read.
 parts = [df.withColumn("price_raw", F.col("price_ghs") if "price_ghs" in df.columns
-                        else F.col("price_pesewas").cast("double"))
+                       else F.col("price_pesewas").cast("double"))
            .withColumn("anon", F.coalesce(F.col("customer_id"), F.lit(0)) == 0)    # null (old) or 0 (new)
          for df in C.read_events(spark)]
 ev = (C.unify_events(parts, extra=["price_raw", "anon"])
@@ -257,7 +257,7 @@ for k, v in fix.items():
 # The reseller's share of promotion-window revenue
 # when() without otherwise() is null for other customers, and sum() skips nulls
 s = in_window(o, "order_ts").agg(F.sum(F.when(F.col("customer_id") == C.RESELLER, rev)),
-                                  F.sum(rev)).first()
+                                 F.sum(rev)).first()
 put("impact_bulk_buyer_share_of_window_revenue", f"{float(s[0] or 0) / float(s[1]):.1%}")
 
 # --------------------------------------------------------------- save

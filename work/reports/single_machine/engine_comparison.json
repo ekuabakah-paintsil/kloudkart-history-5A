@@ -1,5 +1,9 @@
 {
+ "promotions_spark": 74,
+ "promotions_single_machine": 74,
  "promotions_compared": 74,
+ "only_in_spark": [],
+ "only_in_single_machine": [],
  "promotions_that_differ": {
   "views": 0,
   "cart_adds": 0,

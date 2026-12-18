@@ -27,6 +27,11 @@ import time
 import pandas as pd
 import pyarrow.parquet as pq
 
+# the same values as common.py (HISTORY_FROM/UNTIL, GATEWAY_FROM/UNTIL); repeated here because this
+# container has no Spark, so it cannot import common.py
+HISTORY_MONTHS = ("2024-10", "2026-09")             # first and last month of the history
+GATEWAY_FROM, GATEWAY_UNTIL = "2025-03-01", "2026-04-30"   # app orders stamped one hour late (F-03)
+
 # --data: the raw history; --out: where results go; --tmp: scratch space for pass 1; --copies 3 = triple volume
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", default="/home/jovyan/data/history")
@@ -105,14 +110,14 @@ cols = ["order_id", "line_no", "product_id", "quantity", "unit_price_ghs", "disc
         "order_ts", "channel", "status", "exported_at"]
 od_h, lines = [], 0
 # every month of the history
-for m in pd.period_range("2024-10", "2026-09", freq="M"):
+for m in pd.period_range(*HISTORY_MONTHS, freq="M"):
     near = [e for e in exports if str(m + 1) <= e.split("=")[1][:7] <= str(m + 2)]      # exports that can hold month m
     # read only those exports, then the triple-volume copies if asked for
     o = pd.concat([pd.read_parquet(f, columns=cols) for e in near for f in glob.glob(f"{e}/*.parquet")])
     o = pd.concat([o.assign(order_id=o.order_id + f"~{k}") if k else o for k in range(a.copies)])
     o = o.sort_values("exported_at").drop_duplicates(["order_id", "line_no"], keep="last")   # latest export wins
     # app orders in the gateway period, tested on the corrected time (same rule as the pipeline)
-    late = (o.channel == "app") & (o.order_ts - pd.Timedelta(hours=1)).dt.normalize().between("2025-03-01", "2026-04-30")
+    late = (o.channel == "app") & (o.order_ts - pd.Timedelta(hours=1)).dt.normalize().between(GATEWAY_FROM, GATEWAY_UNTIL)
     o.loc[late, "order_ts"] -= pd.Timedelta(hours=1)                                     # gateway hour removed
     # keep only this month's lines, then attach Finance's corrected discount where there is one
     o = o[o.order_ts.dt.to_period("M") == m].merge(corr[["order_id", "line_no", "correct_discount_ghs"]],

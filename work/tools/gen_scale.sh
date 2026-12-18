@@ -3,7 +3,10 @@
 #   docker compose exec -T spark bash /home/jovyan/work/tools/gen_scale.sh 0.05   ->  /home/jovyan/data/scale_0.05
 # Used to find the largest history Adwoa's script survives. The real history is never touched.
 set -euo pipefail
+# paths are the container's own mounts (docker-compose.yml): data/ for exports, tools/ for the generator
 # $1 = the scale, e.g. 0.05 = 5% of the full history
-OUT="/home/jovyan/data/scale_$1"
+SCALE="${1:?usage: gen_scale.sh <scale>, e.g. 0.05}"
+: "${COHORT:?COHORT is not set: it comes from .env (see .env.example)}"
+readonly SCALE OUT="/home/jovyan/data/scale_$SCALE"
 # generated only once: skipped if the folder already exists ($COHORT comes from .env)
-[[ -d "$OUT" ]] || python /home/jovyan/tools/generate_history.py --cohort "$COHORT" --out "$OUT" --scale "$1"
+[[ -d "$OUT" ]] || python /home/jovyan/tools/generate_history.py --cohort "$COHORT" --out "$OUT" --scale "$SCALE"

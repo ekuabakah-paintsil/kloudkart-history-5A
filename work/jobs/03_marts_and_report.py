@@ -100,6 +100,8 @@ with C.Timer("03_report", "promo_results"):
     # every metric column of the hourly table is summed the same way
     metrics = [c for c in h.columns if c not in ("hour", "category")]
 
+    # Column prefixes below: b_ = a candidate baseline window (the same hours on another week);
+    # o_ = an obstacle that can spoil it (another promotion, or the outage days).
     # candidate comparison weeks: the same hours 1-4 weeks either side
     # explode turns one promotion row into 8 rows, one per offset in days
     cand = (p.select("promo_code", "scope", "starts_at", "ends_at",
@@ -160,9 +162,9 @@ with C.Timer("03_report", "promo_results"):
         extra("net_revenue_ex_reseller_ghs").alias("extra_net_revenue_ex_reseller_ghs"),
         extra("gross_ex_reseller_ghs").alias("extra_gross_ex_reseller_ghs"),
         extra("discount_ex_reseller_ghs").alias("extra_discount_ex_reseller_ghs"),
-        F.col("lines_pending").alias("pending_lines_in_window"),
+        F.col("lines_pending").alias("pending_lines_in_window"))
     # the verdict is judged WITHOUT the reseller, so one bulk order cannot decide it
-    ).withColumn("pays_for_itself", F.col("extra_net_revenue_ex_reseller_ghs") > 0).orderBy("starts_at")
+    results = results.withColumn("pays_for_itself", F.col("extra_net_revenue_ex_reseller_ghs") > 0).orderBy("starts_at")
     C.replace(spark, results, "promo_results")      # 74 rows: rebuilt whole every run
 
     # 74 rows: small enough to bring into pandas for the CSV and the summary

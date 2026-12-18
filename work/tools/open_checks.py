@@ -26,9 +26,11 @@ out = {}
 
 # ------------------------------------------------------------------ 1. promotions during the re-sent days
 promos = C.read_promotions(spark)
-# a promotion overlaps 9-13 Feb if it starts before the 14th and ends on or after the 9th
-feb = promos.where((F.col("starts_at") < F.lit("2026-02-14").cast("timestamp_ntz"))
-                   & (F.col("ends_at") >= F.lit("2026-02-09").cast("timestamp_ntz")))
+# the re-sent days (F-06): 9 to 13 Feb 2026; RESEND_END is the first day after them
+RESEND_START, RESEND_END = "2026-02-09", "2026-02-14"
+# a promotion overlaps those days if it starts before RESEND_END and ends on or after RESEND_START
+feb = promos.where((F.col("starts_at") < F.lit(RESEND_END).cast("timestamp_ntz"))
+                   & (F.col("ends_at") >= F.lit(RESEND_START).cast("timestamp_ntz")))
 out["promotions_9_13_feb_2026"] = [r.asDict() for r in feb.select("promo_code", "starts_at", "ends_at").collect()]
 
 # ------------------------------------------------------------------ 2. the 42 app lines
@@ -45,8 +47,8 @@ kind = (F.when(F.col("click").isNull(), "no purchase click")
 out["moved_lines_by_kind"] = {r.kind: r["count"] for r in lines.groupBy(kind.alias("kind")).count().collect()}
 # a few of the lines that are not in the diagnosis count, to see what they look like
 odd = lines.where(F.col("click").isNull() | (F.col("gap_s") < 3000))
-out["examples"] = [r.asDict() for r in odd.select("order_id", "line_no", "channel", "order_ts_exported", "order_ts",
-                                                    "click", "gap_s", "status").orderBy("order_ts_exported").limit(10).collect()]
+examples = odd.select("order_id", "line_no", "channel", "order_ts_exported", "order_ts", "click", "gap_s", "status")
+out["examples"] = [r.asDict() for r in examples.orderBy("order_ts_exported").limit(10).collect()]
 out["gap_s_of_those_lines"] = odd.agg(F.min("gap_s").alias("min"), F.max("gap_s").alias("max")).first().asDict()
 
 C.save_json(C.report_path("data_quality", "open_checks.json"), out)

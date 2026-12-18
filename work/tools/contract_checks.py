@@ -20,7 +20,10 @@ words = ", ".join(f"'{w}'" for w in sorted(set(C.EVENT_WORDS.values())))
 statuses = ", ".join(f"'{s}'" for s in C.ORDER_STATUSES)
 start, end = f"TIMESTAMP_NTZ '{C.HISTORY_FROM} 00:00:00'", f"TIMESTAMP_NTZ '{C.add_day(C.HISTORY_UNTIL)} 00:00:00'"
 
-# rule name -> SQL that counts the rows breaking it
+# rule name -> SQL that counts the rows breaking it.
+# In SQL a comparison with null is neither true nor false, so `x NOT IN (...)` or `NOT (range)` would let a
+# missing value pass. Every rule therefore counts IS NULL as breaking it: the same policy as the pipeline's
+# rules (common.event_problem / order_problem), where a missing value is a failure.
 RULES = {
     # keys
     "events: event_id is never empty": f"SELECT COUNT(*) FROM {ev} WHERE event_id IS NULL",
@@ -30,26 +33,31 @@ RULES = {
     "order_lines: one row per order_id + line_no":
         f"SELECT COUNT(*) FROM (SELECT 1 FROM {ol} GROUP BY order_id, line_no HAVING COUNT(*) > 1)",
     # allowed values
-    "events: event_type is one of the known words": f"SELECT COUNT(*) FROM {ev} WHERE event_type NOT IN ({words})",
-    "order_lines: status is one of the known statuses": f"SELECT COUNT(*) FROM {ol} WHERE status NOT IN ({statuses})",
+    "events: event_type is one of the known words":
+        f"SELECT COUNT(*) FROM {ev} WHERE event_type IS NULL OR event_type NOT IN ({words})",
+    "order_lines: status is one of the known statuses":
+        f"SELECT COUNT(*) FROM {ol} WHERE status IS NULL OR status NOT IN ({statuses})",
     # ranges
-    "events: event_ts inside the history": f"SELECT COUNT(*) FROM {ev} WHERE NOT (event_ts >= {start} AND event_ts < {end})",
+    "events: event_ts inside the history":
+        f"SELECT COUNT(*) FROM {ev} WHERE event_ts IS NULL OR NOT (event_ts >= {start} AND event_ts < {end})",
     "order_lines: order_ts inside the history":
-        f"SELECT COUNT(*) FROM {ol} WHERE NOT (order_ts >= {start} AND order_ts < {end})",
+        f"SELECT COUNT(*) FROM {ol} WHERE order_ts IS NULL OR NOT (order_ts >= {start} AND order_ts < {end})",
     # price 0.00 is allowed: FREEGIFT lines are real items given away (data_findings, "looks wrong, is not")
     "order_lines: quantity positive, price not negative":
-        f"SELECT COUNT(*) FROM {ol} WHERE quantity <= 0 OR unit_price_ghs < 0",
+        f"SELECT COUNT(*) FROM {ol} WHERE quantity IS NULL OR quantity <= 0 OR unit_price_ghs IS NULL OR unit_price_ghs < 0",
     "order_lines: discount between 0 and the line value":
-        f"SELECT COUNT(*) FROM {ol} WHERE discount_ghs < 0 OR discount_ghs > quantity * unit_price_ghs",
+        f"SELECT COUNT(*) FROM {ol} WHERE discount_ghs IS NULL OR discount_ghs < 0 OR discount_ghs > quantity * unit_price_ghs",
     # rules that tie columns together
-    "order_lines: ts_corrected only on app orders": f"SELECT COUNT(*) FROM {ol} WHERE ts_corrected AND channel <> 'app'",
+    "order_lines: ts_corrected only on app orders":
+        f"SELECT COUNT(*) FROM {ol} WHERE ts_corrected IS NULL OR (ts_corrected AND (channel IS NULL OR channel <> 'app'))",
     "order_lines: corrected time is exactly 1 hour before the exported one":
-        f"SELECT COUNT(*) FROM {ol} WHERE ts_corrected AND order_ts <> order_ts_exported - INTERVAL 1 HOUR",
+        f"SELECT COUNT(*) FROM {ol} WHERE ts_corrected AND (order_ts_exported IS NULL "
+        f"OR order_ts <> order_ts_exported - INTERVAL 1 HOUR)",
     # outputs
     "hourly_category: one row per hour and category":
         f"SELECT COUNT(*) FROM (SELECT 1 FROM {hc} GROUP BY hour, category HAVING COUNT(*) > 1)",
     "promo_results: one row per promotion":
-        f"SELECT COUNT(*) - COUNT(DISTINCT promo_code) FROM {pr}",
+        f"SELECT COUNT(*) - COUNT(DISTINCT promo_code) FROM {pr}",   # a null promo_code is counted as a repeat
 }
 
 with C.Timer("contract_checks", "all"):

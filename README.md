@@ -8,6 +8,8 @@
 
 > This file covers **my work** and how to run it. The lab bundle's own README, unchanged apart from its name, is [`LAB_ENVIRONMENT.md`](LAB_ENVIRONMENT.md): ports, volumes, generating the history and resetting. Read that one first.
 
+**Contents:** [What is where](#what-is-where) · [Querying the history (for Adwoa)](#querying-the-history-for-adwoa) · [Versions and dependencies](#versions-and-dependencies) · [Rules this work keeps](#rules-this-work-keeps) · [Where every run is logged](#where-every-run-is-logged) · [How efficiency is built into every job](#how-efficiency-is-built-into-every-job) · [Run order](#run-order) (steps 0–9, drills, scheduled runs) · [Use of AI](#use-of-ai)
+
 ## What is where
 
 ```
