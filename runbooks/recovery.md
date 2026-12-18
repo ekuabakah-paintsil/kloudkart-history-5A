@@ -17,8 +17,8 @@ One script runs everything in order: `work/tools/run_pipeline.sh`.
 | Action | Command |
 |---|---|
 | Start | `docker compose up -d`, then `docker compose ps` (`spark` running, `iceberg-jar` exited 0) |
-| Full rebuild (about 16 min; 936 s on 2026-12-13) | `docker compose exec spark bash /home/jovyan/work/tools/run_pipeline.sh --profile p4_final` |
-| One month (about 2 min; 111–129 s) | `… run_pipeline.sh --profile p4_final --month 2026-03` |
+| Full rebuild (about 15–16 min; 884 s and 982 s on 15 Dec) | `docker compose exec spark bash /home/jovyan/work/tools/run_pipeline.sh --profile p4_final` |
+| One month (about 2 min; median 133 s, 110–220 s over 7 runs) | `… run_pipeline.sh --profile p4_final --month 2026-03` |
 | Is a job running? | `docker compose exec spark bash -c "ps aux \| grep [S]parkSubmit \|\| echo nothing running"` (a running job shows a `java ... org.apache.spark.deploy.SparkSubmit` line) |
 | Watch a running job | http://localhost:4040 (Jobs → Stages) |
 | Look at a finished job | `docker compose --profile history up -d spark-history`, then http://localhost:18080 |

@@ -133,7 +133,7 @@ Every run below is one cold run after `docker compose restart spark` (full rebui
 | Full rebuild, run B | split fix + 32 shuffle pieces | 2,540 s (42.3 min) | 20 min | No |
 | Full rebuild, run C | + one shuffle instead of two | 1,498 s (25.0 min) | 20 min | No |
 | **Full rebuild, run D** | **+ whole-row duplicate removal (no sort)** | **1,071 s (17.9 min)** | 20 min | **Yes** |
-| **Full rebuild, final code** | **+ all steps in one Spark session (the submitted pipeline)** | **936 s (15.6 min)** | 20 min | **Yes** |
+| **Full rebuild, final code** | **+ all steps in one Spark session (before the validation step was added)** | **936 s (15.6 min)** | 20 min | **Yes** |
 | **Full rebuild, submitted code** | **+ validation rules and quarantine (one extra read of 39 s, only because 583 events failed)** | **884 s (14.7 min)**, 15 Dec 08:42; 982 s (16.4 min) at 09:29 with the CSVs and schema report, same answers | 20 min | **Yes** |
 | One month 2025-11, first try | one session per step; corrections checked against the whole table | 360 s (6.0 min) | 3 min | No |
 | One month 2025-11 | + month-scoped corrections, one Spark session | 222 s (3.7 min) | 3 min | No |
