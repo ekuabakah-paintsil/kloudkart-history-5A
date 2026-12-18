@@ -164,13 +164,13 @@ put("bulk_buyer", f"{b.customer_id}: avg qty {b.q:.0f}, "
 
 # --------------------------------------------------------------- pass 6: app orders one hour late (F-03)
 # Every order line has a 'purchase' click seconds before it. Compare click and order
-# time per channel, as exported and after the pipeline's fix. 3,000 s = 50 minutes.
+# time per channel, as exported and after the pipeline's fix (late = at least C.LATE_GAP_SECONDS).
 click = ev.where("event_type = 'purchase'").groupBy("order_id").agg(F.min("event_ts").alias("click"))
 # unix_timestamp turns a time into seconds, so the subtraction is the gap in seconds
 gap = clean.join(click, "order_id").select(
     "channel", "click", "order_ts_exported", "order_ts",
-    (F.unix_timestamp("order_ts_exported") - F.unix_timestamp("click") >= 3000).alias("late"),
-    (F.unix_timestamp("order_ts") - F.unix_timestamp("click") >= 3000).alias("late_after_fix"))
+    (F.unix_timestamp("order_ts_exported") - F.unix_timestamp("click") >= C.LATE_GAP_SECONDS).alias("late"),
+    (F.unix_timestamp("order_ts") - F.unix_timestamp("click") >= C.LATE_GAP_SECONDS).alias("late_after_fix"))
 g = gap.groupBy("channel").agg(
     F.count("*").alias("rows"), n(F.col("late")).alias("late"), n(F.col("late_after_fix")).alias("still"),
     F.min(F.when(F.col("late"), F.col("click"))).alias("first"),    # earliest and latest late order

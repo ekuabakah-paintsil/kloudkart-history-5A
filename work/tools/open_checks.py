@@ -42,13 +42,14 @@ gap = F.unix_timestamp("order_ts_exported") - F.unix_timestamp("click")  # secon
 lines = moved.join(click, "order_id", "left").withColumn("gap_s", gap)
 # each moved line falls in exactly one group
 kind = (F.when(F.col("click").isNull(), "no purchase click")
-         .when(F.col("gap_s") >= 3000, "late against its click (the diagnosis count)")
+         .when(F.col("gap_s") >= C.LATE_GAP_SECONDS, "late against its click (the diagnosis count)")
          .otherwise("moved, but under 50 min after its click"))
 out["moved_lines_by_kind"] = {r.kind: r["count"] for r in lines.groupBy(kind.alias("kind")).count().collect()}
 # a few of the lines that are not in the diagnosis count, to see what they look like
-odd = lines.where(F.col("click").isNull() | (F.col("gap_s") < 3000))
+odd = lines.where(F.col("click").isNull() | (F.col("gap_s") < C.LATE_GAP_SECONDS))
 examples = odd.select("order_id", "line_no", "channel", "order_ts_exported", "order_ts", "click", "gap_s", "status")
-out["examples"] = [r.asDict() for r in examples.orderBy("order_ts_exported").limit(10).collect()]
+# sorted down to the line, so the same 10 examples come back in the same order on every run
+out["examples"] = [r.asDict() for r in examples.orderBy("order_ts_exported", "order_id", "line_no").limit(10).collect()]
 out["gap_s_of_those_lines"] = odd.agg(F.min("gap_s").alias("min"), F.max("gap_s").alias("max")).first().asDict()
 
 C.save_json(C.report_path("data_quality", "open_checks.json"), out)

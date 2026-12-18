@@ -260,3 +260,6 @@ es": 1, "status": "failed: ConnectionRefusedError", "scope": "full"}
 {"at": "2026-12-18 13:22:26", "job": "03_report", "step": "promo_results", "seconds": 6.4, "data_root": "/home/jovyan/data/history", "profile": "p4_final", "copies": 1, "status": "ok"}
 {"at": "2026-12-18 13:22:27", "job": "PIPELINE", "step": "2026-03", "seconds": 111, "profile": "p4_final", "copies": 1}
 {"at": "2026-12-18 13:22:50", "job": "08_verify", "step": "2026-03", "seconds": 13.3, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok", "label": "reprocess"}
+{"at": "2026-12-18 13:37:20", "job": "open_checks", "step": "all", "seconds": 58.7, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-18 13:41:28", "job": "open_checks", "step": "all", "seconds": 55.4, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}
+{"at": "2026-12-18 13:42:35", "job": "open_checks", "step": "all", "seconds": 57.8, "data_root": "/home/jovyan/data/history", "profile": "p0_defaults", "copies": 1, "status": "ok"}

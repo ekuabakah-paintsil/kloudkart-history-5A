@@ -67,6 +67,16 @@
   },
   {
    "order_id": "KK-3178500",
+   "line_no": 1,
+   "channel": "app",
+   "order_ts_exported": "2026-05-01 00:10:59",
+   "order_ts": "2026-04-30 23:10:59",
+   "click": "2026-05-01 00:10:13",
+   "gap_s": 46,
+   "status": "delivered"
+  },
+  {
+   "order_id": "KK-3178500",
    "line_no": 2,
    "channel": "app",
    "order_ts_exported": "2026-05-01 00:10:59",
@@ -78,16 +88,6 @@
   {
    "order_id": "KK-3178500",
    "line_no": 3,
-   "channel": "app",
-   "order_ts_exported": "2026-05-01 00:10:59",
-   "order_ts": "2026-04-30 23:10:59",
-   "click": "2026-05-01 00:10:13",
-   "gap_s": 46,
-   "status": "delivered"
-  },
-  {
-   "order_id": "KK-3178500",
-   "line_no": 1,
    "channel": "app",
    "order_ts_exported": "2026-05-01 00:10:59",
    "order_ts": "2026-04-30 23:10:59",

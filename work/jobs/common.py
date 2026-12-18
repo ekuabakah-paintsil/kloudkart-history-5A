@@ -40,6 +40,7 @@ def report_path(group, name):
 # Facts found by 01_diagnose.py (data_findings.md), used as rules here.
 PLATFORM_ORDER_EXPORTS_FROM = "2025-08-02"     # first order export with customer ids written 'C0000123'
 GATEWAY_FROM, GATEWAY_UNTIL = "2025-03-01", "2026-04-30"   # app orders stamped one hour late (F-03)
+LATE_GAP_SECONDS = 3000                         # 50 min: an order this long after its purchase click was stamped an hour late
 HISTORY_FROM, HISTORY_UNTIL = "2024-10-01", "2026-09-30"
 DARK_DAYS = ["2025-07-12", "2025-07-13"]       # platform cut-over weekend: real outage, never filled in
 RESELLER = "C0100001"                          # bulk buyer: kept, but results are also shown without it
@@ -562,7 +563,7 @@ def time_whole_job(job, step="all", **detail):
 def _ui(spark, path):
     base = spark.sparkContext.uiWebUrl.rstrip("/")
     return json.load(urllib.request.urlopen(f"{base}/api/v1/applications/{spark.sparkContext.applicationId}/{path}",
-                                            timeout=30))
+                                            timeout=30))   # seconds; the UI answers at once while Spark runs
 
 
 def ui_evidence(spark, label):
@@ -595,6 +596,7 @@ def _scan_metrics(spark):
     """The newest SQL query's scan metrics, as the Spark UI's SQL tab shows them: files and bytes
     the scan actually read after partition and file skipping (Iceberg: result / skipped data files,
     total data file size; plain Parquet: number and size of files read)."""
+    # length: far more than any run here has, so every query of this session is listed
     ids = [q["id"] for q in _ui(spark, "sql?details=false&offset=0&length=100000")]
     if not ids:
         return {}

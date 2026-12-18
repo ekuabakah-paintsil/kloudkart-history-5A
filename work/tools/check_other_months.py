@@ -40,6 +40,7 @@ for name, ts in (("events", "event_ts"), ("order_lines", "order_ts"), ("hourly_c
               .agg(F.count("*").alias("n"),
                    F.sum(F.xxhash64(*sorted(df.columns)).cast("decimal(38,0)")).alias("h"))
               .collect())
+    # the hash sum is saved as text, as in 08_verify_month.py: about 22 digits, beyond exact JSON numbers
     fp[name] = {r["m"]: [r["n"], str(r["h"])] for r in sorted(rows, key=lambda r: r["m"])}
 
 path = C.report_path("verification", f"other_months_{a.month}.json")

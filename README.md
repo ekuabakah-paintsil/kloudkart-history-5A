@@ -227,7 +227,7 @@ Unblock-File .\work\tools\baseline_survival.ps1, .\work\tools\peak_mem.ps1   # o
 .\work\tools\baseline_survival.ps1 0.01,0.02,0.05,0.1,1
 docker compose exec spark spark-submit /home/jovyan/work/jobs/10_analyst_logic_on_spark.py
 ```
-The survival script makes smaller copies in new `scale_*` folders (the history itself is never touched). Evidence: `baseline_survival.csv`, `baseline_*.log`, `analyst_logic_spark.csv`, `ui_10_analyst_spark.json`.
+The survival script makes smaller copies in new `scale_*` folders (the history itself is never touched). A copy is reused only if it finished (`gen_scale.sh` marks it `.complete`); copies made before 18 Dec have no marker, so delete any old `scale_*` folders before running it again. Evidence: `baseline_survival.csv`, `baseline_*.log`, `analyst_logic_spark.csv`, `ui_10_analyst_spark.json`.
 
 ### Step 5: the single-machine alternative, today and at triple volume
 ```powershell
