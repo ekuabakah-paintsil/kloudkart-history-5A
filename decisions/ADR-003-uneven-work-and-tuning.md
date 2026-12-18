@@ -95,7 +95,7 @@ Run C confirms it: the full pipeline went from about 41 min (A) and 42.3 min (B)
 - **What it costs the client if I am wrong:**
   - *If the tuning does not carry over to other machines or to triple volume:* the rebuild could miss the 20-minute target again. The cost is time, not correctness: every run checks its counts, and routine work uses the one-month reprocess (about 2 min).
   - *If whole-row deduplication ever kept a real copy* (a re-sent event that differs in some column): duplicates would stay in the table and inflate views and cart adds. Guarded: on a full build the removed count must equal the diagnosis's independent count (429,495), otherwise the build fails.
-- **What would make me revisit this:** `runs.jsonl` showing the events step growing faster than the data, a duplicate-count mismatch failing a build, or new exports with a different file-size pattern (for example Module 5B writing many small files). Each setting is one line in `profiles/p4_final.conf` to change back.
+- **What would make me revisit this:** `runs.jsonl` showing the events step growing faster than the data, a duplicate-count mismatch failing a build, or new exports with a different file-size pattern (for example a live feed writing many small files). Each setting is one line in `profiles/p4_final.conf` to change back.
 
 ## What this survives
 - **Triple volume:** the same profile and code finished the full pipeline at ×3 in 44.7 min, 2.9× the ×1 time for 3× the data, with no spill failure.

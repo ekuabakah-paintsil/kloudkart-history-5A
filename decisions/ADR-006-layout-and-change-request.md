@@ -7,7 +7,7 @@
 ## Context
 - **The brief** asks for file layout decisions backed by evidence: partitioning, file size, compression, and small files.
 - **Mid-lab, two requests arrived:** Finance wants each corrected line to say why, and Adwoa now asks about the last 90 days by day.
-- **Two readers shape the layout:** Adwoa, whose questions now look at the last 90 days by day and category, and at one promotion window at a time; and Module 5B, which will append events continuously.
+- **Two readers shape the layout:** Adwoa, whose questions now look at the last 90 days by day and category, and at one promotion window at a time; and any live feed later appended to this history, which would add events continuously. (Lab 5B, as built, keeps its live figures in PostgreSQL, the analytics database its brief fixes, and does not write to this history; the layout still leaves room for such a feed.)
 
 ### Experiment (`07_layout_experiment.py`)
 **Setup:** the same rows (events from 2026-04-01 to 2026-10-01, 31,599,681 rows) were written five ways, and three queries were timed on each, 3 runs. Each run builds a fresh query, so no run reuses an earlier run's shuffle output. Files and bytes read come from the scan node of each query in the Spark UI's SQL tab (Iceberg's "number of result data files", "number of skipped data files", "total data file size (bytes)"). Q2's promotion is FS2609C. Source: `work/reports/layout/layout_experiment.json`.
@@ -42,8 +42,8 @@ I partition `events` and `order_lines` by day of their own time, write zstd file
   - Q1 (the last 90 days) reads about the same bytes either way (253 vs 273 MB), because 90 days covers three whole months. It is still faster by day (2.15 s vs 4.10 s first run), because 91 daily files give the 4 cores 91 tasks to share, against 5 monthly files.
   - Q3 (everything) reads all files in every layout. Its timing differences are inside the noise band above, so daily partitions cost nothing measurable there at this volume.
 - **Compression: zstd.** Snappy files are 30% bigger (649.9 vs 498.6 MB) and no faster to read. Disk and I/O are the limit here, not CPU.
-- **File size: 128 MB target.** The 8 MB test changed nothing, because a day of events is about 2.7 MB, below both limits. The test is inconclusive at this volume and is reported as such. The 128 MB target only matters once a day grows past it (for example under 5B's streaming appends after compaction).
-- **Why not unpartitioned and sorted:** it is the smallest (427.9 MB) and the fastest whole scan, but Q2 reads 15 times more data than by day (59.7 vs 3.9 MB). It was the slowest to write (154.6 s against 96.2 s by day), and the sort has to be redone on every write. Lab 5B appends events continuously, which would break the sort order between rewrites.
+- **File size: 128 MB target.** The 8 MB test changed nothing, because a day of events is about 2.7 MB, below both limits. The test is inconclusive at this volume and is reported as such. The 128 MB target only matters once a day grows past it (for example under a live feed's appends after compaction).
+- **Why not unpartitioned and sorted:** it is the smallest (427.9 MB) and the fastest whole scan, but Q2 reads 15 times more data than by day (59.7 vs 3.9 MB). It was the slowest to write (154.6 s against 96.2 s by day), and the sort has to be redone on every write. A live feed appended to the history would also break the sort order between rewrites.
 - **Small files:** the curated table answers the micro-batch days 13 times faster than the raw folders on the first run (1.15 s vs 15.53 s). It opens 93 files instead of 8,843. This is the measured cost of the export's tiny files, and why reports never read the raw folders.
 
 ### Details: the change request (`05_change_request.py`)
@@ -74,7 +74,7 @@ I partition `events` and `order_lines` by day of their own time, write zstd file
 ### Alternative B: Unpartitioned, sorted by time (measured)
 - **How it would work:** one table with no partitions, files sorted by `event_ts` so readers skip by time ranges in the file statistics.
 - **Why it is attractive:** the smallest on disk (427.9 MB) and the fastest whole scan.
-- **Why rejected:** one promotion window reads 15 times more data than by day (59.7 vs 3.9 MB); it was the slowest to write (154.6 s against 96.2 s by day), and the sort must be redone on every write. Module 5B's continuous appends would break the sort order between rewrites.
+- **Why rejected:** one promotion window reads 15 times more data than by day (59.7 vs 3.9 MB); it was the slowest to write (154.6 s against 96.2 s by day), and the sort must be redone on every write. A live feed's continuous appends would break the sort order between rewrites.
 
 ### Alternative C: Snappy compression (measured)
 - **How it would work:** the same daily layout with snappy instead of zstd.
@@ -92,17 +92,17 @@ I partition `events` and `order_lines` by day of their own time, write zstd file
 - **Why rejected:** it breaks every reader's queries and loses the version history, including Finance's tagged before/after.
 
 ## Consequences
-- **What this buys:** the report's question reads 23 times less data; the last 90 days by day and category reads only those days; the change request cost 0 rewritten files and left a query across both layouts unchanged; Module 5B can append day by day.
+- **What this buys:** the report's question reads 23 times less data; the last 90 days by day and category reads only those days; the change request cost 0 rewritten files and left a query across both layouts unchanged; a live feed could append day by day.
 - **What this costs:** more files (184 per half-year against 8), so a whole-history scan opens more files (measured: inside this machine's noise); and old months keep the monthly layout until compaction rewrites them, so the tables hold two layouts side by side, which Iceberg plans separately.
 - **What it costs the client if I am wrong:**
-  - *If daily partitions turn out wrong for Module 5B* (for example it queries by hour across long ranges): whole-history scans read 184 files per half-year instead of 8. Measured at today's volume: inside the noise band. Changing back is a metadata-only partition change (the same operation as the change request), with no history rewritten.
+  - *If daily partitions turn out wrong for a later reader* (for example one that queries by hour across long ranges): whole-history scans read 184 files per half-year instead of 8. Measured at today's volume: inside the noise band. Changing back is a metadata-only partition change (the same operation as the change request), with no history rewritten.
   - *If zstd's extra CPU mattered:* reads would be slower than snappy. Measured: no slower, and 30% smaller, so the risk is low.
   - *If the change request had been applied by rewriting history instead:* two years rewritten and the version history broken. The metadata-only change rewrote 0 files and left the query answer unchanged, so being wrong here costs nothing that cannot be undone.
-- **What would make me revisit this:** a day of events growing past the 128 MB target (then the file-size limit starts to matter, and the inconclusive 8 MB test should be repeated), Module 5B's appends leaving many small files per day (then compaction after every rebuild becomes compaction on a schedule), or Adwoa's questions moving to whole-history scans.
+- **What would make me revisit this:** a day of events growing past the 128 MB target (then the file-size limit starts to matter, and the inconclusive 8 MB test should be repeated), a live feed's appends leaving many small files per day (then compaction after every rebuild becomes compaction on a schedule), or Adwoa's questions moving to whole-history scans.
 
 ## What this survives
 - **The mid-lab change request:** both tables kept every row (5,089,479 order lines, 107,493,893 events at the time), 0 data files rewritten, and a 120-day query across both layouts gave the same answer before and after.
 - **Maintenance on the new layout:** snapshot expiry freed about 9.4 GB without changing the live data; the orphan clean-up removed 719 half-written files from a killed rebuild with the live table untouched.
-- **A table full of small files, as Module 5B's appends could leave:** on a scratch table built from the micro-batch days as they arrived, the same compaction merged 10,939 files of 25.8 KB into 93 (one per day) in 37 s, with every row unchanged, and a daily query went from 31.69 s to 2.21 s on the first run (`compaction_demo.json`).
+- **A table full of small files, as a live feed's appends could leave:** on a scratch table built from the micro-batch days as they arrived, the same compaction merged 10,939 files of 25.8 KB into 93 (one per day) in 37 s, with every row unchanged, and a daily query went from 31.69 s to 2.21 s on the first run (`compaction_demo.json`).
 - **Every later rebuild and month reprocess:** they write into the daily layout and still MATCH the full rebuild, with the other months UNCHANGED.
 - **The export's 8,843 tiny files:** the curated table answers those days 13 times faster than the raw folders on the first run (1.15 s vs 15.53 s).
