@@ -1,8 +1,12 @@
 # Lab 05A: Two Years of Kloud Kart History
 
 **Author:** Ekua Micah Abakah-Paintsil
+
 **Module:** DE05 Big Data and Processing Foundations, part A. Part B, the live shopper feed on the same engine, is [kloudkart-streaming-5B](https://github.com/ekuabakah-paintsil/kloudkart-streaming-5B).
-**Client:** Nana Adjei (Kloud Kart). **Analyst:** Adwoa.
+
+**Client:** Nana Adjei (Kloud Kart). 
+
+**Analyst:** Adwoa.
 
 **The question:** what did two years of promotions actually do, and does answering it need a cluster?
 
