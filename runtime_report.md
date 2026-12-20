@@ -11,7 +11,7 @@ The brief also asks this report to show:
 1. **Why Adwoa's script fails**, with three numbers: peak memory, the largest scale that survives, and what the same work costs on Spark.
 2. **The Spark run set against it**, with UI evidence: stages, shuffle, spill, skew.
 3. **The tuning steps** (partitioning, shuffle settings, adaptive execution), as measured before/after rows.
-4. **File layouts compared** with real file counts, file sizes, compression, bytes scanned and runtime, and the one chosen to match how Adwoa will query and how new days arrive.
+4. **File layouts compared** with real file counts, file sizes, compression, bytes scanned and runtime, and the one chosen to match how Adwoa and Module 5B will query.
 5. **Whether the targets held** (Results, below).
 
 ## Method
@@ -247,7 +247,7 @@ Compaction took 37.0 s and merged 10,939 files into 93, and the same question be
 - **It matches how Adwoa will query.** Her new habit, the last 90 days by day and by category, touches only the newest days: 2.15 s against 4.10 s by month on the first run. Q2 (one promotion window) reads one day: 3.9 MB against 91.0 MB by month, 23 times less.
 - **Zstd over snappy:** snappy is 30% bigger on disk (649.9 vs 498.6 MB) and no faster.
 - **Not sorted and unpartitioned:** smallest and fastest for a whole scan, but Q2 reads 15 times more than by day (59.7 vs 3.9 MB). It was also the slowest to write (154.6 s against 96.2 s by day), and continuous appends would break the sort.
-- **It leaves room for a live feed.** If events are later appended continuously, daily partitions let them add to today without touching history, and compaction folds their small files. (Lab 5B, as built, keeps its live figures in PostgreSQL and does not write here.)
+- **It matches how Module 5B would read it.** A live pipeline reading this history wants recent days by day and category, which daily partitions serve. If it also appends events, daily partitions add to today without touching history, and compaction folds the small files. (Lab 5B, as built, keeps its live figures in PostgreSQL and has not yet needed to read or write here.)
 - **The trade-off:** at today's volume, a day of order lines is small, so daily partitions mean more, smaller files. Q3 (a whole-history scan) reads 184 files instead of 8. At this volume the time difference stays inside the noise band (2.58 s vs 1.90 s median), so the cost is not measurable yet. Compaction keeps it bounded. If whole-history queries became the main use, monthly would win.
 
 ## Before / after
